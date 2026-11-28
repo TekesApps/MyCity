@@ -1,0 +1,19 @@
+{
+  "closedAt": "2026-11-28T08:13:43Z",
+  "labels": [
+    {
+      "id": "LA_kwDOVOKhRs8AAAAC_GZbYw",
+      "name": "stage:done",
+      "description": "MyCity issue lifecycle / scope; definition in docs/issue-execution-ledger.md",
+      "color": "0e8a16"
+    },
+    {
+      "id": "LA_kwDOVOKhRs8AAAAC_GZdMA",
+      "name": "type:defect",
+      "description": "MyCity issue lifecycle / scope; definition in docs/issue-execution-ledger.md",
+      "color": "d73a4a"
+    }
+  ],
+  "state": "CLOSED",
+  "url": "https://github.com/TekesApps/MyCity/issues/160"
+}

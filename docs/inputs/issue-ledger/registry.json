@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
-  "date": "2026-11-19",
-  "release": "v0.5.231",
+  "date": "2026-11-28",
+  "release": "v0.5.233",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -3937,10 +3937,10 @@
         "原票/WAL/checkpoint冷恢复与写入中断",
         "旧18/Journal/default/同槽/受影响共享/normal与owned工作区"
       ],
-      "remaining": "explicit registration/bay and original actual commission/checkpoint passed; actual due/outage/work/material/expense/restart/maintenance Store/normal missing",
-      "evidence": "docs/evidence/maintenance-runtime-20261029/REGISTRATION.md",
+      "remaining": "实际领料、用工、费用、续办与恢复供用，及新维修 Store/normal",
+      "evidence": "docs/evidence/maintenance-outage-final11/STATUS.md",
       "pr": "本阶段无PR；root直接集成的进行中检查点",
-      "implementation_tags": "v0.5.227/v0.5.228/v0.5.229 partial checkpoints, not full acceptance",
+      "implementation_tags": "v0.5.232 真实到期、安全停机与停机恢复",
       "issue_body_sha256": "d82fd59dbe5aa63d5892241940901e9bf23fd6bd4f7643396ef040b0148587d3"
     },
     {
@@ -3948,7 +3948,7 @@
       "title": "[缺陷] 精确Boot库存耗尽后，Town空可用lot投影阻断后续日结",
       "url": "https://github.com/TekesApps/MyCity/issues/160",
       "parent": 21,
-      "stage": "开发中",
+      "stage": "完成",
       "owner": "root唯一共享writer/集成/串行验证；与#159同一共享线",
       "write_authority": [
         "crates/city-core/src/transaction.rs prepare_town_settlement只读InventorySnapshot投影",
@@ -3967,11 +3967,11 @@
         "实际Store WAL/checkpoint冷恢复后继续日结及Generator补产按新pool计价",
         "受影响业务、默认栈、原18/128KiB、Journal4096及必要原normal角色门"
       ],
-      "remaining": "local WIP fixed and passed final11 functional/Store/role runs; fmt/clippy, evidence publication and issue closure pending",
-      "evidence": "work/maintenance-outage-20261029/execution-card.json",
-      "implementation_tags": "uncommitted local WIP on top of v0.5.230; not released by v0.5.231",
-      "pr": "本轮无PR；当前未提交WIP，待fmt/clippy与独立发布后回填关闭",
-      "issue_body_sha256": "ab44e1f81012766223dc9724cef30733f45844337d10e356fef827619d8b33ef"
+      "remaining": "本缺陷验收通过并关闭",
+      "evidence": "docs/evidence/maintenance-outage-final11/STATUS.md",
+      "implementation_tags": "v0.5.232 5e87a00ffeae861b8d20b987467e5b78fa3b4c52",
+      "pr": "直接发布，无 PR",
+      "closed_at": "2026-11-28T08:13:43Z"
     },
     {
       "issue": 161,
@@ -4203,14 +4203,14 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.229 code / v0.5.230 checkpoint + #159/#160 final11 local WIP pending fmt/clippy & publication",
+    "source_baseline": "v0.5.232 published",
     "shared_core_in_progress": 1,
     "independent_preparations_active": 0,
     "limits": [
       1,
       2
     ],
-    "note": "v0.5.231 only coordinates design supplements and Issue ledger (#160 backfilled, #161/#162 added as stage:todo with no write authority); 0 business/defect closures this phase"
+    "note": "#160 closed; #159 repair in progress"
   },
   "historical_execution_updates": [
     {

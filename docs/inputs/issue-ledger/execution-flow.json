@@ -1,10 +1,10 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-19T08:36:02.522370+00:00",
-  "source_head": "v0.5.229 game code; v0.5.231 design/issue ledger sync; #159/#160 local WIP uncommitted",
+  "last_snapshot_at": "2026-11-28T08:13:43Z",
+  "source_head": "v0.5.232 5e87a00",
   "candidate": "159 actual maintenance execution chain in progress; no full acceptance",
-  "root_chat": "01a166fc-e444-7602-ad22-3a8551dda487",
+  "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
     "independent_preparations": 2,
@@ -29,8 +29,8 @@
         "tests/fixtures/finite-city/maintenance_opening.rs",
         "linked design/issue/evidence"
       ],
-      "acceptance_card": "work/maintenance-runtime-20261029/execution-card.json",
-      "remaining": "actual due/safe outage/venue entry/member/Funds/material/P5/expense/restart and maintenance Store/normal"
+      "acceptance_card": "docs/asset-maintenance-runtime.md",
+      "remaining": "actual repair/expense/resumption/restore and maintenance Store/normal"
     }
   ],
   "active_independent_preparations": [],
@@ -113,7 +113,8 @@
       153,
       154,
       156,
-      157
+      157,
+      160
     ]
   },
   "near_term_contracts": [
@@ -1023,16 +1024,16 @@
     }
   ],
   "last_closed_defect": {
-    "issue": 158,
-    "closed_at": "2026-10-28T18:08:19Z",
-    "evidence": "docs/evidence/boot-cost-partition-20261029/closure.json"
+    "issue": 160,
+    "closed_at": "2026-11-28T08:13:43Z",
+    "evidence": "docs/evidence/maintenance-outage-final11/closure.json"
   },
   "next_existing_delivery": {
     "issue": 159,
     "owner": "root sole shared writer/integration/acceptance",
     "stage": "active root shared seam, not accepted",
     "deliverable": "one commissioned asset actual exposure -> earliest maintenance due -> real worker-seconds/material receipt; no fake construction-to-maintenance reuse",
-    "current_gap": "actual due/safe outage/venue entry/member/Funds/material/P5/expense/restart and maintenance Store/normal",
+    "current_gap": "actual repair/expense/resumption/restore and maintenance Store/normal",
     "read_only_preparation": "existing frozen36 candidate and maintenance opening consumed;no new preparation required",
     "deferred": 94
   }

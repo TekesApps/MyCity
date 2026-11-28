@@ -1,5 +1,7 @@
 # MyCity Issue 执行与验收台账
 
+v0.5.233 同步 [#160 关闭回执](evidence/maintenance-outage-final11/closure.json)。游戏实现与验收见 [v0.5.232](evidence/maintenance-outage-final11/STATUS.md)。#159 接续实际维修、续办与复位。
+
 **当前v0.5.231设计收敛与Issue台账同步：**本版本仅同步设计文档补充（[模型粒度收敛](model-granularity-and-convergence.md)、[概率分桶错峰](regional-probabilistic-decisions.md)）与GitHub/本地Issue台账：补登既有未关缺陷[#160](https://github.com/TekesApps/MyCity/issues/160)，并在[#6](https://github.com/TekesApps/MyCity/issues/6)与[#49](https://github.com/TekesApps/MyCity/issues/49)下新增未派工`stage:todo`有界业务子任务[#161](https://github.com/TekesApps/MyCity/issues/161)（汇点可达势场预筛）与[#162](https://github.com/TekesApps/MyCity/issues/162)（增量脏标记粗汇总层），同步更新`#6/#49/#61/#62/#73/#98/#101/#141/#142`。[统筹回执](evidence/issue-granularity-coordination-20261119/STATUS.md)。游戏源码与已发布验证仍为`v0.5.229`；工作区未提交的`#159/#160`代码及24份M0保留WIP原样保留不随本tag发布；当前唯一共享在制仍为`#159`（`1+0`），本阶段新验收业务`0`/历史补关`0`/缺陷关闭`0`/18包积压不变，可靠起点仍`unknown`。
 
 <details><summary>v229/v230投运起点检查点（游戏代码基线）</summary>

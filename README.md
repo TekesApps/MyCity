@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.232`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.233`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.233 同步 [#160 的关闭回执](docs/evidence/maintenance-outage-final11/closure.json)。
 
 v0.5.232 发布 [#160 空库存日结修复与 #159 真实到期、安全停机检查点](docs/evidence/maintenance-outage-final11/STATUS.md)。实际维修、费用和恢复供用继续在 #159 跟踪。
 
