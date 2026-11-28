@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.231`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.232`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.232 发布 [#160 空库存日结修复与 #159 真实到期、安全停机检查点](docs/evidence/maintenance-outage-final11/STATUS.md)。实际维修、费用和恢复供用继续在 #159 跟踪。
 
 v0.5.231 仅同步[粒度收敛与Issue统筹](docs/evidence/issue-granularity-coordination-20261119/STATUS.md)：在[#6](https://github.com/TekesApps/MyCity/issues/6)与[#49](https://github.com/TekesApps/MyCity/issues/49)下新增未派工`stage:todo`有界子任务[#161](https://github.com/TekesApps/MyCity/issues/161)（汇点可达势场预筛）与[#162](https://github.com/TekesApps/MyCity/issues/162)（增量脏标记粗汇总层），补登既有缺陷[#160](https://github.com/TekesApps/MyCity/issues/160)，同步更新`#6/#49/#61/#62/#73/#98/#101/#141/#142`与[模型粒度收敛](docs/model-granularity-and-convergence.md)/[概率分桶错峰](docs/regional-probabilistic-decisions.md)。游戏代码与已发布验证仍为`v0.5.229`，工作区未提交的`#159/#160`及24份M0保留WIP保持隔离不动，不构成功能或性能验收。
 

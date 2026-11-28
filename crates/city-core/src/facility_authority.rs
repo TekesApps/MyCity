@@ -18,7 +18,7 @@ pub struct Opening {pub authority_version:u32,pub work:w::Opening,
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
 #[serde(tag="kind",rename_all="snake_case",deny_unknown_fields)]
-pub enum Command { Begin{contract_id:u64}, Stop{contract_id:u64}, Pay{contract_id:u64,cents:u64} }
+pub enum Command { Begin{contract_id:u64}, Stop{contract_id:u64}, Pay{contract_id:u64,cents:u64}, Suspend{contract_id:u64} }
 #[derive(Clone,Debug,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Runtime { version:u32, pub(crate) state:w::Runtime, begin_revisions:[Option<u64>;4], runs:[Option<StartedRun>;4], income_window_anchor:Option<IncomeWindowAnchor>,
@@ -67,7 +67,7 @@ pub(crate) fn view(r:&Runtime)->View {
 pub struct Effect {pub contract_id:u64,pub begin:Option<[u8;32]>,pub stopped:Option<[u8;32]>,pub interval:Option<[u8;32]>,pub payment:Option<[u8;32]>}
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Effects {pub contracts:[Option<Effect>;4],#[serde(default,skip_serializing_if="Option::is_none")]pub income_window:Option<[u8;32]>}
+pub struct Effects {pub contracts:[Option<Effect>;4],#[serde(default,skip_serializing_if="Option::is_none")]pub income_window:Option<[u8;32]>,#[serde(default,skip_serializing_if="Option::is_none")]pub maintenance:Option<[u8;32]>}
 pub(crate) fn effects(r:Option<&Runtime>,op:u64)->Result<Option<Effects>,TxError>{
     let Some(r)=r else{return Ok(None);};let mut rows=[None;4];
     for(i,c)in r.state.opening().contracts.iter().enumerate(){if let Some(c)=c{let a=r.state.records()[i].ok_or(TxError::InvalidOperation)?;
@@ -76,7 +76,9 @@ pub(crate) fn effects(r:Option<&Runtime>,op:u64)->Result<Option<Effects>,TxError
         let interval=a.last_interval.filter(|v|v.source.operation_id==op).map(|v|digest(&("facility-actual-interval-v2",c.id,v))).transpose()?;
         let payment=a.last_payment.filter(|v|v.source.operation_id==op).map(|v|digest(&("facility-actual-payment-v2",c.id,v))).transpose()?;
         if begin.is_some()||stopped.is_some()||interval.is_some()||payment.is_some(){rows[i]=Some(Effect{contract_id:c.id,begin,stopped,interval,payment});}
-    }}let income_window=r.income_window_anchor.filter(|a|a.operation_id==op).map(|a|a.hash);Ok((income_window.is_some()||rows.iter().any(Option::is_some)).then_some(Effects{contracts:rows,income_window}))
+    }}let income_window=r.income_window_anchor.filter(|a|a.operation_id==op).map(|a|a.hash);
+    let maintenance=r.maintenance.as_deref().filter(|m|m.is_live()&&m.last_operation==op).map(maintenance_hash).transpose()?;
+    Ok((income_window.is_some()||maintenance.is_some()||rows.iter().any(Option::is_some)).then_some(Effects{contracts:rows,income_window,maintenance}))
 }
 #[derive(Clone,Copy)]
 pub(crate) struct PaidSlot {contract_id:u64,paid:u64}
@@ -231,7 +233,7 @@ pub(crate) fn validate(world:&World,r:Option<&Runtime>,l:Option<&m::Ledger>,time
         if supply.or(world.continuous_supply.as_deref()).is_some_and(|s|s.view().is_ok_and(|v|v.operator_labor_basis!=Money::ZERO)){return Err(TxError::InvalidOperation);}return Ok(());
     };
     for c in r.state.opening().contracts.iter().flatten(){employee(world,*c)?;registered_venue(world,*c)?;let(_,a)=contract(r,c.id)?;
-        if c.role==w::Role::ElectricalMaintenance{r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?.validate(world,capital)?;continue;}
+        if c.role==w::Role::ElectricalMaintenance{r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?.validate(world,capital,tick(timeline))?;continue;}
         if a.phase==w::Phase::Pending{continue;}
         presence(world,*c,a.started,a.settled,venue)?;
         let source=provider(world,*c,supply)?;
@@ -285,7 +287,7 @@ pub(crate) fn validate(world:&World,r:Option<&Runtime>,l:Option<&m::Ledger>,time
 pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,command:Command,op:u64,funds:&mut impl Funds)->Result<Candidate,TxError>{
     let base=world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?;if !base.ready{return Err(TxError::InvalidOperation);}
     let at=crate::education_authority::completed(timeline)?;
-    let id=match command{Command::Begin{contract_id}|Command::Stop{contract_id}|Command::Pay{contract_id,..}=>contract_id};
+    let id=match command{Command::Begin{contract_id}|Command::Stop{contract_id}|Command::Pay{contract_id,..}|Command::Suspend{contract_id}=>contract_id};
     let(c,a)=contract(base,id)?;
     if !matches!(caller,Caller::System)&&!matches!(caller,Caller::Account(id)if id==c.employer_account||matches!(command,Command::Stop{..})&&id==c.employee_account){return Err(TxError::Unauthorized);}
     if matches!(command,Command::Begin{..})&&!matches!(caller,Caller::System){return Err(TxError::Unauthorized);}
@@ -305,6 +307,7 @@ pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,comm
         },
         Command::Stop{..}=>close(&mut r,&mut l,c,op,at,funds)?,
         Command::Pay{cents,..}=>pay(&mut r,c,cents,op,at,funds)?,
+        Command::Suspend{..}=>return Err(TxError::InvalidOperation), // Root owns original Resource/Lease mutation.
     }
     if matches!(command,Command::Begin{..}) {let i=r.state.opening().contracts.iter().position(|c|c.is_some_and(|c|c.id==id)).ok_or(TxError::InvalidOperation)?;r.begin_revisions[i]=Some(world.revision.checked_add(1).ok_or(TxError::Overflow)?);}
     Ok(Candidate{runtime:r,ledger:l})
@@ -371,7 +374,7 @@ pub(crate) fn close_for_source(r:&mut Runtime,l:&mut m::Ledger,s:&crate::continu
 }
 pub(crate) fn active_device_for_venue(r:&Runtime,use_id:u64)->Option<u64>{r.state.opening().contracts.iter().flatten().find(|c|c.venue_use_id==use_id&&contract(r,c.id).is_ok_and(|(_,a)|a.phase==w::Phase::Active)).map(|c|c.device_id)}
 pub(crate) fn next_boundary(world:&World,r:Option<&Runtime>,t:&Timeline,supply:Option<&crate::continuous_supply::Runtime>)->Result<Option<u64>,TxError>{
-    let Some(r)=r else{return Ok(None);};let now=t.progress.last_complete;let mut next=None;
+    let Some(r)=r else{return Ok(None);};let now=t.progress.last_complete;let mut next=r.maintenance.as_deref().map(|m|m.next_boundary(now)).transpose()?.flatten();
     for c in r.state.opening().contracts.iter().flatten(){let(_,a)=contract(r,c.id)?;if a.phase!=w::Phase::Active{continue;}
         let s=provider(world,*c,supply)?;
         let due=if now>=c.end||s.view()?.genset.status!=crate::continuous_genset::Status::Running||qualified(world,*c,now)?.status!=q::JobStatus::Eligible{now}else{c.end};
@@ -407,14 +410,18 @@ pub(crate) fn settle_device(world:&World,r:&mut Runtime,l:&mut m::Ledger,source_
     }money(earned)
 }
 
-pub const MAX_ANCHORS:usize=22;
+fn maintenance_hash(m:&crate::maintenance_authority::Runtime)->Result<[u8;32],TxError>{digest(&("actual-maintenance-state-v1",m))}
+pub const MAX_ANCHORS:usize=23;
+const MAINTENANCE_ANCHOR:usize=21;
+const INCOME_ANCHOR:usize=MAX_ANCHORS-1;
 pub struct RestoreCheck {fingerprint:[u8;32],checked:[bool;MAX_ANCHORS]}
 fn anchors(r:&Runtime)->[Option<w::EventRef>;MAX_ANCHORS]{
     let mut out=[None;MAX_ANCHORS];
     for(i,row)in r.state.records().iter().enumerate(){if let Some(a)=row{out[4*i]=a.begin;out[4*i+1]=a.last_interval.map(|v|v.source);out[4*i+2]=a.last_payment.map(|v|v.source);out[4*i+3]=a.stopped;}}
     out[16]=r.state.last_source().map(Into::into);
     for(i,v)in r.runs.iter().enumerate(){out[17+i]=v.map(|v|w::EventRef{ordinal:v.start_revision,operation_id:v.start_operation,occurred_at:v.started_at});}
-    out[21]=r.income_window_anchor.map(|a|w::EventRef{ordinal:a.revision,operation_id:a.operation_id,occurred_at:a.at});out
+    out[INCOME_ANCHOR]=r.income_window_anchor.map(|a|w::EventRef{ordinal:a.revision,operation_id:a.operation_id,occurred_at:a.at});
+    out[MAINTENANCE_ANCHOR]=r.maintenance.as_deref().filter(|m|!m.is_origin()).and_then(|m|m.snapshot.as_ref().map(|s|w::EventRef{ordinal:s.revision(),operation_id:m.last_operation,occurred_at:m.last_at}));out
 }
 pub(crate) fn restore_operations(world:&World)->[Option<u64>;MAX_ANCHORS]{world.facility_work.as_deref().map_or([None;MAX_ANCHORS],|r|anchors(r).map(|a|a.map(|v|v.operation_id)))}
 pub(crate) fn begin_restore(world:&World)->Result<RestoreCheck,TxError>{let r=world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?;Ok(RestoreCheck{fingerprint:digest(r)?,checked:[false;MAX_ANCHORS]})}
@@ -437,12 +444,12 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
     let r=world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?;
     if index>=MAX_ANCHORS||c.checked[index]||digest(r)?!=c.fingerprint||record.actions.iter().skip(1).any(Option::is_some){return Err(TxError::InvalidOperation);}
     let a=anchors(r)[index].ok_or(TxError::InvalidOperation)?;let receipt=record.outcome.map_err(fail)?;
-    if a.operation_id!=record.operation_id||receipt.operation_id!=record.operation_id||receipt.timeline.is_none_or(|p|p.at!=a.occurred_at){return Err(TxError::InvalidOperation);}
+    if a.operation_id!=record.operation_id||receipt.operation_id!=record.operation_id||receipt.timeline.is_none_or(|p|if index==MAINTENANCE_ANCHOR{p.last_complete!=a.occurred_at}else{p.at!=a.occurred_at}){return Err(TxError::InvalidOperation);}
     let timeline=matches!(record.actions[0],Some(Action::Timeline{command:crate::timeline::Command::Advance{..}}))&&record.actor==0;
     if index==16 {
         if !anchors(r)[..16].iter().flatten().any(|v|*v==a){return Err(TxError::InvalidOperation);}
         // The matching concrete event anchor is also mandatory and checked.
-    } else if index==21 {
+    } else if index==INCOME_ANCHOR {
         let anchor=r.income_window_anchor.ok_or(TxError::InvalidOperation)?;
         if receipt.revision!=anchor.revision||record.facility_context().and_then(|c|c.income_window)!=Some(anchor.hash){return Err(TxError::InvalidOperation);}
         let eligible=matches!(record.actions[0],Some(Action::Timeline{..}))&&record.actor==0
@@ -451,6 +458,14 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
         if !eligible{return Err(TxError::InvalidOperation);}
         let window=world.housing.as_deref().and_then(|h|h.paid_wages.as_deref()).ok_or(TxError::InvalidOperation)?;
         if window_hash(r,window)?!=anchor.hash{return Err(TxError::InvalidOperation);}
+    } else if index==MAINTENANCE_ANCHOR {
+        let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
+        if record.expected_revision.checked_add(1)!=Some(receipt.revision)
+            ||record.facility_context().and_then(|v|v.maintenance)!=Some(maintenance_hash(m)?){return Err(TxError::InvalidOperation);}
+        let owner=world.construction.ok_or(TxError::InvalidOperation)?.owner;
+        let suspend=matches!(record.actions[0],Some(Action::FacilityWork{command:Command::Suspend{contract_id}})if contract_id==m.opening.contract_id)
+            &&(record.actor==0||record.actor==owner);
+        if !timeline&&!suspend{return Err(TxError::InvalidOperation);}
     } else if index>=17 {
         let link=r.runs[index-17].ok_or(TxError::InvalidOperation)?;
         let(terms,row)=contract(r,link.contract_id)?;

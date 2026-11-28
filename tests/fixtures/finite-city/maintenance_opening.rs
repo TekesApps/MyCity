@@ -81,7 +81,7 @@ pub fn registered_input()->Value {
         "members":{"start":0,"end":4},"employer_account":7,"employee_account":2,
         "venue_use_id":1591,"hourly_cents_per_member":2000,
         "start":30*DAY+17*3600,"end":MAINTENANCE_END},null,null,null]},
-        "maintenance":{"version":1,"project":7,"component":1,"contract_id":22,"material_stock":15}});
+        "maintenance":{"version":mycity_core::maintenance_authority::VERSION,"project":7,"component":1,"contract_id":22,"material_stock":15}});
     v["venue"]=json!({"profile":"managed_people_v1","population_source":"housing_genesis_v1",
         "venues":[{"venue_id":1591,"resource_id":1592,"owner":7,"operator":7,
             "purpose":159,"permit_version":1,"aliases":[null,null,null,null]}],

@@ -1,0 +1,120 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-j1",
+    "-p",
+    "mycity-core",
+    "--lib",
+    "--test",
+    "maintenance_outage",
+    "--test",
+    "maintenance_sources",
+    "--test",
+    "finite_city_asset",
+    "--test",
+    "facility_operation",
+    "--test",
+    "construction_engine",
+    "-p",
+    "mycity-storage",
+    "--test",
+    "maintenance_store",
+    "--test",
+    "facility_operation_store",
+    "-p",
+    "mycity-headless",
+    "--test",
+    "water_treatment_due",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "exit_code": 0,
+  "seconds": 233.874903834,
+  "source": "final11-source-manifest.json",
+  "at": "2026-10-28T21:14:59.266929+00:00",
+  "artifacts": [
+    {
+      "name": "water_treatment_due",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-headless-water_treatment_due-fixed",
+      "sha256": "9f7a8881851e7de19efffb0636d9fc556a0dbddfa05610688b16ec46d9844d26"
+    },
+    {
+      "name": "mycity-headless",
+      "kind": [
+        "bin"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-headless-mycity-headless-fixed",
+      "sha256": "c951a6afd57c273e955f8f9644d987a3ecd012dd6a6966aed6bf7b28c8b2a1ee"
+    },
+    {
+      "name": "facility_operation_store",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-storage-facility_operation_store-fixed",
+      "sha256": "067d3ad5bb0010fd36f6e6e697893aef75cc645fa5b696d1e7a7c07dfd4e49cf"
+    },
+    {
+      "name": "maintenance_store",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-storage-maintenance_store-fixed",
+      "sha256": "65562b6ea5f72f7331a9d738fd2cf677717f13dca63a41be96b8879c355f33b9"
+    },
+    {
+      "name": "facility_operation",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-facility_operation-fixed",
+      "sha256": "3b699ab96d768dde978a740359953dcdf50f6668b9c80ac338812a68c1323873"
+    },
+    {
+      "name": "maintenance_sources",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-maintenance_sources-fixed",
+      "sha256": "553168842b50a30f9fe6357a1576ff8e790e87067325e451fc5c0df8d259f108"
+    },
+    {
+      "name": "finite_city_asset",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-finite_city_asset-fixed",
+      "sha256": "768bb3ce1bc08e3c1a75889003d1226a274865b83db2ffc21bd21b6a348a0cf8"
+    },
+    {
+      "name": "maintenance_outage",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-maintenance_outage-fixed",
+      "sha256": "2c4aee722cf9bacc2fd4716dcd59621f98b9bc391ec0788c7a4fb3a2c080efbd"
+    },
+    {
+      "name": "construction_engine",
+      "kind": [
+        "test"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-construction_engine-fixed",
+      "sha256": "9308a054f77596a299cd81f91de5559128464f5c305047659564059039bf79a3"
+    },
+    {
+      "name": "mycity_core",
+      "kind": [
+        "lib"
+      ],
+      "path": "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-mycity_core-fixed",
+      "sha256": "91e4787b2137e31190cc657905919d9bb4fa108522dca1a662636438d6907616"
+    }
+  ]
+}

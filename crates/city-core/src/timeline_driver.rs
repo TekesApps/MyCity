@@ -860,6 +860,7 @@ impl Frame<'_, '_> {
                             crate::payroll_members::Step::Yield=>{self.yield_requested=true;return Ok(());},
                         }
                     }
+                    if let Some(m)=self.facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()) {m.advance(at,self.operation_id)?;}
                     t.progress.last_complete = at;
                     t.progress.phase = None;
                     t.progress.cursor = 0;

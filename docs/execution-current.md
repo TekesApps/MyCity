@@ -1,6 +1,12 @@
 # 当前执行清单
 
+**v0.5.232 已发布 #160 修复和 #159 安全停机。** [final11 的实际验证及限制](evidence/maintenance-outage-final11/STATUS.md)。下一步沿 #159 实际到场、工料费用、续办及恢复供用。
+
+<details><summary>v229/230已发布投运起点检查点（历史）</summary>
+
 **当前v0.5.229进行中检查点：**root唯一共享#159，活动准备0。新维修登记/独立场地与原建设投运起点已接通；实际同场景旧公服到返、原票重复、checkpoint读回及旧18/Journal/同槽/默认栈、旧Store和normal兼容通过。[固定结果、失败与差项](evidence/maintenance-runtime-20261029/REGISTRATION.md)。完整due→停机→实际工料/费用→复位及maintenance恢复仍未闭合，159/36/117开放；本阶段新验收/历史/缺陷关闭0，积压18不核销。#151原合同已关闭，不重做。暂缓94/替换/Bridge/自动事故/多档/GPU；不扩派工或M0门。
+
+</details>
 
 <details><summary>v227/228阶段历史结论</summary>
 

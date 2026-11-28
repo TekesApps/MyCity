@@ -1557,6 +1557,15 @@ mod tests {
     }
 
     #[test]
+    fn empty_available_inventory_still_rejects_residual_cost() {
+        let mut x=input();x.recipes.clear();x.employers[0].available_workers=0;
+        // No active recipe or output quantity: a normal idle market day is legal.
+        assert!(plan_day(&x).is_ok());
+        x.inventories[1].spendable_basis=Money::new(1).unwrap();
+        assert_eq!(plan_day(&x),Err(PlanError::InvalidInput));
+    }
+
+    #[test]
     fn duplicate_recipe_or_quote_identity_is_rejected() {
         let mut x = input();
         let mut duplicate_recipe = x.recipes[0];

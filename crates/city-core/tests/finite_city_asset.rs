@@ -83,3 +83,22 @@ fn original_50000_contract_refuses_unapproved_demolition_cost_atomically(){
     assert!(e.leases().iter().flatten().any(|l|l.actor==7&&l.occupied));
     assert!(capital(&e)["retired_at"].is_null());
 }
+
+#[test]
+fn exact_boot_pool_exhaustion_keeps_idle_day_close_and_original_cost_history(){
+    let mut input=fixture::input();input["boot"]["profile"]=json!(mycity_core::boot::LOCAL_EXACT_PROFILE);
+    let mut e=commissioned_city(input);assert!(e.maintenance_summary().is_none());
+    for day in 1..=4 {
+        advance(&mut e,day*DAY);
+        apply(&mut e,Caller::System,Action::TownSettle{profile_id:1});
+    }
+    let v=e.world().view();let power=v.stocks.iter().find(|s|s.id==3002).unwrap();
+    assert_eq!((power.quantity.value(),power.basis.value()),(0,0));
+    assert_eq!((power.origin_quantity.value(),power.origin_basis.value(),power.offset.value()),(400000,730,400000));
+    let raw=v.stocks.iter().find(|s|s.id==15).unwrap();assert_eq!((raw.quantity.value(),raw.basis.value()),(638,638));
+    let town=v.town.unwrap();assert_eq!(town.state.settled_day,4);
+    assert_eq!((town.state.last_summary.produced.value(),town.state.last_summary.actual_sales.value(),town.state.last_summary.wages_accrued.value()),(0,0,0));
+    let tax=town.state.tax_cursors.as_slice()[0];assert_eq!((tax.cumulative_assessed.value(),tax.retained_earnings_cents),(472,189));
+    assert_eq!(capital(&e)["charged"],json!(1200));assert_eq!(cash(&e,7),72835);
+    assert_eq!(v.accounts.iter().map(|a|a.cash.value()).sum::<i64>(),3100000);
+}

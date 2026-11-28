@@ -199,6 +199,7 @@ impl Snapshot {
     pub(crate) fn source_snapshot(&self) -> u64 { self.source_snapshot }
     pub(crate) fn at(&self) -> GameTime { self.at }
     pub(crate) fn last_receipt(&self) -> u64 { self.last_receipt }
+    pub(crate) fn revision(&self) -> u64 { self.base_revision }
     pub(crate) fn profile(&self) -> &Profile { &self.profile }
     pub(crate) fn component_generation(&self, id: u64) -> Option<u64> {
         self.components.iter().find(|c| c.id == id).map(|c| c.generation)

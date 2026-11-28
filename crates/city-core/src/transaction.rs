@@ -729,6 +729,7 @@ impl Engine {
             engine.world.exchange.as_ref(),
             None,
             engine.world.town.map(|town| town.state.settled_day),
+            engine.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref()),
         )?;
         let owned_capacity = engine.owned_capacity_bytes();
         if owned_capacity > ENGINE_BYTE_BUDGET {
@@ -1099,6 +1100,7 @@ impl Engine {
                 candidate.world.exchange.as_ref(),
                 candidate.timeline.as_ref(),
                 candidate.world.town.map(|town| town.state.settled_day),
+                candidate.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref()),
             )
             .is_err()
             {
@@ -2224,12 +2226,22 @@ impl Engine {
             crate::continuous_supply::check_joint_peak(joint,ENGINE_BYTE_BUDGET,self.world.continuous_supply.as_deref().map_or(0,crate::continuous_supply::Runtime::owned_bytes))?;
         }
         if self.world.facility_work.is_some(){
+            // Optional domains being present does not create their candidates.
+            // Mirror the actual creators below; all live and cloned runtimes,
+            // original read scratch, workspaces and the final joint gate remain.
+            // Older registration/production modes keep their prior admission
+            // outcomes. Only the explicit live-maintenance strategy uses this path.
+            let legacy_reserve=self.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref()).is_none_or(|m|!m.is_live());
+            let needs_service=legacy_reserve||env.actions.iter().any(|a|matches!(a,Action::Timeline{..}|Action::ServiceDelivery{..}|Action::HousingLease{..}));
+            let needs_education=legacy_reserve||env.actions.iter().any(|a|matches!(a,Action::Education{..}|Action::Venue{command:crate::venue_runtime::Command::SafeExit{..},..}));
+            let needs_qualification=legacy_reserve||env.actions.iter().any(|a|matches!(a,Action::Qualification{..}));
+            let needs_venue=legacy_reserve||env.actions.iter().any(|a|matches!(a,Action::Venue{..}));
             let joint=service_working_base
                 .saturating_add(self.world.continuous_supply.as_deref().map_or(0,|r|r.owned_bytes()+crate::continuous_supply::MAX_WORKSPACE_BYTES))
-                .saturating_add(self.world.service_needs.as_deref().map_or(0,crate::service_needs::Runtime::candidate_bytes_for))
-                .saturating_add(self.world.education.as_ref().map_or(0,|_|crate::education_authority::candidate_bytes()))
-                .saturating_add(self.world.qualification.as_ref().map_or(0,|_|crate::qualification_authority::candidate_bytes()))
-                .saturating_add(self.world.venue.as_ref().map_or(0,|_|crate::venue_runtime::UseCandidate::payload_bytes()));
+                .saturating_add(if needs_service{self.world.service_needs.as_deref().map_or(0,crate::service_needs::Runtime::candidate_bytes_for)}else{0})
+                .saturating_add(if needs_education{self.world.education.as_ref().map_or(0,|_|crate::education_authority::candidate_bytes())}else{0})
+                .saturating_add(if needs_qualification{self.world.qualification.as_ref().map_or(0,|_|crate::qualification_authority::candidate_bytes())}else{0})
+                .saturating_add(if needs_venue{self.world.venue.as_ref().map_or(0,|_|crate::venue_runtime::UseCandidate::payload_bytes())}else{0});
             let maintenance_copy=self.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref())
                 .map_or(0,|r|r.owned_bytes());
             crate::facility_authority::check_peak(joint.saturating_add(maintenance_copy),ENGINE_BYTE_BUDGET)?;
@@ -2359,6 +2371,10 @@ impl Engine {
                 Action::FacilityWork{command}=>{
                     if env.actions.len()!=1{return Err(TxError::InvalidOperation);}
                     let at=crate::education_authority::completed(timeline.as_ref())?;
+                    if let crate::facility_authority::Command::Suspend{contract_id}=command {
+                        facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()).ok_or(TxError::InvalidOperation)?
+                            .suspend(&self.world,caller,contract_id,at,env.operation_id,&mut resources,&leases)?;
+                    }else{
                     let mut ledger=BootLedger{base:EconomicLedger{world:&self.world,accounts:&mut accounts,stocks:&mut stocks},resources:&mut resources,leases:&mut leases,next_token:&mut next_token};
                     if matches!(command,crate::facility_authority::Command::Stop{..}){if let Some(supply)=continuous_supply.as_deref_mut(){let root=crate::continuous_supply::source_root(&self.world,supply)?;supply.stop_for_operator(&mut ledger,at,env.operation_id,root,next_revision)?;}}
                     let before=crate::facility_authority::paid_snapshot(self.world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?);
@@ -2370,6 +2386,7 @@ impl Engine {
                     }
                     crate::facility_authority::record_actual_wages(&self.world,before,&c.runtime,env.operation_id,at,&mut housing_wage_window)?;
                     facility_work=Some(c.runtime);facility_member=Some(c.ledger);
+                    }
                 },
                 Action::ContinuousSupply {command}=>{
                     let runtime=continuous_supply.as_deref_mut().ok_or(TxError::InvalidOperation)?;
@@ -2670,6 +2687,7 @@ impl Engine {
                         return Err(TxError::InvalidOperation);
                     }
                     let before = *p;
+                    let maintenance_suspended=facility_work.as_deref().and_then(|r|r.maintenance.as_deref()).is_some_and(|m|m.suspends(p.id));
                     prepare_construction(
                         caller,
                         command,
@@ -2685,6 +2703,7 @@ impl Engine {
                         &mut created_tokens[action_index],
                         timeline.as_ref(),
                         town.as_ref(),
+                        maintenance_suspended,
                     )?;
                     if let Some(asset) = asset_capital.as_deref_mut() {
                         if self.world.region.is_some() { return Err(TxError::InvalidOperation); }
@@ -4304,6 +4323,9 @@ impl Engine {
                     created_tokens[action_index] = token;
                 }
                 Action::ReserveCapacity { resource, units } => {
+                    if let Some(m)=facility_work.as_deref().and_then(|r|r.maintenance.as_deref()) {
+                        if m.is_live()&&construction.is_some_and(|p|p.operating_resource==resource)&&m.is_due()? {return Err(TxError::Capacity);}
+                    }
                     if self.time_capacity.as_deref().is_some_and(|s| s.manages(resource)) { return Err(TxError::Unauthorized); }
                     if self.world.venue.as_deref().is_some_and(|v| v.is_managed(resource)) {
                         return Err(TxError::Unauthorized);
@@ -4608,6 +4630,7 @@ impl Engine {
             exchange.as_ref(),
             timeline.as_ref(),
             town.as_ref().map(|market| market.settled_day),
+            facility_work.as_deref().and_then(|r|r.maintenance.as_deref()),
         )?;
         if let (Some(runtime), Some(exit)) = (self.world.venue.as_deref(), town.as_ref().and_then(|state| state.exit)) {
             if exit.phase == crate::town_runtime::ExitPhase::Closed
@@ -4774,6 +4797,7 @@ fn validate_construction_binding(
     exchange: Option<&crate::exchange::Exchange>,
     timeline: Option<&crate::timeline::Timeline>,
     settled_day: Option<u64>,
+    maintenance:Option<&crate::maintenance_authority::Runtime>,
 ) -> Result<(), TxError> {
     let Some(project) = project else {
         return Ok(());
@@ -4806,7 +4830,7 @@ fn validate_construction_binding(
             .ok_or(TxError::Resource)?;
         let expected = project
             .operating_base_capacity
-            .checked_add(if project.operating_published {
+            .checked_add(if project.operating_published && !maintenance.is_some_and(|m|m.suspends(project.id)) {
                 project.operating_units
             } else {
                 0
@@ -5176,15 +5200,19 @@ fn prepare_town_settlement(
             .accounts
             .get(stock.owner)
             .map_err(|_| TxError::InvalidHandle)?;
+        // The planner consumes available lots, not an exhausted Boot pool's
+        // retained historical origin. Keep real basis, so residual cost cannot
+        // disappear through this read-only projection. Never rewrite the Stock.
+        let empty=stock.quantity==Quantity::ZERO;
         inventories.push(InventorySnapshot {
             stock_id: *id,
             owner: owner.id,
             good: crate::town_runtime::commodity_good(stock.commodity),
             quantity: stock.quantity,
             spendable_basis: stock.basis,
-            origin_quantity: stock.origin_quantity,
-            origin_basis: stock.origin_basis,
-            offset: stock.offset,
+            origin_quantity: if empty{Quantity::ZERO}else{stock.origin_quantity},
+            origin_basis: if empty{Money::ZERO}else{stock.origin_basis},
+            offset: if empty{Quantity::ZERO}else{stock.offset},
         });
     }
 
@@ -6360,6 +6388,7 @@ fn prepare_construction(
     created_token: &mut Option<CapacityToken>,
     timeline: Option<&crate::timeline::Timeline>,
     town: Option<&crate::town_runtime::MarketState>,
+    maintenance_suspended:bool,
 ) -> Result<(), TxError> {
     use crate::construction::{EffectKind, EngineCommand, GateDecision, Receipt as CReceipt};
     let mut candidate = *project;
@@ -6833,10 +6862,11 @@ fn prepare_construction(
                     .iter_mut()
                     .find(|resource| resource.id == candidate.operating_resource)
                     .ok_or(TxError::Resource)?;
-                let restored = resource
-                    .capacity
-                    .checked_sub(candidate.operating_units)
-                    .ok_or(TxError::Capacity)?;
+                let restored = if maintenance_suspended {
+                    // Already removed by temporary maintenance, not withdrawn twice.
+                    if resource.capacity!=candidate.operating_base_capacity{return Err(TxError::Capacity);}
+                    resource.capacity
+                }else{resource.capacity.checked_sub(candidate.operating_units).ok_or(TxError::Capacity)?};
                 if resource
                     .reserved
                     .checked_add(resource.occupied)
@@ -7372,7 +7402,7 @@ impl Action {
     /// Only management of existing obligations can draw on storage's emergency reserve.
     pub fn is_responsibility_control(&self) -> bool {
         if matches!(self,Self::TimeCapacity{command:crate::time_capacity::Command::Cancel{..}|crate::time_capacity::Command::Exit{..}|crate::time_capacity::Command::SetPolicy{..}}) {return true;}
-        if matches!(self,Self::FacilityWork{command:crate::facility_authority::Command::Stop{..}|crate::facility_authority::Command::Pay{..}}){return true;}
+        if matches!(self,Self::FacilityWork{command:crate::facility_authority::Command::Stop{..}|crate::facility_authority::Command::Pay{..}|crate::facility_authority::Command::Suspend{..}}){return true;}
         if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Stop|crate::continuous_supply::Command::Fault{..}}){return true;}
         if matches!(self,Self::Qualification{command:crate::qualification_authority::Command::Complete{..}|crate::qualification_authority::Command::Revoke{..}}){return true;}
 

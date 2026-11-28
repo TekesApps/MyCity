@@ -1,0 +1,200 @@
+[
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-facility_operation-fixed",
+      "--exact",
+      "legacy_housing_header_stays_legal_before_the_original_wait_boundary",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 0.813935333,
+    "program_sha256": "3b699ab96d768dde978a740359953dcdf50f6668b9c80ac338812a68c1323873",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "1",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-construction_engine-fixed",
+      "--exact",
+      "construction_action_and_journal_records_stay_inside_frozen_engine_budget",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 0.725746583,
+    "program_sha256": "9308a054f77596a299cd81f91de5559128464f5c305047659564059039bf79a3",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "1",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-maintenance_sources-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 1.0346699579999998,
+    "program_sha256": "553168842b50a30f9fe6357a1576ff8e790e87067325e451fc5c0df8d259f108",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "4",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-finite_city_asset-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 2.7469012499999996,
+    "program_sha256": "768bb3ce1bc08e3c1a75889003d1226a274865b83db2ffc21bd21b6a348a0cf8",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "4",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-maintenance_outage-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 15.027993165999998,
+    "program_sha256": "2c4aee722cf9bacc2fd4716dcd59621f98b9bc391ec0788c7a4fb3a2c080efbd",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "4",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-mycity_core-fixed",
+      "--exact",
+      "town_economy::tests::empty_available_inventory_still_rejects_residual_cost",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 0.7146094589999983,
+    "program_sha256": "91e4787b2137e31190cc657905919d9bb4fa108522dca1a662636438d6907616",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "1",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-core-facility_operation-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 4.253234082999999,
+    "program_sha256": "3b699ab96d768dde978a740359953dcdf50f6668b9c80ac338812a68c1323873",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "13",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-storage-maintenance_store-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 32.832357917,
+    "program_sha256": "65562b6ea5f72f7331a9d738fd2cf677717f13dca63a41be96b8879c355f33b9",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "2",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-storage-facility_operation_store-fixed",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 18.770461584000003,
+    "program_sha256": "067d3ad5bb0010fd36f6e6e697893aef75cc645fa5b696d1e7a7c07dfd4e49cf",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "5",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  {
+    "command": [
+      "/Users/frankqin/dev/MyCity/work/maintenance-outage-20261029/final11-city-headless-water_treatment_due-fixed",
+      "--exact",
+      "actual_v2_normal_role_retains_production_move_save_and_returns_original_pool",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 11.861856666999998,
+    "program_sha256": "9f7a8881851e7de19efffb0636d9fc556a0dbddfa05610688b16ec46d9844d26",
+    "source": "final11-source-manifest.json",
+    "summaries": [
+      [
+        "ok",
+        "1",
+        "0",
+        "0"
+      ]
+    ]
+  }
+]
