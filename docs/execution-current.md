@@ -1,5 +1,9 @@
 # 当前执行清单
 
+v0.5.235 同步 [#159 关闭回执](evidence/maintenance-repair-20261128/closure.json)（2026-11-28T08:53:18Z）。[v0.5.234 实现、验证及未测范围](evidence/maintenance-repair-20261128/STATUS.md)，提交 `e55f44d7610f`，直接发布，无 PR。单资产真实到期、停机、工料和费用、续办、复位及持久恢复已完成有限验收。#36、#117、#21 完整范围仍开放。
+
+当前共享接线 0，独立准备 0。本阶段新验收业务 1、历史补关 0、缺陷关闭 0，18 个完整源码包仍在积压，可靠周期起点未知。可选下一步由现有入口验证 #21 的同存档有限城决策、结果和冷恢复，尚未派工。
+
 v0.5.234 发布 [#159 实际维修、读档续办与恢复使用](evidence/maintenance-repair-20261128/STATUS.md)。有限合同验收通过，Issue 关闭回执在发布后回填。
 
 v0.5.233 同步 [#160 关闭回执](evidence/maintenance-outage-final11/closure.json)。游戏实现与验收见 [v0.5.232](evidence/maintenance-outage-final11/STATUS.md)。#159 接续实际维修、续办与复位。

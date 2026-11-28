@@ -1,38 +1,16 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-28T08:13:43Z",
-  "source_head": "v0.5.232 5e87a00",
-  "candidate": "159 actual maintenance execution chain in progress; no full acceptance",
+  "last_snapshot_at": "2026-11-28T08:53:18Z",
+  "source_head": "v0.5.234 e55f44d7610f290bafe617c6536dc1b7af30ef28",
+  "candidate": "#159 finite maintenance accepted and closed; no active shared work",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
     "independent_preparations": 2,
     "reason_for_adjustment_required": true
   },
-  "active_shared_work": [
-    {
-      "issue": 159,
-      "owner": "root",
-      "stage": "开发中",
-      "file_ownership": [
-        "crates/city-core/src/maintenance_authority.rs",
-        "crates/city-core/src/asset_maintenance.rs original candidate revision/restore/owned",
-        "crates/city-core/src/facility_authority.rs original optional backing/registration/validation",
-        "crates/city-core/src/assembly.rs optional layout/owned",
-        "crates/city-core/src/transaction.rs original Prepared commissioning and narrow summary",
-        "crates/city-core/src/transaction/venue_driver.rs maintenance-bound venue purpose only",
-        "crates/city-core/src/lib.rs module registration",
-        "crates/city-core/tests/maintenance_sources.rs",
-        "crates/city-core/tests/asset_maintenance.rs",
-        "tests/fixtures/facility-work/opening.rs legacy maintenance None",
-        "tests/fixtures/finite-city/maintenance_opening.rs",
-        "linked design/issue/evidence"
-      ],
-      "acceptance_card": "docs/asset-maintenance-runtime.md",
-      "remaining": "actual repair/expense/resumption/restore and maintenance Store/normal"
-    }
-  ],
+  "active_shared_work": [],
   "active_independent_preparations": [],
   "counting_rules": {
     "parents_are_not_active_work": true,
@@ -102,7 +80,8 @@
       136,
       137,
       151,
-      155
+      155,
+      159
     ],
     "historical_backfill_business": [],
     "defects_closed": [
@@ -890,13 +869,13 @@
     }
   ],
   "phase_result": {
-    "business_accepted": 0,
+    "business_accepted": 1,
     "historical_backfill": 0,
     "defects_accepted": 0,
     "issue_closures_pending": false,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/issue-granularity-coordination-20261119/STATUS.md",
-    "cycles": "unknown reliable start; doc/issue coordination only, not verification time"
+    "proof": "docs/evidence/maintenance-repair-20261128/STATUS.md",
+    "cycles": "unknown reliable start; the verification window is not development time"
   },
   "queued_next_102": {
     "owner": "root",
@@ -912,32 +891,26 @@
     "production_changed": false,
     "business_close_delta": 0
   },
-  "latest_active_evidence": "docs/evidence/maintenance-runtime-20261029/REGISTRATION.md",
-  "near_term_objective": "sustainable finite common city by consuming existing deliveries;151 closed;159 is sole active seam",
+  "near_term_objective": "Optionally validate one existing same-save #21 finite city workflow before assigning further integration work.",
   "next_acceptance_preparation": {
-    "state": "both original159 preparations frozen;0 active",
-    "owner": "root consumes already delivered fixed sources and original36 candidate",
+    "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
-    "business": [],
-    "defects": [
-      157
+    "business": [
+      159
     ],
+    "defects": [],
     "historical": [],
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0,
-    "evidence": "docs/evidence/finite-city-road-intake-20261029/closure.json",
+    "evidence": "docs/evidence/maintenance-repair-20261128/closure.json",
     "reliable_cycle_start": "unknown"
   },
   "next_finite_city": {
     "issue": 21,
-    "owner": "root; not activated",
-    "scope": "minimum actual same-business/no-new-pool segmentation cost comparison before claiming equivalent batching",
-    "dependencies": [
-      "current old nonfuel pool policy and original service export path",
-      "fixed original business inputs and independent time-only split"
-    ],
+    "state": "optional; not dispatched",
+    "scope": "Use the existing common save and operator entry to verify one finite city decision, observable outcomes, and cold recovery.",
     "write_authority": [],
     "no_new_model_batches": true
   },
@@ -1021,20 +994,86 @@
         "evidence": "docs/evidence/payroll-members-runtime-20261028/closure.json",
         "reliable_cycle_start": "unknown"
       }
+    },
+    {
+      "last_snapshot_at": "2026-11-28T08:13:43Z",
+      "source_head": "v0.5.232 5e87a00",
+      "candidate": "159 actual maintenance execution chain in progress; no full acceptance",
+      "active_shared_work": [
+        {
+          "issue": 159,
+          "owner": "root",
+          "stage": "开发中",
+          "file_ownership": [
+            "crates/city-core/src/maintenance_authority.rs",
+            "crates/city-core/src/asset_maintenance.rs original candidate revision/restore/owned",
+            "crates/city-core/src/facility_authority.rs original optional backing/registration/validation",
+            "crates/city-core/src/assembly.rs optional layout/owned",
+            "crates/city-core/src/transaction.rs original Prepared commissioning and narrow summary",
+            "crates/city-core/src/transaction/venue_driver.rs maintenance-bound venue purpose only",
+            "crates/city-core/src/lib.rs module registration",
+            "crates/city-core/tests/maintenance_sources.rs",
+            "crates/city-core/tests/asset_maintenance.rs",
+            "tests/fixtures/facility-work/opening.rs legacy maintenance None",
+            "tests/fixtures/finite-city/maintenance_opening.rs",
+            "linked design/issue/evidence"
+          ],
+          "acceptance_card": "docs/asset-maintenance-runtime.md",
+          "remaining": "actual repair/expense/resumption/restore and maintenance Store/normal"
+        }
+      ],
+      "phase_result": {
+        "business_accepted": 0,
+        "historical_backfill": 0,
+        "defects_accepted": 0,
+        "issue_closures_pending": false,
+        "whole_packages_retired": 0,
+        "proof": "docs/evidence/issue-granularity-coordination-20261119/STATUS.md",
+        "cycles": "unknown reliable start; doc/issue coordination only, not verification time"
+      },
+      "latest_active_evidence": "docs/evidence/maintenance-runtime-20261029/REGISTRATION.md",
+      "near_term_objective": "sustainable finite common city by consuming existing deliveries;151 closed;159 is sole active seam",
+      "next_acceptance_preparation": {
+        "state": "both original159 preparations frozen;0 active",
+        "owner": "root consumes already delivered fixed sources and original36 candidate",
+        "write_authority": []
+      },
+      "latest_completed_batch": {
+        "business": [],
+        "defects": [
+          157
+        ],
+        "historical": [],
+        "full_source_handoff_backlog": 18,
+        "source_handoff_backlog_delta": 0,
+        "evidence": "docs/evidence/finite-city-road-intake-20261029/closure.json",
+        "reliable_cycle_start": "unknown"
+      },
+      "next_finite_city": {
+        "issue": 21,
+        "owner": "root; not activated",
+        "scope": "minimum actual same-business/no-new-pool segmentation cost comparison before claiming equivalent batching",
+        "dependencies": [
+          "current old nonfuel pool policy and original service export path",
+          "fixed original business inputs and independent time-only split"
+        ],
+        "write_authority": [],
+        "no_new_model_batches": true
+      },
+      "next_existing_delivery": {
+        "issue": 159,
+        "owner": "root sole shared writer/integration/acceptance",
+        "stage": "active root shared seam, not accepted",
+        "deliverable": "one commissioned asset actual exposure -> earliest maintenance due -> real worker-seconds/material receipt; no fake construction-to-maintenance reuse",
+        "current_gap": "actual repair/expense/resumption/restore and maintenance Store/normal",
+        "read_only_preparation": "existing frozen36 candidate and maintenance opening consumed;no new preparation required",
+        "deferred": 94
+      }
     }
   ],
   "last_closed_defect": {
     "issue": 160,
     "closed_at": "2026-11-28T08:13:43Z",
     "evidence": "docs/evidence/maintenance-outage-final11/closure.json"
-  },
-  "next_existing_delivery": {
-    "issue": 159,
-    "owner": "root sole shared writer/integration/acceptance",
-    "stage": "active root shared seam, not accepted",
-    "deliverable": "one commissioned asset actual exposure -> earliest maintenance due -> real worker-seconds/material receipt; no fake construction-to-maintenance reuse",
-    "current_gap": "actual repair/expense/resumption/restore and maintenance Store/normal",
-    "read_only_preparation": "existing frozen36 candidate and maintenance opening consumed;no new preparation required",
-    "deferred": 94
   }
 }

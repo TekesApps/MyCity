@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-28",
-  "release": "v0.5.233",
+  "release": "v0.5.235",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -833,11 +833,13 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "以原Issue实际回填为准；源码候选不当真实provider/业务完成",
+      "remaining": "单资产首周期普通电气保养 #159 已关闭。仍需桥梁与其他设备、后续周期现场/用工和完整维护策略。",
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "a4a92459eaae1c0844c98912fbcd58e99403be4725a13d72281556fad3872e6f"
+      "accepted_child_evidence": {
+        "159": "docs/evidence/maintenance-repair-20261128/STATUS.md"
+      }
     },
     {
       "issue": 37,
@@ -2726,7 +2728,10 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "bf479e22442741d0fc887ef679f2b40f4fe6f2cbc50513cb88c50e8df5d73545"
+      "issue_body_sha256": "bf479e22442741d0fc887ef679f2b40f4fe6f2cbc50513cb88c50e8df5d73545",
+      "accepted_child_evidence": {
+        "159": "https://github.com/TekesApps/MyCity/issues/117#issuecomment-7236879501"
+      }
     },
     {
       "issue": 118,
@@ -3914,15 +3919,9 @@
       "title": "单资产电气保养：临时停机、实际工料费用及恢复",
       "url": "https://github.com/TekesApps/MyCity/issues/159",
       "parent": 36,
-      "stage": "开发中",
-      "owner": "当前root共享唯一writer/集成验收；两准备已冻结",
-      "write_authority": [
-        "原36 asset_maintenance.rs/专属候选tests（worker冻结后root接收）",
-        "maintenance_opening.rs与来源tests",
-        "root facility_work.rs/旧provider拒绝",
-        "maintenance_authority/assembly/transaction/timeline_driver/member_activity/asset_cost_authority按具体接线",
-        "新增restore/decoder文件须先固定"
-      ],
+      "stage": "完成",
+      "owner": "root 已完成集成与验收，写权已释放",
+      "write_authority": [],
       "scope": "一个真实新投运电气被动支撑部件，30DAY日历保养，4人实际工时/相容材料，暂时停机与费用恢复",
       "required_capabilities": [
         "原construction投运及151资本来源",
@@ -3937,11 +3936,11 @@
         "原票/WAL/checkpoint冷恢复与写入中断",
         "旧18/Journal/default/同槽/受影响共享/normal与owned工作区"
       ],
-      "remaining": "实际领料、用工、费用、续办与恢复供用，及新维修 Store/normal",
-      "evidence": "docs/evidence/maintenance-outage-final11/STATUS.md",
-      "pr": "本阶段无PR；root直接集成的进行中检查点",
-      "implementation_tags": "v0.5.232 真实到期、安全停机与停机恢复",
-      "issue_body_sha256": "d82fd59dbe5aa63d5892241940901e9bf23fd6bd4f7643396ef040b0148587d3"
+      "remaining": "本单资产有限合同已验收关闭；#36/#117 完整范围仍开放",
+      "evidence": "docs/evidence/maintenance-repair-20261128/STATUS.md",
+      "pr": "直接发布，无 PR",
+      "implementation_tags": "v0.5.234 e55f44d7610f290bafe617c6536dc1b7af30ef28",
+      "closed_at": "2026-11-28T08:53:18Z"
     },
     {
       "issue": 160,
@@ -4203,14 +4202,14 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.232 published",
-    "shared_core_in_progress": 1,
+    "source_baseline": "v0.5.234 published",
+    "shared_core_in_progress": 0,
     "independent_preparations_active": 0,
     "limits": [
       1,
       2
     ],
-    "note": "#160 closed; #159 repair in progress"
+    "note": "#159 closed; #21 optional, not dispatched; no outstanding publication"
   },
   "historical_execution_updates": [
     {

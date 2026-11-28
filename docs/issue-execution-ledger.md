@@ -1,5 +1,9 @@
 # MyCity Issue 执行与验收台账
 
+v0.5.235 同步 [#159 关闭回执](evidence/maintenance-repair-20261128/closure.json)（2026-11-28T08:53:18Z）。[v0.5.234 实现、验证及未测范围](evidence/maintenance-repair-20261128/STATUS.md)，提交 `e55f44d7610f`，直接发布，无 PR。单资产真实到期、停机、工料和费用、续办、复位及持久恢复已完成有限验收。#36、#117、#21 完整范围仍开放。
+
+当前共享接线 0，独立准备 0。本阶段新验收业务 1、历史补关 0、缺陷关闭 0，18 个完整源码包仍在积压，可靠周期起点未知。可选下一步由现有入口验证 #21 的同存档有限城决策、结果和冷恢复，尚未派工。
+
 v0.5.233 同步 [#160 关闭回执](evidence/maintenance-outage-final11/closure.json)。游戏实现与验收见 [v0.5.232](evidence/maintenance-outage-final11/STATUS.md)。#159 接续实际维修、续办与复位。
 
 **当前v0.5.231设计收敛与Issue台账同步：**本版本仅同步设计文档补充（[模型粒度收敛](model-granularity-and-convergence.md)、[概率分桶错峰](regional-probabilistic-decisions.md)）与GitHub/本地Issue台账：补登既有未关缺陷[#160](https://github.com/TekesApps/MyCity/issues/160)，并在[#6](https://github.com/TekesApps/MyCity/issues/6)与[#49](https://github.com/TekesApps/MyCity/issues/49)下新增未派工`stage:todo`有界业务子任务[#161](https://github.com/TekesApps/MyCity/issues/161)（汇点可达势场预筛）与[#162](https://github.com/TekesApps/MyCity/issues/162)（增量脏标记粗汇总层），同步更新`#6/#49/#61/#62/#73/#98/#101/#141/#142`。[统筹回执](evidence/issue-granularity-coordination-20261119/STATUS.md)。游戏源码与已发布验证仍为`v0.5.229`；工作区未提交的`#159/#160`代码及24份M0保留WIP原样保留不随本tag发布；当前唯一共享在制仍为`#159`（`1+0`），本阶段新验收业务`0`/历史补关`0`/缺陷关闭`0`/18包积压不变，可靠起点仍`unknown`。
