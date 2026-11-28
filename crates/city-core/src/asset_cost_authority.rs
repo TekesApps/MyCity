@@ -260,7 +260,9 @@ pub(crate) fn check_original(scope:crate::arena::Scope,opening:Opening,state:Sta
     let valid_event=match ctx.event {
         Event::Commission{..}=>matches!(action,Some(Action::Construction{command:C::AcceptInspection{accepted:true,..}})),
         Event::Stop{..}=>matches!(action,Some(Action::Construction{command:C::Start})),
-        Event::Expense{..}=>matches!(action,Some(Action::Construction{..})),
+        Event::Expense{..}=>matches!(action,Some(Action::Construction{..}))
+            || (record.actor==0 && matches!(action,Some(Action::Timeline{command:crate::timeline::Command::Advance{..}}))
+                && record.facility_context().is_some_and(|c| c.maintenance.is_some() && c.contracts.iter().flatten().any(|e|e.interval.is_some()))),
         Event::Assessment{..}=>matches!(action,Some(Action::TownSettle{..}|Action::TownTransportSettle{..})),
         Event::Retirement{..}=>matches!(action,Some(Action::Construction{command:C::Close})),
     };

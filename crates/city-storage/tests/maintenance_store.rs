@@ -1,34 +1,20 @@
 //! Original Store evidence for #159 outage and #160 exhausted-lot projection.
-use mycity_core::{boot::{Command as B,Facility},construction::{EngineCommand as C,GateDecision,OPERATION_PREFIX},
-    facility_authority::Command as F,housing,service_delivery_authority::{Command as D,Motion},
-    timeline::{Command as T,PayrollSpec,Cycle,DAY},transaction::{Action,Caller,Envelope},units::{Money,GameTime}};
+use mycity_core::{boot::{Command as B,Facility},facility_authority::Command as F,
+    timeline::DAY,transaction::{Action,Caller,Envelope}};
 use mycity_storage::{Store,WritePoint};
 use std::{fs,path::{Path,PathBuf},io};
 use serde_json::{Value,json};
 #[path="../../../tests/fixtures/finite-city/maintenance_opening.rs"]mod fixture;
 const RULES:&str="finite-maintenance-v1";
-const COMMISSION:u64=61200;
-const DUE:u64=30*DAY+COMMISSION;
+#[path="support/maintenance.rs"]mod support;
+use support::{advance,apply,request,COMMISSION,DUE};
 fn dir(label:&str)->PathBuf{let base=PathBuf::from(std::env::var_os("MYCITY_MAINTENANCE_ROOT").expect("retained SSD root required")).canonicalize().unwrap();assert!(base.starts_with("/Volumes/HP P900/dev/MyCity/work"));let p=base.join(label);fs::create_dir(&p).unwrap();println!("RETAINED_MAINTENANCE_STORE={}",p.display());p}
-fn request(s:&Store,action:Action)->Envelope{let(scope,revision)=s.engine().unwrap().world().scope_revision();Envelope{world:scope.world(),branch:scope.branch(),operation_id:10_000_000+s.committed_sequence(),expected_revision:revision,actions:vec![action]}}
-fn apply(s:&mut Store,caller:Caller,action:Action)->Envelope{let e=request(s,action);let out=s.execute(caller,e.clone()).unwrap();assert!(out.model.is_ok(),"{e:?}: {out:?}");e}
-fn effect(s:&mut Store,actor:u32,command:C)->Envelope{let p=s.engine().unwrap().world().view().construction.unwrap();let mut e=request(s,Action::Construction{command});e.operation_id=OPERATION_PREFIX|(p.id<<32)|u64::from(p.next_effect);let out=s.execute(Caller::Account(actor),e.clone()).unwrap();assert!(out.model.is_ok(),"{e:?}: {out:?}");e}
-fn advance(s:&mut Store,target:u64){for _ in 0..8192{let p=s.engine().unwrap().timeline().unwrap().progress;if p.target.is_none()&&p.last_complete==target{return;}apply(s,Caller::System,Action::Timeline{command:T::Advance{target,limit:256}});}panic!("unfinished {target}");}
 fn setup(p:&Path,maintenance:bool)->Store {
     let(raw,resources)=if maintenance{(fixture::registered_input(),fixture::registered_resources())}else{(fixture::base_input(),fixture::resources())};
     let bytes=serde_json::to_vec(&raw).unwrap();fs::write(p.join("opening.json"),&bytes).unwrap();
     let mut s=Store::create(&p.join("world"),&bytes,resources,RULES).unwrap();
-    apply(&mut s,Caller::System,Action::Timeline{command:T::Enable});
-    let offer:housing::GenesisLeaseOffer=serde_json::from_value(raw["housing"]["lease_offers"][0].clone()).unwrap();
-    apply(&mut s,Caller::Account(2),Action::HousingLease{offer_id:901,offer_sha256:housing::genesis_lease_offer_sha256(offer)});
-    apply(&mut s,Caller::System,Action::Timeline{command:T::AddPayroll{spec:PayrollSpec{id:21,payer:7,payee:2,home_city:0,hourly_cents:Money::new(10).unwrap(),cycle:Cycle::Daily,ends_at:3*DAY}}});
-    for(actor,command)in[(7,C::File),(2,C::DecideGate{gate_id:1,decision:GateDecision::Accepted,evidence_id:11}),(1,C::DecideGate{gate_id:2,decision:GateDecision::Accepted,evidence_id:12}),(7,C::Prepare)]{apply(&mut s,Caller::Account(actor),Action::Construction{command});}
-    effect(&mut s,7,C::Start);
-    for(facility,target)in[(Facility::Pump,60),(Facility::Generator,120)]{apply(&mut s,Caller::System,Action::Boot{command:B::Start{facility,reverse_request:false}});advance(&mut s,target);}
-    advance(&mut s,28800);apply(&mut s,Caller::Account(3),Action::ServiceDelivery{command:D::Accept{household:7,crew:1}});advance(&mut s,33900);
-    assert_eq!(s.engine().unwrap().service_needs_summary().unwrap().delivery.unwrap().trips[0].motion,Motion::Finished);
-    advance(&mut s,COMMISSION);effect(&mut s,4,C::Work{at:GameTime::new(COMMISSION as i64).unwrap(),elapsed_seconds:COMMISSION as u32,worker_seconds:28800});
-    effect(&mut s,4,C::SubmitInspection);effect(&mut s,1,C::AcceptInspection{inspector:1,accepted:true});s
+    support::commission(&mut s,&raw);
+    s
 }
 fn cold(p:&Path,s:Store,replay:Option<(u32,Envelope)>,label:&str){
     use std::{process::{Command,Stdio},time::{Duration,Instant}};

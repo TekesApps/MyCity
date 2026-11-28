@@ -1,0 +1,198 @@
+[
+  {
+    "case": "facility_operation",
+    "filter": "legacy_housing_header_stays_legal_before_the_original_wait_boundary",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation-e88d1724445ab42f",
+      "--exact",
+      "legacy_housing_header_stays_legal_before_the_original_wait_boundary",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.02s"
+    ]
+  },
+  {
+    "case": "construction_engine",
+    "filter": "construction_action_and_journal_records_stay_inside_frozen_engine_budget",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/construction_engine-3261137361531803",
+      "--exact",
+      "construction_action_and_journal_records_stay_inside_frozen_engine_budget",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.01s"
+    ]
+  },
+  {
+    "case": "maintenance_sources",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_sources-bb9b2519978ee7ae",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s"
+    ]
+  },
+  {
+    "case": "maintenance_outage",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_outage-fab41583e939b417",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.06s"
+    ]
+  },
+  {
+    "case": "facility_operation_store",
+    "filter": "forged_income_window_and_matching_local_hash_cannot_replace_the_original_receipt",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation_store-50fa858f909ce1d8",
+      "--exact",
+      "forged_income_window_and_matching_local_hash_cannot_replace_the_original_receipt",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.60s"
+    ]
+  },
+  {
+    "case": "maintenance_repair_role",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_repair_role-79060acc0409dee5",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 45.69s"
+    ]
+  },
+  {
+    "case": "maintenance_repair",
+    "filter": "actual_repair_stops_exits_cold_opens_and_reenters_with_original_debt_and_cost",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_repair-7f2ba15ae9e53580",
+      "--exact",
+      "actual_repair_stops_exits_cold_opens_and_reenters_with_original_debt_and_cost",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 47.34s"
+    ]
+  },
+  {
+    "case": "maintenance_repair",
+    "filter": "!",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_repair-7f2ba15ae9e53580",
+      "--skip",
+      "actual_repair_stops_exits_cold_opens_and_reenters_with_original_debt_and_cost",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 1 filtered out; finished in 130.40s"
+    ]
+  },
+  {
+    "case": "finite_city_asset",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/finite_city_asset-9617e7afbd519df9",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s"
+    ]
+  },
+  {
+    "case": "maintenance_store",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_store-36b3890ead614904",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 33.17s"
+    ]
+  },
+  {
+    "case": "facility_operation",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation-e88d1724445ab42f",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.34s"
+    ]
+  },
+  {
+    "case": "facility_operation_store",
+    "filter": "",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation_store-50fa858f909ce1d8",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 15.76s"
+    ]
+  },
+  {
+    "case": "water_treatment_due",
+    "filter": "actual_v2_normal_role_retains_production_move_save_and_returns_original_pool",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/water_treatment_due-7cb4a0655d074505",
+      "--exact",
+      "actual_v2_normal_role_retains_production_move_save_and_returns_original_pool",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 7.86s"
+    ]
+  },
+  {
+    "case": "finite_city_role",
+    "filter": "actual_asset_and_payroll_and_service_keep_original_normal_role_budget",
+    "exit": 0,
+    "command": [
+      "/Volumes/HP P900/dev/MyCity/target/debug/deps/finite_city_role-e7afa564939a492a",
+      "--exact",
+      "actual_asset_and_payroll_and_service_keep_original_normal_role_budget",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "result": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 14.31s"
+    ]
+  }
+]

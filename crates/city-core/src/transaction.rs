@@ -316,7 +316,9 @@ impl JournalActions {
         facility:Option<crate::facility_authority::Effects>,income:Option<crate::housing_income::IncomeContext>,
         asset:Option<crate::asset_cost_authority::Context>)->Result<Self,&'static str>{
         if qualification.is_some()&&!matches!(actions[0],Some(Action::Qualification{..})) {return Err("receipt_qualification_action");}
-        if asset.is_some()&&!matches!(actions[0],Some(Action::Construction{..}|Action::TownSettle{..}|Action::TownTransportSettle{..})){return Err("receipt_asset_action");}
+        if asset.is_some()&&!matches!(actions[0],Some(Action::Construction{..}|Action::TownSettle{..}|Action::TownTransportSettle{..}))
+            && !(matches!(actions[0],Some(Action::Timeline{command:crate::timeline::Command::Advance{..}}))
+            && facility.is_some_and(|c| c.maintenance.is_some() && c.contracts.iter().flatten().any(|e|e.interval.is_some()))) {return Err("receipt_asset_action");}
         if (qualification.is_some()||facility.is_some()||income.is_some()||asset.is_some())&&actions[0].is_none(){return Err("receipt_context_requires_single_action");}
         Self::from_wire_contexts(actions,qualification,facility,income,asset)
     }
@@ -2374,6 +2376,9 @@ impl Engine {
                     if let crate::facility_authority::Command::Suspend{contract_id}=command {
                         facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()).ok_or(TxError::InvalidOperation)?
                             .suspend(&self.world,caller,contract_id,at,env.operation_id,&mut resources,&leases)?;
+                    }else if let crate::facility_authority::Command::Restore{contract_id}=command {
+                        facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()).ok_or(TxError::InvalidOperation)?
+                            .restore_capacity(&self.world,caller,contract_id,at,env.operation_id,&mut resources)?;
                     }else{
                     let mut ledger=BootLedger{base:EconomicLedger{world:&self.world,accounts:&mut accounts,stocks:&mut stocks},resources:&mut resources,leases:&mut leases,next_token:&mut next_token};
                     if matches!(command,crate::facility_authority::Command::Stop{..}){if let Some(supply)=continuous_supply.as_deref_mut(){let root=crate::continuous_supply::source_root(&self.world,supply)?;supply.stop_for_operator(&mut ledger,at,env.operation_id,root,next_revision)?;}}
@@ -2498,6 +2503,7 @@ impl Engine {
                         service_needs: &mut service_needs,
                         continuous_supply: &mut continuous_supply,
                         facility_work: &mut facility_work,
+                        asset_capital: asset_capital.as_deref_mut(),
                         facility_member: &mut facility_member,
                         payroll_members: &mut payroll_members,begin_used:false,yield_requested:false,
                         operation_id: env.operation_id,
@@ -2687,6 +2693,10 @@ impl Engine {
                         return Err(TxError::InvalidOperation);
                     }
                     let before = *p;
+                    if matches!(command,crate::construction::EngineCommand::Start) && p.operating_published
+                        && facility_work.as_deref().is_some_and(|f|f.maintenance.as_deref().is_some_and(|m| m.repair.is_some()) && f.state.records().iter().flatten().any(|r| r.phase==crate::facility_work::Phase::Active)) {
+                        return Err(TxError::InvalidOperation);
+                    }
                     let maintenance_suspended=facility_work.as_deref().and_then(|r|r.maintenance.as_deref()).is_some_and(|m|m.suspends(p.id));
                     prepare_construction(
                         caller,
@@ -3084,6 +3094,7 @@ impl Engine {
                                 service_needs: &mut service_needs,
                         continuous_supply: &mut continuous_supply,
                         facility_work: &mut facility_work,
+                        asset_capital: asset_capital.as_deref_mut(),
                         facility_member: &mut facility_member,
                         payroll_members: &mut payroll_members,begin_used:false,yield_requested:false,
                                 operation_id: env.operation_id,
@@ -3476,6 +3487,7 @@ impl Engine {
                             service_needs: &mut service_needs,
                         continuous_supply: &mut continuous_supply,
                         facility_work: &mut facility_work,
+                        asset_capital: asset_capital.as_deref_mut(),
                         facility_member: &mut facility_member,
                         payroll_members: &mut payroll_members,begin_used:false,yield_requested:false,
                             operation_id: env.operation_id,
@@ -4309,6 +4321,16 @@ impl Engine {
                         if needs && self.owned_capacity_bytes().checked_add(crate::education_authority::candidate_bytes()
                             +crate::venue_runtime::UseCandidate::payload_bytes()).is_none_or(|n|n>ENGINE_BYTE_BUDGET) {return Err(TxError::WorkingLimit);}
                         education=crate::education_authority::stop_for_exit(&self.world,self.timeline.as_ref(),env,use_id,event_id,&candidate)?;
+                        if let Some(f)=facility_work.as_deref_mut() {
+                            if let Some(terms)=f.maintenance.as_deref().filter(|m|m.repair.as_ref().is_some_and(|r|r.use_id==use_id)).and_then(|m|
+                                f.state.opening().contracts.iter().flatten().find(|t|t.id==m.opening.contract_id).copied()) {
+                                if f.state.records().iter().flatten().any(|r|r.contract_id==terms.id && r.phase==crate::facility_work::Phase::Active) {
+                                    let at=crate::education_authority::completed(timeline.as_ref())?;
+                                    let mut ledger=BootLedger{base:EconomicLedger{world:&self.world,accounts:&mut accounts,stocks:&mut stocks},resources:&mut resources,leases:&mut leases,next_token:&mut next_token};
+                                    crate::facility_authority::close(f,facility_member.as_deref_mut().ok_or(TxError::InvalidOperation)?,terms,env.operation_id,at,&mut ledger)?;
+                                }
+                            }
+                        }
                         if let (Some(f),Some(m),Some(supply))=(facility_work.as_deref_mut(),facility_member.as_deref_mut(),continuous_supply.as_deref_mut()){
                             if let Some(device)=crate::facility_authority::active_device_for_venue(f,use_id){
                                 let at=crate::education_authority::completed(timeline.as_ref())?;let root=crate::continuous_supply::source_root(&self.world,supply)?;
@@ -4665,7 +4687,7 @@ impl Engine {
         if let Some(window)=housing_wage_window.as_deref(){let h=self.world.housing.as_deref().ok_or(TxError::InvalidOperation)?;window.validate_with_sources(&h.opening,timeline.as_ref().ok_or(TxError::InvalidOperation)?,&all_paid_sources(facility_work.as_deref(),service_needs.as_deref())).map_err(|_|TxError::InvalidOperation)?;}
         let income=housing_wage_window.as_deref().or_else(||self.world.housing.as_deref().and_then(|h|h.paid_wages.as_deref()));
         crate::facility_authority::validate_income_window(facility_work.as_deref(),income,timeline.as_ref())?;
-        let facility_effects=crate::facility_authority::effects(facility_work.as_deref(),env.operation_id)?;
+        let facility_effects=crate::facility_authority::effects(&self.world,facility_work.as_deref(),env.operation_id)?;
         let asset_capital_context = crate::asset_cost_authority::context(
             self.world.scope,
             self.world.asset_capital.as_deref().map(|m| m.opening),
@@ -7237,6 +7259,32 @@ impl crate::boot::Ledger for BootLedger<'_> {
 }
 
 impl crate::facility_authority::Funds for BootLedger<'_>{
+    fn take_repair_material(
+        &mut self,
+        id: u32,
+        owner: u32,
+        quantity: Quantity,
+    ) -> Result<Money, TxError> {
+        if quantity == Quantity::ZERO {
+            return Ok(Money::ZERO);
+        }
+        use crate::economy::Ledger;
+        let mut stock = self.base.stock(id)?;
+        if stock.owner
+            != self
+                .base
+                .world
+                .account_handle(owner)
+                .map_err(|_| TxError::InvalidHandle)?
+            || stock.commodity != crate::assembly::Commodity::Raw
+        {
+            return Err(TxError::Stock);
+        }
+        let cost = stock_slice_basis(&stock, quantity)?;
+        consume_stock(&mut stock, quantity, cost)?;
+        self.base.put_stock(id, stock)?;
+        Ok(cost)
+    }
     fn protect_wage(&mut self,account:u32,cents:u64)->Result<(),TxError>{crate::economy::Ledger::protect(&mut self.base,account,Money::new(i64::try_from(cents).map_err(|_|TxError::Overflow)?).map_err(|_|TxError::Overflow)?)}
     fn pay_wage(&mut self,from:u32,to:u32,cents:u64)->Result<(),TxError>{crate::economy::Ledger::pay(&mut self.base,from,to,Money::new(i64::try_from(cents).map_err(|_|TxError::Overflow)?).map_err(|_|TxError::Overflow)?,true)}
     fn release_wage(&mut self,account:u32,cents:u64)->Result<(),TxError>{
@@ -7370,7 +7418,7 @@ impl crate::exchange::Ledger for BootLedger<'_> {
 impl Action {
     pub fn is_new_commitment(&self) -> bool {
         if matches!(self,Self::TimeCapacity{command:crate::time_capacity::Command::Register{..}|crate::time_capacity::Command::Reserve{..}|crate::time_capacity::Command::Enter{..}}) {return true;}
-        if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Start{..}}|Self::FacilityWork{command:crate::facility_authority::Command::Begin{..}}){return true;}
+        if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Start{..}}|Self::FacilityWork{command:crate::facility_authority::Command::Begin{..}|crate::facility_authority::Command::Resume{..}}){return true;}
         if let Self::Education {command:crate::education_authority::Command::Event {command,..}}=self {
             return matches!(command.action,crate::education_runtime::Action::ActivateNoInstruction
                 |crate::education_runtime::Action::BeginPreparation|crate::education_runtime::Action::BeginLesson);
@@ -7402,7 +7450,7 @@ impl Action {
     /// Only management of existing obligations can draw on storage's emergency reserve.
     pub fn is_responsibility_control(&self) -> bool {
         if matches!(self,Self::TimeCapacity{command:crate::time_capacity::Command::Cancel{..}|crate::time_capacity::Command::Exit{..}|crate::time_capacity::Command::SetPolicy{..}}) {return true;}
-        if matches!(self,Self::FacilityWork{command:crate::facility_authority::Command::Stop{..}|crate::facility_authority::Command::Pay{..}|crate::facility_authority::Command::Suspend{..}}){return true;}
+        if matches!(self,Self::FacilityWork{command:crate::facility_authority::Command::Stop{..}|crate::facility_authority::Command::Pay{..}|crate::facility_authority::Command::Suspend{..}|crate::facility_authority::Command::Restore{..}}){return true;}
         if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Stop|crate::continuous_supply::Command::Fault{..}}){return true;}
         if matches!(self,Self::Qualification{command:crate::qualification_authority::Command::Complete{..}|crate::qualification_authority::Command::Revoke{..}}){return true;}
 

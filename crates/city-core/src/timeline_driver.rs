@@ -35,6 +35,7 @@ pub(super) struct Frame<'a, 'd> {
     pub service_needs: &'a mut Option<Box<crate::service_needs::Runtime>>,
     pub continuous_supply: &'a mut Option<Box<crate::continuous_supply::Runtime>>,
     pub facility_work: &'a mut Option<Box<crate::facility_authority::Runtime>>,
+    pub asset_capital: Option<&'a mut crate::asset_cost_authority::Runtime>,
     pub facility_member: &'a mut Option<Box<crate::member_activity::Ledger>>,
     pub payroll_members: &'a mut Option<Box<crate::payroll_members::Runtime>>,
     pub begin_used: bool,
@@ -860,7 +861,17 @@ impl Frame<'_, '_> {
                             crate::payroll_members::Step::Yield=>{self.yield_requested=true;return Ok(());},
                         }
                     }
-                    if let Some(m)=self.facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()) {m.advance(at,self.operation_id)?;}
+                    if let Some(f)=self.facility_work.as_deref_mut() {
+                        if let Some(m)=f.maintenance.as_deref_mut() {
+                            if m.repair.is_some() {
+                                let member=self.facility_member.as_deref_mut().ok_or(TxError::InvalidOperation)?;
+                                let capital=self.asset_capital.as_deref_mut().and_then(|r|r.state.as_mut()).ok_or(TxError::InvalidOperation)?;
+                                let mut ledger=ledger!(self);
+                                crate::facility_authority::settle_repair(self.world,f,member,self.operation_id,at,&mut ledger,capital)?;
+                            }
+                            f.maintenance.as_deref_mut().expect("registered maintenance").advance(at,self.operation_id)?;
+                        }
+                    }
                     t.progress.last_complete = at;
                     t.progress.phase = None;
                     t.progress.cursor = 0;

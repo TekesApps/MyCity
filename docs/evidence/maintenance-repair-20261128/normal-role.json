@@ -1,0 +1,68 @@
+{
+  "after_owned_wait": {
+    "available_touched_bytes": 67108864,
+    "capacity_bytes": 67108864,
+    "fill_acknowledgements": 0,
+    "granted_capacity_bytes": 0,
+    "grants": 0,
+    "maximum_prepare_to_fill_or_reap_ns": 1496665209,
+    "rejected_requests": 0,
+    "returns": 0,
+    "scans": 15,
+    "workspace_capacity_bytes": 0,
+    "workspace_fills": 2,
+    "workspace_grants": 2,
+    "workspace_returns": 2
+  },
+  "arena_observed_peak_bytes": 55997128,
+  "capital": {
+    "basis": 28916,
+    "charge_operation": 10000773,
+    "charged": 1200,
+    "charged_at": 2592000,
+    "charged_retirement_cost": 0,
+    "charged_subsequent_expense": 0,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "last_change_operation": 10000797,
+    "retired_at": null,
+    "retirement_cost": 0,
+    "retirement_operation": 0,
+    "stop_operation": 0,
+    "stopped_at": null,
+    "subsequent_expense": 8825
+  },
+  "creator_outside_shipping_role": true,
+  "engine_owned_bytes": 3745016,
+  "final_hash": "ee2e9b0c24081e7d7fdbc99f99ab30d7bec5b7897ec1fc69dbf0f1c21928464e",
+  "labor": {
+    "device_id": 7,
+    "earned_cents": 8800,
+    "id": 22,
+    "members": {
+      "end": 4,
+      "start": 0
+    },
+    "paid_cents": 8800,
+    "phase": "stopped",
+    "settled": 2657160,
+    "started": 2653200,
+    "wage_remainder": 0,
+    "work_seconds": 3960
+  },
+  "maintenance": {
+    "at": 2657160,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "component": 1,
+    "condition_bps": 9900,
+    "due": false,
+    "project": 7,
+    "strategy_version": 3,
+    "suspended": false
+  },
+  "pool_capacity_bytes": 67108864,
+  "role_grant_bytes": 61865984,
+  "sequence": 801,
+  "store_owned_bytes": 42063315
+}

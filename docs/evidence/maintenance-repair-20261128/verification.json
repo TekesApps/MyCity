@@ -1,0 +1,45 @@
+{
+  "candidate": "src06",
+  "commands": 14,
+  "test_passes_including_repeats": 43,
+  "source_files": 514,
+  "cold_reopens": {
+    "38692/active-exit-checkpoint-cold-result.json": {
+      "exit": 0,
+      "pid": 41309,
+      "seconds": 1.911142458
+    },
+    "37014/stop-before-publication-cold-result.json": {
+      "exit": 0,
+      "pid": 37175,
+      "seconds": 3.4308488329999998
+    },
+    "37014/restored-checkpoint-cold-result.json": {
+      "exit": 0,
+      "pid": 38256,
+      "seconds": 3.618609791
+    },
+    "37014/paid-wal-cold-result.json": {
+      "exit": 0,
+      "pid": 38605,
+      "seconds": 4.705435917
+    },
+    "37014/paused-checkpoint-cold-result.json": {
+      "exit": 0,
+      "pid": 37701,
+      "seconds": 2.3809795
+    }
+  },
+  "archived_final11_worlds": {
+    "suspension": {
+      "exit": 0,
+      "sequence": 793,
+      "hash": "ac9acf56eeff003b08ffba9105f578f784b80399dc203ef3e8e3c7eb9ace8262"
+    },
+    "empty-pool": {
+      "exit": 0,
+      "sequence": 176,
+      "hash": "5f9aacb44a582375cd415ed2538c3d07d7efc68ca151ba4223833c9a1ce32bf3"
+    }
+  }
+}

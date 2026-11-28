@@ -1,0 +1,75 @@
+{
+  "capital": {
+    "basis": 28916,
+    "charge_operation": 10000825,
+    "charged": 1200,
+    "charged_at": 2678400,
+    "charged_retirement_cost": 0,
+    "charged_subsequent_expense": 8825,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "last_change_operation": 10000825,
+    "retired_at": null,
+    "retirement_cost": 0,
+    "retirement_operation": 0,
+    "stop_operation": 0,
+    "stopped_at": null,
+    "subsequent_expense": 8825
+  },
+  "cash_total": 3100000,
+  "hash": "ab9587675a80135342704faab4d2e0c64268379028fb12b877c9c7aa25c54c00",
+  "labor": {
+    "device_id": 7,
+    "earned_cents": 8800,
+    "id": 22,
+    "members": {
+      "end": 4,
+      "start": 0
+    },
+    "paid_cents": 8800,
+    "phase": "stopped",
+    "settled": 2657761,
+    "started": 2653200,
+    "wage_remainder": 0,
+    "work_seconds": 3960
+  },
+  "maintenance": {
+    "at": 2678400,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "component": 1,
+    "condition_bps": 9898,
+    "due": false,
+    "project": 7,
+    "strategy_version": 3,
+    "suspended": false
+  },
+  "owner_cash_and_protected": [
+    64035,
+    0
+  ],
+  "sequence": 826,
+  "stock15": [
+    613,
+    613
+  ],
+  "tax_after": {
+    "company": 7,
+    "cumulative_assessed": 472,
+    "last_claim_id": 904,
+    "last_operation_id": 10000825,
+    "policy_id": 21,
+    "retained_earnings_cents": -8636,
+    "through_day": 31
+  },
+  "tax_before": {
+    "company": 7,
+    "cumulative_assessed": 472,
+    "last_claim_id": 904,
+    "last_operation_id": 10000773,
+    "policy_id": 21,
+    "retained_earnings_cents": 189,
+    "through_day": 30
+  },
+  "worker_cash_delta_after_day_close": 7800
+}

@@ -1,0 +1,50 @@
+{
+  "finite_city_role": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/finite_city_role-e7afa564939a492a",
+    "sha256": "13eba95751c9b6a550ecee02754e49f989ec9eff7662c8eb146fbed612676693"
+  },
+  "mycity-headless": {
+    "path": "/Volumes/HP P900/dev/MyCity/work/m159-release-nov28/src06/mycity-headless-fixed",
+    "sha256": "49561c9df9335fe994f914271beecf0819a649b6e18275b47ac75f9789a4125b"
+  },
+  "water_treatment_due": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/water_treatment_due-7cb4a0655d074505",
+    "sha256": "e133e50665d983768ef20be3ec1b2593041cabb1ede9be67154029b65250c21e"
+  },
+  "maintenance_repair_role": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_repair_role-79060acc0409dee5",
+    "sha256": "31bfa12ec03697531bd624d5cd80a869cb1b2ce30d04636fef0be7ef7883a48c"
+  },
+  "facility_operation_store": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation_store-50fa858f909ce1d8",
+    "sha256": "f1a1d42c5d1585d4fab3ff3f015c61110b9c3bcb9347922b33d0b723e876ea40"
+  },
+  "maintenance_store": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_store-36b3890ead614904",
+    "sha256": "1ae99f73c51928946c81881c0c4e24207e65559af794f933a4fe7476c0256fbf"
+  },
+  "maintenance_repair": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_repair-7f2ba15ae9e53580",
+    "sha256": "ef25351d2a9f65245f65c84475e6012101d4afcb431d5d2041cbde7602b9b200"
+  },
+  "facility_operation": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/facility_operation-e88d1724445ab42f",
+    "sha256": "bf901a278a8804f4c3991ea91afcd7c761a761e3a825f564985298599a226fa8"
+  },
+  "construction_engine": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/construction_engine-3261137361531803",
+    "sha256": "a917a2bb1539825ac5785a6d599f3de21930e7c240ba2de362f4d11e5c24133a"
+  },
+  "finite_city_asset": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/finite_city_asset-9617e7afbd519df9",
+    "sha256": "5e0f78b9f26eab711592f39ac79d59e6999dca38881ff4648c0ab018451d2611"
+  },
+  "maintenance_outage": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_outage-fab41583e939b417",
+    "sha256": "12666f93d7858789d0a1f680e5d6569ca11981f454ef976fc4a97094b429a3f5"
+  },
+  "maintenance_sources": {
+    "path": "/Volumes/HP P900/dev/MyCity/target/debug/deps/maintenance_sources-bb9b2519978ee7ae",
+    "sha256": "0bd5f6624188110daf8bc374d730d0fe1a483d5da9f70d0f83e857651da23e9f"
+  }
+}

@@ -5,6 +5,8 @@ use serde::{Serialize,Deserialize};
 
 pub const REGISTRATION_ONLY_VERSION:u32=1;
 pub const VERSION:u32=2;
+pub(crate) mod repair;
+pub const REPAIR_VERSION:u32=3;
 pub const PURPOSE:u16=159;
 pub const MAX_OWNED_BYTES:usize=8*1024;
 // One fixed component, bounded integer fields and fixed strings; reserve the
@@ -22,6 +24,8 @@ pub(crate) struct Runtime {
     pub last_at:u64,
     #[serde(default,skip_serializing_if="Option::is_none")]
     pub outage:Option<Outage>,
+    #[serde(default, skip_serializing_if="Option::is_none")]
+    pub repair:Option<Box<repair::Repair>>,
 }
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -40,7 +44,7 @@ pub(crate) fn profile(project:u64)->m::Profile {
 }
 impl Opening {
     pub(crate) fn validate(self,world:&World,work:&w::Opening)->Result<(),TxError>{
-        if ![REGISTRATION_ONLY_VERSION,VERSION].contains(&self.version)||self.project==0||self.project>u64::from(u32::MAX)||self.component==0||self.contract_id==0||self.material_stock==0{return Err(TxError::InvalidOperation);}
+        if ![REGISTRATION_ONLY_VERSION,VERSION,REPAIR_VERSION].contains(&self.version)||self.project==0||self.project>u64::from(u32::MAX)||self.component==0||self.contract_id==0||self.material_stock==0{return Err(TxError::InvalidOperation);}
         let project=world.construction.as_ref().ok_or(TxError::InvalidOperation)?;
         let capital=world.asset_capital.as_deref().ok_or(TxError::InvalidOperation)?;
         if project.id!=self.project||capital.opening.project!=self.project||capital.opening.owner!=project.owner
@@ -55,8 +59,8 @@ impl Opening {
     }
 }
 impl Runtime {
-    pub(crate) fn new(opening:Opening)->Self{Self{opening,snapshot:None,last_operation:0,last_at:0,outage:None}}
-    pub(crate) fn owned_bytes(&self)->usize{std::mem::size_of::<Self>()+self.snapshot.as_ref().map_or(0,|s|s.owned_capacity_bytes()-std::mem::size_of::<m::Snapshot>())}
+    pub(crate) fn new(opening:Opening)->Self{Self{opening,snapshot:None,last_operation:0,last_at:0,outage:None,repair:None}}
+    pub(crate) fn owned_bytes(&self)->usize{std::mem::size_of::<Self>()+self.repair.as_ref().map_or(0, |_| std::mem::size_of::<repair::Repair>())+self.snapshot.as_ref().map_or(0,|s|s.owned_capacity_bytes()-std::mem::size_of::<m::Snapshot>())}
     pub(crate) fn commissioned(&mut self,state:crate::asset_cost_authority::State,at:u64,operation:u64)->Result<(),TxError>{
         if state.commission_operation!=operation||state.commissioned_at!=at||self.snapshot.is_some(){return Err(TxError::InvalidOperation);}
         let time=GameTime::new(i64::try_from(at).map_err(|_|TxError::Overflow)?).map_err(bad)?;
@@ -64,12 +68,27 @@ impl Runtime {
             &[(self.opening.component,Carry::new(10,86400).map_err(bad)?,Carry::new(0,1).map_err(bad)?)],Carry::new(0,1).map_err(bad)?).map_err(bad)?);
         self.last_operation=operation;self.last_at=at;Ok(())
     }
-    pub(crate) fn is_live(&self)->bool{self.opening.version==VERSION}
+    pub(crate) fn is_live(&self)->bool{matches!(self.opening.version,VERSION|REPAIR_VERSION)}
     pub(crate) fn is_origin(&self)->bool{self.snapshot.as_ref().is_some_and(|s|self.last_operation==s.source_snapshot()&&self.last_at==s.clock_origin().value()as u64&&self.outage.is_none())}
     pub(crate) fn first_due_at(&self)->Option<u64>{self.snapshot.as_ref().and_then(|s|(s.clock_origin().value()as u64).checked_add(s.profile().service_period_seconds))}
     pub(crate) fn is_due(&self)->Result<bool,TxError>{self.snapshot.as_ref().map_or(Ok(false),|s|Ok(!s.due_page(None,1).map_err(bad)?.orders.is_empty()))}
     pub(crate) fn is_suspended(&self)->bool{self.outage.is_some_and(|o|o.restored_at.is_none())}
     pub(crate) fn suspends(&self,project:u64)->bool{self.opening.project==project&&self.is_suspended()}
+    pub(crate) fn has_remaining_material(&self, world: &World) -> Result<bool, TxError> {
+        let snap = self.snapshot.as_ref().ok_or(TxError::InvalidOperation)?;
+        let (_, _, _, _, issued) = snap
+            .maintenance_progress(self.opening.component)
+            .ok_or(TxError::InvalidOperation)?;
+        let stock = world
+            .stocks
+            .get(
+                world
+                    .stock_handle(self.opening.material_stock)
+                    .map_err(bad)?,
+            )
+            .map_err(bad)?;
+        Ok(stock.quantity.value() >= snap.profile().service_material.value() - issued.value())
+    }
     pub(crate) fn next_boundary(&self,now:u64)->Result<Option<u64>,TxError>{
         if !self.is_live(){return Ok(None);}
         let Some(s)=self.snapshot.as_ref()else{return Ok(None);};
@@ -101,7 +120,68 @@ impl Runtime {
         row.capacity=row.capacity.checked_sub(project.operating_units).ok_or(TxError::Capacity)?;
         self.outage=Some(Outage{started_operation:operation,started_at:at,restored_operation:0,restored_at:None});self.last_operation=operation;Ok(())
     }
+    pub(crate) fn restore_capacity(
+        &mut self,
+        world: &World,
+        caller: Caller,
+        contract: u64,
+        at: u64,
+        operation: u64,
+        resources: &mut [Resource],
+    ) -> Result<(), TxError> {
+        let project = world
+            .construction
+            .as_ref()
+            .ok_or(TxError::InvalidOperation)?;
+        if !matches!(caller, Caller::System)
+            && !matches!(caller, Caller::Account(id) if id==project.owner)
+        {
+            return Err(TxError::Unauthorized);
+        }
+        if self.opening.version != REPAIR_VERSION
+            || self.opening.contract_id != contract
+            || self.last_at != at
+            || !project.operating_published
+            || !self.is_suspended()
+            || self.is_due()?
+        {
+            return Err(TxError::InvalidOperation);
+        }
+        let repair = self.repair.as_deref().ok_or(TxError::InvalidOperation)?;
+        let facility = world
+            .facility_work
+            .as_deref()
+            .ok_or(TxError::InvalidOperation)?;
+        if !facility
+            .state
+            .records()
+            .iter()
+            .flatten()
+            .any(|r| r.contract_id == contract && r.phase == w::Phase::Stopped)
+            || world.venue.as_deref().is_none_or(|v| {
+                !v.states.iter().any(|s| {
+                    s.use_id == repair.use_id && s.status == crate::venue_capacity::UseStatus::Released
+                })
+            })
+        {
+            return Err(TxError::InvalidOperation);
+        }
+        let row = resources
+            .iter_mut()
+            .find(|r| r.id == project.operating_resource)
+            .ok_or(TxError::Resource)?;
+        if row.capacity != 0 || row.reserved != 0 || row.occupied != 0 {
+            return Err(TxError::Capacity);
+        }
+        row.capacity = project.operating_units;
+        let outage = self.outage.as_mut().ok_or(TxError::InvalidOperation)?;
+        outage.restored_at = Some(at);
+        outage.restored_operation = operation;
+        self.last_operation = operation;
+        Ok(())
+    }
     pub(crate) fn validate(&self,world:&World,capital:Option<crate::asset_cost_authority::State>,completed:u64)->Result<(),TxError>{
+        if self.repair.is_some() && (self.opening.version!=REPAIR_VERSION || self.outage.is_none()) {return Err(TxError::InvalidOperation);}
         if self.owned_bytes()>MAX_OWNED_BYTES||serde_json::to_vec(self).map_err(bad)?.len()>MAX_ENCODED_BYTES{return Err(TxError::WorkingLimit);}
         let work=world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?;
         self.opening.validate(world,work.state.opening())?;

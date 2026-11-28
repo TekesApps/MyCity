@@ -204,6 +204,10 @@ impl Snapshot {
     pub(crate) fn component_generation(&self, id: u64) -> Option<u64> {
         self.components.iter().find(|c| c.id == id).map(|c| c.generation)
     }
+    pub(crate) fn maintenance_progress(&self, id: u64) -> Option<(u64,u64,u64,u64,Quantity)> {
+        self.components.iter().find(|c| c.id == id).map(|c|
+            (c.inspection_done, c.inspection_work, c.service_done, c.service_work, c.service_material))
+    }
     pub fn component_age(&self, id: u64) -> Option<u64> {
         self.components.iter().find(|c| c.id == id).map(|c| c.age_seconds)
     }

@@ -94,3 +94,14 @@ pub fn registered_input()->Value {
                 "revision":0,"operation_id":0,"event_id":0},null,null,null]}]});v
 }
 pub fn registered_resources()->Vec<Resource>{let mut r=resources();r.push(Resource::new(1592,4).unwrap());r}
+
+/// Explicit fulfillment strategy and a later admission window for the same repair crew.
+pub fn repair_input() -> Value {
+    let mut input = registered_input();
+    input["facility_work"]["maintenance"]["version"] = json!(mycity_core::maintenance_authority::REPAIR_VERSION);
+    let mut later = input["venue"]["offers"][0].clone();
+    later["use_id"] = json!(1593);
+    later["window"]["start"] = json!(30 * DAY + 17 * 3600 + 2762);
+    input["venue"]["offers"].as_array_mut().unwrap().push(later);
+    input
+}

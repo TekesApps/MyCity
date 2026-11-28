@@ -1,0 +1,133 @@
+{
+  "capital": {
+    "basis": 28916,
+    "charge_operation": 10000773,
+    "charged": 1200,
+    "charged_at": 2592000,
+    "charged_retirement_cost": 0,
+    "charged_subsequent_expense": 0,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "last_change_operation": 10000797,
+    "retired_at": null,
+    "retirement_cost": 0,
+    "retirement_operation": 0,
+    "stop_operation": 0,
+    "stopped_at": null,
+    "subsequent_expense": 8825
+  },
+  "final": {
+    "branch": 1,
+    "committed_game_seconds": 2657160,
+    "continuation": null,
+    "day_wall_ms": 60000,
+    "engine_state_sha256": "74ba8b0a66cc6b027183c9df130a7c2ebb895c373006a3835e4b8eacbbc9aa8c",
+    "evidence": "committed",
+    "full_source_scheduler": "implemented_profiles_only",
+    "memory_16gb_gate": "not_run",
+    "next_release_in_session_ns": null,
+    "offline_catchup": false,
+    "paused": true,
+    "profile": "boot",
+    "provenance": {
+      "lock_sha256": "7da5c54a8499a07cbc71dcecce0c0095d4af3b8b6e5052783f20d188037b6dd6",
+      "source_sha256": "a2b2ab69e5a084284e24b6fa837dd3fcabcfec4fcd73f125fe51d76c34db939a"
+    },
+    "regional_snapshots": [],
+    "revision": 801,
+    "sequence": 802,
+    "source": {
+      "next_event": 1,
+      "pending": [],
+      "pending_limit": 16,
+      "reconciled": true,
+      "registered": false
+    },
+    "state_sha256": "739f115ce9c2d838f25f91b7feedc832f09188e2177bb220657c1e5d2639b4f0",
+    "timeline": {
+      "at": 2657160,
+      "cursor": 0,
+      "lane": 0,
+      "last_complete": 2657160,
+      "page_paid": 0,
+      "page_sources": 0,
+      "phase": null,
+      "serial": 750,
+      "target": null
+    },
+    "wall_pacing": "volatile_ready_scheduled_release_v2",
+    "working_game_seconds": 2657160,
+    "world": 1
+  },
+  "labor": {
+    "device_id": 7,
+    "earned_cents": 8800,
+    "id": 22,
+    "members": {
+      "end": 4,
+      "start": 0
+    },
+    "paid_cents": 8800,
+    "phase": "stopped",
+    "settled": 2657160,
+    "started": 2653200,
+    "wage_remainder": 0,
+    "work_seconds": 3960
+  },
+  "maintenance": {
+    "at": 2657160,
+    "commission_operation": 13835058085346934788,
+    "commissioned_at": 61200,
+    "component": 1,
+    "condition_bps": 9900,
+    "due": false,
+    "project": 7,
+    "strategy_version": 3,
+    "suspended": false
+  },
+  "partial": {
+    "branch": 1,
+    "committed_game_seconds": 2655361,
+    "continuation": null,
+    "day_wall_ms": 60000,
+    "engine_state_sha256": "014a41f38b8ff3592c5fd4275940d021c4293b0cb374bbfabe73c1d3fac6a443",
+    "evidence": "committed",
+    "full_source_scheduler": "implemented_profiles_only",
+    "memory_16gb_gate": "not_run",
+    "next_release_in_session_ns": null,
+    "offline_catchup": false,
+    "paused": true,
+    "profile": "boot",
+    "provenance": {
+      "lock_sha256": "7da5c54a8499a07cbc71dcecce0c0095d4af3b8b6e5052783f20d188037b6dd6",
+      "source_sha256": "a2b2ab69e5a084284e24b6fa837dd3fcabcfec4fcd73f125fe51d76c34db939a"
+    },
+    "regional_snapshots": [],
+    "revision": 797,
+    "sequence": 797,
+    "source": {
+      "next_event": 1,
+      "pending": [],
+      "pending_limit": 16,
+      "reconciled": true,
+      "registered": false
+    },
+    "state_sha256": "fe5e89ff0ee0ff27b711f90a0e69a068890efa2f7704151fc53f02675096e5c1",
+    "timeline": {
+      "at": 2655361,
+      "cursor": 0,
+      "lane": 0,
+      "last_complete": 2655361,
+      "page_paid": 0,
+      "page_sources": 0,
+      "phase": null,
+      "serial": 749,
+      "target": null
+    },
+    "wall_pacing": "volatile_ready_scheduled_release_v2",
+    "working_game_seconds": 2655361,
+    "world": 1
+  },
+  "partial_subsequent_expense": 4814,
+  "restored_capacity": 2
+}

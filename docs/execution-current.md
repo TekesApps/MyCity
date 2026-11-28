@@ -1,5 +1,7 @@
 # 当前执行清单
 
+v0.5.234 发布 [#159 实际维修、读档续办与恢复使用](evidence/maintenance-repair-20261128/STATUS.md)。有限合同验收通过，Issue 关闭回执在发布后回填。
+
 v0.5.233 同步 [#160 关闭回执](evidence/maintenance-outage-final11/closure.json)。游戏实现与验收见 [v0.5.232](evidence/maintenance-outage-final11/STATUS.md)。#159 接续实际维修、续办与复位。
 
 **v0.5.232 已发布 #160 修复和 #159 安全停机。** [final11 的实际验证及限制](evidence/maintenance-outage-final11/STATUS.md)。下一步沿 #159 实际到场、工料费用、续办及恢复供用。
