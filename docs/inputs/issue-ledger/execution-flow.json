@@ -1,9 +1,9 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-28T08:53:18Z",
-  "source_head": "v0.5.234 e55f44d7610f290bafe617c6536dc1b7af30ef28",
-  "candidate": "#159 finite maintenance accepted and closed; no active shared work",
+  "last_snapshot_at": "2026-11-28T09:14:14Z",
+  "source_head": "v0.5.236",
+  "candidate": "#21 repeatable same-city refill, service and settlement milestone accepted",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
@@ -869,13 +869,13 @@
     }
   ],
   "phase_result": {
-    "business_accepted": 1,
+    "finite_scenarios_accepted": 1,
+    "business_issues_closed": 0,
     "historical_backfill": 0,
     "defects_accepted": 0,
-    "issue_closures_pending": false,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/maintenance-repair-20261128/STATUS.md",
-    "cycles": "unknown reliable start; the verification window is not development time"
+    "proof": "docs/evidence/finite-city-scenario-20261128/STATUS.md",
+    "cycles": "unknown reliable start"
   },
   "queued_next_102": {
     "owner": "root",
@@ -891,28 +891,23 @@
     "production_changed": false,
     "business_close_delta": 0
   },
-  "near_term_objective": "Optionally validate one existing same-save #21 finite city workflow before assigning further integration work.",
+  "near_term_objective": "The full #21 cross-system contract remains open; no additional batch assigned.",
   "next_acceptance_preparation": {
     "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
-    "business": [
-      159
-    ],
-    "defects": [],
-    "historical": [],
+    "milestone_for_open_issue": 21,
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0,
-    "evidence": "docs/evidence/maintenance-repair-20261128/closure.json",
+    "evidence": "docs/evidence/finite-city-scenario-20261128/STATUS.md",
     "reliable_cycle_start": "unknown"
   },
   "next_finite_city": {
     "issue": 21,
-    "state": "optional; not dispatched",
-    "scope": "Use the existing common save and operator entry to verify one finite city decision, observable outcomes, and cold recovery.",
-    "write_authority": [],
-    "no_new_model_batches": true
+    "state": "finite refill/repair scenario delivered",
+    "evidence": "docs/evidence/finite-city-scenario-20261128/STATUS.md",
+    "next_assignment": null
   },
   "publication_pending": [],
   "prior_execution_snapshots": [
@@ -1068,6 +1063,43 @@
         "current_gap": "actual repair/expense/resumption/restore and maintenance Store/normal",
         "read_only_preparation": "existing frozen36 candidate and maintenance opening consumed;no new preparation required",
         "deferred": 94
+      }
+    },
+    {
+      "last_snapshot_at": "2026-11-28T08:53:18Z",
+      "source_head": "v0.5.234 e55f44d7610f290bafe617c6536dc1b7af30ef28",
+      "candidate": "#159 finite maintenance accepted and closed; no active shared work",
+      "next_finite_city": {
+        "issue": 21,
+        "state": "optional; not dispatched",
+        "scope": "Use the existing common save and operator entry to verify one finite city decision, observable outcomes, and cold recovery.",
+        "write_authority": [],
+        "no_new_model_batches": true
+      },
+      "phase_result": {
+        "business_accepted": 1,
+        "historical_backfill": 0,
+        "defects_accepted": 0,
+        "issue_closures_pending": false,
+        "whole_packages_retired": 0,
+        "proof": "docs/evidence/maintenance-repair-20261128/STATUS.md",
+        "cycles": "unknown reliable start; the verification window is not development time"
+      },
+      "latest_completed_batch": {
+        "business": [
+          159
+        ],
+        "defects": [],
+        "historical": [],
+        "full_source_handoff_backlog": 18,
+        "source_handoff_backlog_delta": 0,
+        "evidence": "docs/evidence/maintenance-repair-20261128/closure.json",
+        "reliable_cycle_start": "unknown"
+      },
+      "near_term_objective": "Optionally validate one existing same-save #21 finite city workflow before assigning further integration work.",
+      "next_acceptance_preparation": {
+        "state": "not dispatched",
+        "write_authority": []
       }
     }
   ],

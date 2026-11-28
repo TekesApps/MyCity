@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.235`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.236`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.236 提供 [#21 同城操作场景](docs/finite-city-scenario.md)。用 `mycity-headless finite-city` 比较两种补产时机，读档继续同一份保养工单，核对第 31 日经营账。[验收记录](docs/evidence/finite-city-scenario-20261128/STATUS.md)。
 
 v0.5.235 同步 [#159 的关闭回执](docs/evidence/maintenance-repair-20261128/closure.json)及父任务台账。
 

@@ -1,0 +1,690 @@
+{
+  "on-time": [
+    {
+      "command": "01-init",
+      "pid": 56737,
+      "exit": 0,
+      "elapsed_seconds": 1.0609225,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "02-status",
+      "pid": 56740,
+      "exit": 0,
+      "elapsed_seconds": 0.0478855,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "03-init",
+      "pid": 56741,
+      "exit": 0,
+      "elapsed_seconds": 0.049352583,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "04-status",
+      "pid": 56742,
+      "exit": 0,
+      "elapsed_seconds": 0.048669041,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "05-service-start",
+      "pid": 56743,
+      "exit": 2,
+      "elapsed_seconds": 0.048717166,
+      "error": "out of order: service-start; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "06-status",
+      "pid": 56744,
+      "exit": 0,
+      "elapsed_seconds": 0.045256,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "07-service-resume",
+      "pid": 56745,
+      "exit": 2,
+      "elapsed_seconds": 0.05006225,
+      "error": "out of order: service-resume; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "08-status",
+      "pid": 56746,
+      "exit": 0,
+      "elapsed_seconds": 0.025018375,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "09-settle",
+      "pid": 56747,
+      "exit": 2,
+      "elapsed_seconds": 0.025035167,
+      "error": "out of order: settle; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "10-status",
+      "pid": 56748,
+      "exit": 0,
+      "elapsed_seconds": 0.041998584,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "11-refill-on-time",
+      "pid": 56749,
+      "exit": 0,
+      "elapsed_seconds": 0.546975375,
+      "phase": "refilled",
+      "sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "town_day": 4
+    },
+    {
+      "command": "12-status",
+      "pid": 56751,
+      "exit": 0,
+      "elapsed_seconds": 0.093090917,
+      "phase": "refilled",
+      "sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "town_day": 4
+    },
+    {
+      "command": "13-refill-on-time",
+      "pid": 56752,
+      "exit": 0,
+      "elapsed_seconds": 0.074150708,
+      "phase": "refilled",
+      "sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "town_day": 4
+    },
+    {
+      "command": "14-status",
+      "pid": 56753,
+      "exit": 0,
+      "elapsed_seconds": 0.074129958,
+      "phase": "refilled",
+      "sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "town_day": 4
+    },
+    {
+      "command": "15-refill-late",
+      "pid": 56754,
+      "exit": 2,
+      "elapsed_seconds": 0.074042292,
+      "error": "refill already chosen: on-time"
+    },
+    {
+      "command": "16-status",
+      "pid": 56756,
+      "exit": 0,
+      "elapsed_seconds": 0.073678125,
+      "phase": "refilled",
+      "sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "town_day": 4
+    },
+    {
+      "command": "17-service-start",
+      "pid": 56757,
+      "exit": 0,
+      "elapsed_seconds": 4.507389667,
+      "phase": "service-paused",
+      "sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "town_day": 30
+    },
+    {
+      "command": "18-status",
+      "pid": 56768,
+      "exit": 0,
+      "elapsed_seconds": 0.123353,
+      "phase": "service-paused",
+      "sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "town_day": 30
+    },
+    {
+      "command": "19-service-start",
+      "pid": 56769,
+      "exit": 0,
+      "elapsed_seconds": 0.099745459,
+      "phase": "service-paused",
+      "sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "town_day": 30
+    },
+    {
+      "command": "20-status",
+      "pid": 56770,
+      "exit": 0,
+      "elapsed_seconds": 0.0998,
+      "phase": "service-paused",
+      "sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "town_day": 30
+    },
+    {
+      "command": "21-settle",
+      "pid": 56771,
+      "exit": 2,
+      "elapsed_seconds": 0.099296167,
+      "error": "out of order: settle; available: service-resume"
+    },
+    {
+      "command": "22-status",
+      "pid": 56775,
+      "exit": 0,
+      "elapsed_seconds": 0.100043542,
+      "phase": "service-paused",
+      "sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "town_day": 30
+    },
+    {
+      "command": "23-service-resume",
+      "pid": 56776,
+      "exit": 0,
+      "elapsed_seconds": 0.198524208,
+      "phase": "service-restored",
+      "sequence": 813,
+      "state_hash": "511c98e20d595b6201a9f84e47d88c387385e1cc35bdfa9997ffff7784c51032",
+      "town_day": 30
+    },
+    {
+      "command": "24-status",
+      "pid": 56777,
+      "exit": 0,
+      "elapsed_seconds": 0.100047875,
+      "phase": "service-restored",
+      "sequence": 813,
+      "state_hash": "511c98e20d595b6201a9f84e47d88c387385e1cc35bdfa9997ffff7784c51032",
+      "town_day": 30
+    },
+    {
+      "command": "25-service-resume",
+      "pid": 56778,
+      "exit": 0,
+      "elapsed_seconds": 0.098406375,
+      "phase": "service-restored",
+      "sequence": 813,
+      "state_hash": "511c98e20d595b6201a9f84e47d88c387385e1cc35bdfa9997ffff7784c51032",
+      "town_day": 30
+    },
+    {
+      "command": "26-status",
+      "pid": 56779,
+      "exit": 0,
+      "elapsed_seconds": 0.098432083,
+      "phase": "service-restored",
+      "sequence": 813,
+      "state_hash": "511c98e20d595b6201a9f84e47d88c387385e1cc35bdfa9997ffff7784c51032",
+      "town_day": 30
+    },
+    {
+      "command": "27-settle",
+      "pid": 56780,
+      "exit": 0,
+      "elapsed_seconds": 0.172186875,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "28-status",
+      "pid": 56781,
+      "exit": 0,
+      "elapsed_seconds": 0.093829375,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "29-settle",
+      "pid": 56782,
+      "exit": 0,
+      "elapsed_seconds": 0.099027792,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "30-status",
+      "pid": 56783,
+      "exit": 0,
+      "elapsed_seconds": 0.098975833,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "31-init",
+      "pid": 56785,
+      "exit": 0,
+      "elapsed_seconds": 0.09892475,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "32-refill-on-time",
+      "pid": 56786,
+      "exit": 0,
+      "elapsed_seconds": 0.09820575,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "33-service-start",
+      "pid": 56787,
+      "exit": 0,
+      "elapsed_seconds": 0.099276666,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "34-service-resume",
+      "pid": 56788,
+      "exit": 0,
+      "elapsed_seconds": 0.095066541,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    },
+    {
+      "command": "35-refill-late",
+      "pid": 56789,
+      "exit": 2,
+      "elapsed_seconds": 0.096112709,
+      "error": "refill already chosen: on-time"
+    },
+    {
+      "command": "36-status",
+      "pid": 56790,
+      "exit": 0,
+      "elapsed_seconds": 0.099320375,
+      "phase": "settled",
+      "sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "town_day": 31
+    }
+  ],
+  "late": [
+    {
+      "command": "01-init",
+      "pid": 56791,
+      "exit": 0,
+      "elapsed_seconds": 0.27199175,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "02-status",
+      "pid": 56792,
+      "exit": 0,
+      "elapsed_seconds": 0.050030542,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "03-init",
+      "pid": 56793,
+      "exit": 0,
+      "elapsed_seconds": 0.050061166,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "04-status",
+      "pid": 56794,
+      "exit": 0,
+      "elapsed_seconds": 0.049367833,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "05-service-start",
+      "pid": 56795,
+      "exit": 2,
+      "elapsed_seconds": 0.025026667,
+      "error": "out of order: service-start; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "06-status",
+      "pid": 56796,
+      "exit": 0,
+      "elapsed_seconds": 0.025024625,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "07-service-resume",
+      "pid": 56797,
+      "exit": 2,
+      "elapsed_seconds": 0.025018833,
+      "error": "out of order: service-resume; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "08-status",
+      "pid": 56798,
+      "exit": 0,
+      "elapsed_seconds": 0.04599325,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "09-settle",
+      "pid": 56799,
+      "exit": 2,
+      "elapsed_seconds": 0.025028042,
+      "error": "out of order: settle; available: refill-on-time, refill-late"
+    },
+    {
+      "command": "10-status",
+      "pid": 56805,
+      "exit": 0,
+      "elapsed_seconds": 0.02501925,
+      "phase": "commissioned",
+      "sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "town_day": 0
+    },
+    {
+      "command": "11-refill-late",
+      "pid": 56806,
+      "exit": 0,
+      "elapsed_seconds": 0.535746,
+      "phase": "refilled",
+      "sequence": 127,
+      "state_hash": "4d6477bce02643f6e3e2de36f8b174b5bdc56e6b303f9ccc9c4302eadc243129",
+      "town_day": 4
+    },
+    {
+      "command": "12-status",
+      "pid": 56807,
+      "exit": 0,
+      "elapsed_seconds": 0.094691458,
+      "phase": "refilled",
+      "sequence": 127,
+      "state_hash": "4d6477bce02643f6e3e2de36f8b174b5bdc56e6b303f9ccc9c4302eadc243129",
+      "town_day": 4
+    },
+    {
+      "command": "13-refill-late",
+      "pid": 56808,
+      "exit": 0,
+      "elapsed_seconds": 0.073773459,
+      "phase": "refilled",
+      "sequence": 127,
+      "state_hash": "4d6477bce02643f6e3e2de36f8b174b5bdc56e6b303f9ccc9c4302eadc243129",
+      "town_day": 4
+    },
+    {
+      "command": "14-status",
+      "pid": 56809,
+      "exit": 0,
+      "elapsed_seconds": 0.074522875,
+      "phase": "refilled",
+      "sequence": 127,
+      "state_hash": "4d6477bce02643f6e3e2de36f8b174b5bdc56e6b303f9ccc9c4302eadc243129",
+      "town_day": 4
+    },
+    {
+      "command": "15-refill-on-time",
+      "pid": 56810,
+      "exit": 2,
+      "elapsed_seconds": 0.075014625,
+      "error": "refill already chosen: late"
+    },
+    {
+      "command": "16-status",
+      "pid": 56811,
+      "exit": 0,
+      "elapsed_seconds": 0.074210625,
+      "phase": "refilled",
+      "sequence": 127,
+      "state_hash": "4d6477bce02643f6e3e2de36f8b174b5bdc56e6b303f9ccc9c4302eadc243129",
+      "town_day": 4
+    },
+    {
+      "command": "17-service-start",
+      "pid": 56812,
+      "exit": 0,
+      "elapsed_seconds": 5.814908791,
+      "phase": "service-paused",
+      "sequence": 803,
+      "state_hash": "168f874b20f64610b35cd4de64e015063ae70cc9137af4f70470733aecf0ce6b",
+      "town_day": 30
+    },
+    {
+      "command": "18-status",
+      "pid": 56824,
+      "exit": 0,
+      "elapsed_seconds": 0.123020875,
+      "phase": "service-paused",
+      "sequence": 803,
+      "state_hash": "168f874b20f64610b35cd4de64e015063ae70cc9137af4f70470733aecf0ce6b",
+      "town_day": 30
+    },
+    {
+      "command": "19-service-start",
+      "pid": 56825,
+      "exit": 0,
+      "elapsed_seconds": 0.098691209,
+      "phase": "service-paused",
+      "sequence": 803,
+      "state_hash": "168f874b20f64610b35cd4de64e015063ae70cc9137af4f70470733aecf0ce6b",
+      "town_day": 30
+    },
+    {
+      "command": "20-status",
+      "pid": 56827,
+      "exit": 0,
+      "elapsed_seconds": 0.100064167,
+      "phase": "service-paused",
+      "sequence": 803,
+      "state_hash": "168f874b20f64610b35cd4de64e015063ae70cc9137af4f70470733aecf0ce6b",
+      "town_day": 30
+    },
+    {
+      "command": "21-settle",
+      "pid": 56828,
+      "exit": 2,
+      "elapsed_seconds": 0.098633666,
+      "error": "out of order: settle; available: service-resume"
+    },
+    {
+      "command": "22-status",
+      "pid": 56830,
+      "exit": 0,
+      "elapsed_seconds": 0.118769375,
+      "phase": "service-paused",
+      "sequence": 803,
+      "state_hash": "168f874b20f64610b35cd4de64e015063ae70cc9137af4f70470733aecf0ce6b",
+      "town_day": 30
+    },
+    {
+      "command": "23-service-resume",
+      "pid": 56834,
+      "exit": 0,
+      "elapsed_seconds": 0.190704125,
+      "phase": "service-restored",
+      "sequence": 814,
+      "state_hash": "412017e0ccdf7a025021e59d532623c056363ab1a7b2d2169372601eb95c1823",
+      "town_day": 30
+    },
+    {
+      "command": "24-status",
+      "pid": 56835,
+      "exit": 0,
+      "elapsed_seconds": 0.0993415,
+      "phase": "service-restored",
+      "sequence": 814,
+      "state_hash": "412017e0ccdf7a025021e59d532623c056363ab1a7b2d2169372601eb95c1823",
+      "town_day": 30
+    },
+    {
+      "command": "25-service-resume",
+      "pid": 56836,
+      "exit": 0,
+      "elapsed_seconds": 0.098123167,
+      "phase": "service-restored",
+      "sequence": 814,
+      "state_hash": "412017e0ccdf7a025021e59d532623c056363ab1a7b2d2169372601eb95c1823",
+      "town_day": 30
+    },
+    {
+      "command": "26-status",
+      "pid": 56837,
+      "exit": 0,
+      "elapsed_seconds": 0.09809125,
+      "phase": "service-restored",
+      "sequence": 814,
+      "state_hash": "412017e0ccdf7a025021e59d532623c056363ab1a7b2d2169372601eb95c1823",
+      "town_day": 30
+    },
+    {
+      "command": "27-settle",
+      "pid": 56838,
+      "exit": 0,
+      "elapsed_seconds": 0.184718666,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "28-status",
+      "pid": 56840,
+      "exit": 0,
+      "elapsed_seconds": 0.096958792,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "29-settle",
+      "pid": 56841,
+      "exit": 0,
+      "elapsed_seconds": 0.093055417,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "30-status",
+      "pid": 56842,
+      "exit": 0,
+      "elapsed_seconds": 0.093186833,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "31-init",
+      "pid": 56862,
+      "exit": 0,
+      "elapsed_seconds": 0.0957585,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "32-refill-late",
+      "pid": 56865,
+      "exit": 0,
+      "elapsed_seconds": 0.099221459,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "33-service-start",
+      "pid": 56866,
+      "exit": 0,
+      "elapsed_seconds": 0.099264417,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "34-service-resume",
+      "pid": 56867,
+      "exit": 0,
+      "elapsed_seconds": 0.099896,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    },
+    {
+      "command": "35-refill-on-time",
+      "pid": 56868,
+      "exit": 2,
+      "elapsed_seconds": 0.098909958,
+      "error": "refill already chosen: late"
+    },
+    {
+      "command": "36-status",
+      "pid": 56869,
+      "exit": 0,
+      "elapsed_seconds": 0.099506833,
+      "phase": "settled",
+      "sequence": 821,
+      "state_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "town_day": 31
+    }
+  ]
+}

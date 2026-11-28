@@ -1,0 +1,42 @@
+# 同一座城市的补产、保养与日结
+
+这是 #21 的有限操作场景。两个决定都从同一开局出发，使用已投运的工程资产、原发电机、有限库存、真实道路运输、四名电工和原城镇账本。每条命令独立打开指定存档，打印当前状态后退出。命令需要同一台主机上的本地操作者权限。
+
+从仓库根目录构建一次。以下示例使用外置 work 下一个尚未使用的城市名称。父目录须已存在。
+
+```sh
+cargo build --release --locked -p mycity-headless --bin mycity-headless
+city=work/city-21-on-time
+bin=./target/release/mycity-headless
+"$bin" finite-city "$city" init
+"$bin" finite-city "$city" refill-on-time
+"$bin" finite-city "$city" service-start
+"$bin" finite-city "$city" status
+"$bin" finite-city "$city" service-resume
+"$bin" finite-city "$city" settle
+```
+
+| 命令 | 推进到哪里 |
+| --- | --- |
+| `init` | 创建城市，履行原住房、工资、公服、首批供给和工程投运操作，停在第 61,200 秒。 |
+| `refill-on-time` | 第 2 日日结后启动发电机，60 秒后第二批电入库，继续结到第 4 日。 |
+| `refill-late` | 改在第 3 日日结前 30 秒启动。当天结账时这批电仍在生产，第 4 日可用。另选一个新目录运行这条分支，可比较相同开局下的结果。 |
+| `service-start` | 逐日真实结账，首次 30 日保养到期时停机、到场、检查与部分服务。停工后先付 1,000 分并退出场地。存档可在此移交。 |
+| `service-resume` | 读档，经过 601 个游戏秒的停工空档，凭第二张场地票继续原合同。完工后退出、复位、付清，实际预订、占用并释放原两单位容量。 |
+| `settle` | 第 31 日按原道路凭证和税务规则结账，读取实际发生的工料费用。 |
+| `status` | 读取当前阶段、可用下一步、日结账目、库存、工资、场地及原回执。 |
+
+每次调用使用同一存档路径。重新执行已完成的步骤会返回当前状态；同城只接受最先提交的补产决定。中途退出后可重跑原命令续办。工资和材料按实际维修进度入账，付款清偿原工资，不会再次计费。命令使用固定版本的开局和规则标识。另用新目录可从初始条件重复操作，保留先前存档以便对照。
+
+验收要求两个独立城市分别走准时和迟到分支，比较第 3 日的真实销售、库存成本和税务结果。每一分支都要在同一存档经历第 30 日保养停工与冷开续办、第 31 日日结。检查越序调用、重复执行、道路原凭证、复位后的实际容量、分和毫 Q 的守恒。完整 #21 的其他城市、工程和财务反馈继续按父合同跟踪。
+
+两种补产决定的第 3 日销售量分别为 100 和 68。最终两条路径均确认 8,825 分保养费用。[发布版逐阶段基准](evidence/finite-city-scenario-20261128/STATUS.md)。
+
+在项目现有 HP P900 验收环境，可从仓库根直接复跑两条分支。测试会创建独立城市，并保留每次进程的输出和退出记录。
+
+```sh
+mkdir -p work/finite-city-acceptance
+MYCITY_FINITE_SCENARIO_ROOT="$PWD/work/finite-city-acceptance" \
+  cargo test --release --locked --offline -j1 -p mycity-headless \
+    --test finite_city_scenario -- --test-threads=1 --nocapture
+```

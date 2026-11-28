@@ -1,0 +1,90 @@
+{
+  "verified_at": "2026-11-28T09:14:14Z",
+  "tag": "v0.5.236",
+  "fixed_candidate": "release01",
+  "profile": "release",
+  "source_files": 520,
+  "source_archive_sha256": "ba529b58c09841c21dc6e6e5506468465c49810c6db759a0bf2c7ff217f54451",
+  "programs": {
+    "mycity-headless": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/finite-city-21-nov28/release01/mycity-headless",
+      "sha256": "8321ab67555fd2d178eba1230ef943e836262acfb02f5e476b48fba76a87023a"
+    },
+    "finite_city_scenario": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/finite-city-21-nov28/release01/finite_city_scenario",
+      "sha256": "7ffba841165a051be575ad182203951ecf68c8f98a2a7d65711ac96a2758aaaa"
+    }
+  },
+  "cold_cli_invocations": 72,
+  "expected_rejections": 12,
+  "interrupted_commands": [
+    {
+      "command": "init",
+      "pid": 56870,
+      "exit": -9,
+      "observed_published_sequence": 6,
+      "recovered_complete_sequence": 41,
+      "state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938",
+      "equals_uninterrupted": true
+    },
+    {
+      "command": "refill-on-time",
+      "pid": 56874,
+      "exit": -9,
+      "observed_published_sequence": 80,
+      "recovered_complete_sequence": 126,
+      "state_hash": "f631d9ea4951ea2b4583c01a1aefc6164b639a229ad2920fa30d5faec6b72115",
+      "equals_uninterrupted": true
+    },
+    {
+      "command": "service-start",
+      "pid": 56883,
+      "exit": -9,
+      "observed_published_sequence": 345,
+      "recovered_complete_sequence": 802,
+      "state_hash": "da43ef2581e0a6d1cf381dc8da302f6713af65cabded0764aeccbbb323ddba39",
+      "equals_uninterrupted": true
+    },
+    {
+      "command": "service-resume",
+      "pid": 56894,
+      "exit": -9,
+      "observed_published_sequence": 806,
+      "recovered_complete_sequence": 813,
+      "state_hash": "511c98e20d595b6201a9f84e47d88c387385e1cc35bdfa9997ffff7784c51032",
+      "equals_uninterrupted": true
+    },
+    {
+      "command": "settle",
+      "pid": 56899,
+      "exit": -9,
+      "observed_published_sequence": 816,
+      "recovered_complete_sequence": 820,
+      "state_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "equals_uninterrupted": true
+    }
+  ],
+  "resumed_cli_process_memory": {
+    "init": {
+      "max_rss_bytes": 55607296,
+      "peak_footprint_bytes": 45662592
+    },
+    "refill-on-time": {
+      "max_rss_bytes": 56377344,
+      "peak_footprint_bytes": 45859200
+    },
+    "service-resume": {
+      "max_rss_bytes": 57458688,
+      "peak_footprint_bytes": 45973888
+    },
+    "service-start": {
+      "max_rss_bytes": 57556992,
+      "peak_footprint_bytes": 46055808
+    },
+    "settle": {
+      "max_rss_bytes": 57475072,
+      "peak_footprint_bytes": 45973888
+    }
+  },
+  "same_opening_state_hash": "2fada8abb2df061cfc701d3bee70e8647b26e9463e61a71900f8b2fe9bf8b938"
+}

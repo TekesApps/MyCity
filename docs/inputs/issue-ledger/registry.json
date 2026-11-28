@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-28",
-  "release": "v0.5.235",
+  "release": "v0.5.236",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -484,11 +484,10 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "155实际岗位工时闭环已验收；父完整范围继续开放，下一已有151资产日结共同输入；持续供需/全交通/工程/整机16GB和速度仍按原范围待验",
-      "evidence": "docs/evidence/payroll-members-runtime-20261028/closure.json；此前v215/v216证据保留",
-      "implementation_tags": "v215共同输入，v216供给实际消费，v217岗位成员实际劳动与恢复；完整21/115未验收",
-      "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "e64702b132a387fa15e4b14d17a976d3aad9f705418d027c56a766994af79b14"
+      "remaining": "本城准时/迟到补产、保养及冷开日结场景通过。跨系统其余反馈、长期持续经营与整机验收继续开放。",
+      "evidence": "docs/evidence/finite-city-scenario-20261128/STATUS.md",
+      "implementation_tags": "v215共同输入，v216供给实际消费，v217岗位成员实际劳动与恢复；完整21/115未验收；v0.5.236 同城可操作场景与中断恢复",
+      "pr": "本阶段直接发布 main，无 PR"
     },
     {
       "issue": 22,
@@ -4202,14 +4201,14 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.234 published",
+    "source_baseline": "v0.5.236",
     "shared_core_in_progress": 0,
     "independent_preparations_active": 0,
     "limits": [
       1,
       2
     ],
-    "note": "#159 closed; #21 optional, not dispatched; no outstanding publication"
+    "note": "Same-save finite scenario under #21 verified. No issue closed; no active assignment."
   },
   "historical_execution_updates": [
     {

@@ -1,0 +1,46 @@
+[
+  {
+    "suite": "opening_cli",
+    "command": [
+      "cargo",
+      "test",
+      "--release",
+      "--locked",
+      "--offline",
+      "-j1",
+      "-p",
+      "mycity-headless",
+      "--test",
+      "opening_cli",
+      "--",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "outcome": [
+      "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s"
+    ]
+  },
+  {
+    "suite": "session",
+    "command": [
+      "cargo",
+      "test",
+      "--release",
+      "--locked",
+      "--offline",
+      "-j1",
+      "-p",
+      "mycity-headless",
+      "--test",
+      "session",
+      "--",
+      "--exact",
+      "pause_step_run_and_cold_receipt_are_exact_across_real_reopen",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "outcome": [
+      "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 1.59s"
+    ]
+  }
+]

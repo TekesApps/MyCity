@@ -1,0 +1,1521 @@
+{
+  "accounts": [
+    {
+      "cash": 1000000,
+      "id": 1,
+      "role": "treasury",
+      "source": 1
+    },
+    {
+      "cash": 200000,
+      "id": 2,
+      "role": "household",
+      "source": 2
+    },
+    {
+      "cash": 600000,
+      "id": 3,
+      "role": "company",
+      "source": 3
+    },
+    {
+      "cash": 1200000,
+      "id": 4,
+      "role": "supplier",
+      "source": 4
+    },
+    {
+      "cash": 100000,
+      "id": 7,
+      "role": "company",
+      "source": 21001
+    }
+  ],
+  "asset_capital": {
+    "disposal": "ZeroRecovery",
+    "owner": 7,
+    "policy": {
+      "clock": "LocalDevelopment",
+      "cost_quantum": 1000,
+      "life_seconds": 259200,
+      "method": "StraightLine",
+      "residual": 27716,
+      "revision": 1,
+      "source": {
+        "id": 151,
+        "revision": 1
+      }
+    },
+    "project": 7,
+    "version": 2
+  },
+  "boot": {
+    "contractor": 4,
+    "limits": [
+      5000,
+      2000000,
+      6000000,
+      6000000,
+      6000000,
+      10000000
+    ],
+    "operator": 3,
+    "profile": "pboot-local-development-v2",
+    "resources": [
+      3101,
+      3102
+    ],
+    "schema": "mycity-m0-boot-v1",
+    "stocks": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006
+    ]
+  },
+  "bootstrap": {
+    "branch": 1,
+    "laboratory_only": true,
+    "schema": "mycity-m0-bootstrap-v1",
+    "seed": 107,
+    "world": 1
+  },
+  "construction": {
+    "budget": 50000,
+    "completed_worker_seconds": 0,
+    "contractor": 4,
+    "crew": 1,
+    "execution_policy": "recoverable_v2",
+    "failure_count": 0,
+    "gate_count": 2,
+    "gates": [
+      {
+        "category": "owner_consent",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 1,
+        "party": 2
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 2,
+        "party": 1
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      },
+      {
+        "category": "permit",
+        "decided": "pending",
+        "evidence_id": 0,
+        "id": 0,
+        "party": 0
+      }
+    ],
+    "id": 7,
+    "inspected": false,
+    "inspector": 1,
+    "kind": "build",
+    "labor_cents_per_hour": 3600,
+    "labor_remainder": 0,
+    "last_work_at": 0,
+    "material_count": 1,
+    "materials": [
+      {
+        "basis_per_unit": 1000,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 100,
+        "stock_id": 15
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      },
+      {
+        "basis_per_unit": 0,
+        "basis_remainder": 0,
+        "consumed": 0,
+        "required": 0,
+        "stock_id": 0
+      }
+    ],
+    "next_effect": 1,
+    "operating_base_capacity": 0,
+    "operating_published": false,
+    "operating_resource": 81,
+    "operating_units": 2,
+    "owner": 7,
+    "pending": null,
+    "pending_at": null,
+    "phase": "draft",
+    "planned_worker_seconds": 28800,
+    "previous_phase": "draft",
+    "site_reserved": false,
+    "site_resource": 80,
+    "site_token": null,
+    "site_units": 1,
+    "spent": 0,
+    "started_at": null,
+    "utility_contract": {
+      "electricity": {
+        "operator": 3,
+        "quantity_unit": 1000,
+        "rate_per_3600_worker_seconds": 1000,
+        "stock_id": 3002,
+        "tariff_per_quantity_unit": 1
+      },
+      "water": {
+        "operator": 3,
+        "quantity_unit": 1000,
+        "rate_per_3600_worker_seconds": 1000,
+        "stock_id": 3003,
+        "tariff_per_quantity_unit": 1
+      }
+    },
+    "waste_accepted": false,
+    "waste_fee": 250,
+    "waste_receiver": null,
+    "waste_receiver_account": 4,
+    "waste_receiver_resource": 82,
+    "waste_units": 2
+  },
+  "facility_work": {
+    "authority_version": 3,
+    "maintenance": {
+      "component": 1,
+      "contract_id": 22,
+      "material_stock": 15,
+      "project": 7,
+      "version": 3
+    },
+    "work": {
+      "binding": {
+        "epoch": 1,
+        "member_version": 1,
+        "people": 10,
+        "population_origin": [
+          55,
+          166,
+          129,
+          143,
+          143,
+          18,
+          211,
+          254,
+          18,
+          138,
+          71,
+          207,
+          212,
+          16,
+          236,
+          176,
+          250,
+          83,
+          178,
+          241,
+          182,
+          127,
+          38,
+          112,
+          119,
+          160,
+          169,
+          237,
+          204,
+          162,
+          193,
+          201
+        ],
+        "scope": {
+          "branch": 1,
+          "world": 1
+        }
+      },
+      "contracts": [
+        {
+          "device_id": 7,
+          "employee_account": 2,
+          "employer_account": 7,
+          "end": 2664000,
+          "hourly_cents_per_member": 2000,
+          "id": 22,
+          "members": {
+            "end": 4,
+            "start": 0
+          },
+          "role": "ElectricalMaintenance",
+          "start": 2653200,
+          "venue_use_id": 1591,
+          "version": 2
+        },
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "housing": {
+    "city_id": 1,
+    "dwellings": [
+      {
+        "asset_source_id": 7002,
+        "fact": {
+          "building_id": 70,
+          "building_unit_capacity": 1,
+          "delivered": true,
+          "has_legal_access": true,
+          "legal_to_occupy": true,
+          "owner_account": 1,
+          "person_capacity": 10,
+          "source_version": 1,
+          "unit_id": 71
+        },
+        "origin": "immutable_genesis_endowment"
+      }
+    ],
+    "households": [
+      {
+        "account": 2,
+        "household_id": 7,
+        "people": 10,
+        "source_id": 7001
+      }
+    ],
+    "lease_offers": [
+      {
+        "asset_source_id": 7002,
+        "authority_source_id": 8001,
+        "branch_id": 1,
+        "building_id": 70,
+        "clause_version": 1,
+        "contract_source_id": 9101,
+        "cycle": {
+          "anchor": 1,
+          "kind": "monthly"
+        },
+        "deposit": 0,
+        "escrow_account": 3,
+        "household_id": 7,
+        "landlord_authorization_id": 9201,
+        "lease_id": 901,
+        "offer_id": 901,
+        "owner_account": 1,
+        "rent_per_cycle": 1000,
+        "starts_at": 0,
+        "tenant_account": 2,
+        "tenant_consent_id": 9301,
+        "terms_sha256": [
+          192,
+          60,
+          64,
+          136,
+          200,
+          28,
+          222,
+          252,
+          78,
+          160,
+          136,
+          115,
+          159,
+          159,
+          200,
+          176,
+          153,
+          134,
+          120,
+          234,
+          238,
+          93,
+          122,
+          217,
+          253,
+          163,
+          42,
+          248,
+          234,
+          49,
+          71,
+          9
+        ],
+        "unit_id": 71,
+        "valid_from": 0,
+        "valid_until": 34560000,
+        "world_id": 1
+      }
+    ],
+    "unit_limit": 1
+  },
+  "member_activity": {
+    "epoch": 1,
+    "population_origin": [
+      55,
+      166,
+      129,
+      143,
+      143,
+      18,
+      211,
+      254,
+      18,
+      138,
+      71,
+      207,
+      212,
+      16,
+      236,
+      176,
+      250,
+      83,
+      178,
+      241,
+      182,
+      127,
+      38,
+      112,
+      119,
+      160,
+      169,
+      237,
+      204,
+      162,
+      193,
+      201
+    ],
+    "scope": {
+      "branch": 1,
+      "world": 1
+    },
+    "total_people": 10,
+    "version": 1
+  },
+  "payroll_members": {
+    "bindings": [
+      {
+        "members": {
+          "end": 1,
+          "start": 0
+        },
+        "source": {
+          "id": 15501,
+          "version": 1
+        },
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 259200,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 21,
+          "payee": 2,
+          "payer": 7
+        }
+      }
+    ],
+    "member_version": 1,
+    "population_origin": [
+      55,
+      166,
+      129,
+      143,
+      143,
+      18,
+      211,
+      254,
+      18,
+      138,
+      71,
+      207,
+      212,
+      16,
+      236,
+      176,
+      250,
+      83,
+      178,
+      241,
+      182,
+      127,
+      38,
+      112,
+      119,
+      160,
+      169,
+      237,
+      204,
+      162,
+      193,
+      201
+    ],
+    "profile": "LocalDevelopmentActualJobGroupV1",
+    "scope": {
+      "branch": 1,
+      "world": 1
+    },
+    "version": 1
+  },
+  "qualification": {
+    "facts": {
+      "authority": {
+        "id": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "issued_at": 0,
+        "member_version": 1,
+        "permitted_results": 0,
+        "population_origin": [
+          55,
+          166,
+          129,
+          143,
+          143,
+          18,
+          211,
+          254,
+          18,
+          138,
+          71,
+          207,
+          212,
+          16,
+          236,
+          176,
+          250,
+          83,
+          178,
+          241,
+          182,
+          127,
+          38,
+          112,
+          119,
+          160,
+          169,
+          237,
+          204,
+          162,
+          193,
+          201
+        ],
+        "profile": "ImmutableGameOpeningV1",
+        "scope": {
+          "branch": 1,
+          "world": 1
+        },
+        "valid_until": 2664000
+      },
+      "baseline_sources": [
+        {
+          "authority_id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "member_version": 1,
+          "population_origin": [
+            55,
+            166,
+            129,
+            143,
+            143,
+            18,
+            211,
+            254,
+            18,
+            138,
+            71,
+            207,
+            212,
+            16,
+            236,
+            176,
+            250,
+            83,
+            178,
+            241,
+            182,
+            127,
+            38,
+            112,
+            119,
+            160,
+            169,
+            237,
+            204,
+            162,
+            193,
+            201
+          ],
+          "scope": {
+            "branch": 1,
+            "world": 1
+          },
+          "valid_from": 0,
+          "valid_until": 2664000
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "baselines": [
+        {
+          "background": "General",
+          "base_known": true,
+          "base_mask": 35,
+          "members": {
+            "end": 4,
+            "start": 0
+          },
+          "skill": "Technical",
+          "source_id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "background": "General",
+          "base_known": true,
+          "base_mask": 33,
+          "members": {
+            "end": 10,
+            "start": 4
+          },
+          "skill": "Technical",
+          "source_id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "course_results": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "issuers": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "member_version": 1,
+      "population_origin": [
+        55,
+        166,
+        129,
+        143,
+        143,
+        18,
+        211,
+        254,
+        18,
+        138,
+        71,
+        207,
+        212,
+        16,
+        236,
+        176,
+        250,
+        83,
+        178,
+        241,
+        182,
+        127,
+        38,
+        112,
+        119,
+        160,
+        169,
+        237,
+        204,
+        162,
+        193,
+        201
+      ],
+      "profile": "ImmutableGameOpeningV1",
+      "rules": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": {
+        "branch": 1,
+        "world": 1
+      },
+      "total_people": 10,
+      "version": 1
+    },
+    "policies": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "protocol_version": 3
+  },
+  "schema": "mycity-m0-opening-v1",
+  "service_needs": {
+    "city_id": 1,
+    "households": [
+      {
+        "generation": 1,
+        "household_id": 7,
+        "people": 10,
+        "source_id": 7001
+      }
+    ],
+    "profile": {
+      "LocalDevelopmentWithDeliveryV2": {
+        "crews": [
+          {
+            "crew": 1,
+            "driver": 0,
+            "employer": 3,
+            "energy_stock": 3002,
+            "police_utility_water_stock": 3003,
+            "station_entrance": 101,
+            "wages": [
+              {
+                "account": 2,
+                "cents_per_hour": 1200,
+                "member": 0,
+                "valid_from": 0,
+                "valid_until": 100000
+              },
+              {
+                "account": 2,
+                "cents_per_hour": 1200,
+                "member": 1,
+                "valid_from": 0,
+                "valid_until": 100000
+              },
+              null,
+              null
+            ],
+            "water_stock": 3003
+          }
+        ],
+        "domain": {
+          "city_id": 1,
+          "crews": [
+            {
+              "crew_resource": 1001,
+              "id": 1,
+              "kind": "Police",
+              "members": {
+                "end": 2,
+                "start": 0
+              },
+              "operator": 3,
+              "tools_resource": 1003,
+              "vehicle_resource": 1002
+            }
+          ],
+          "member_version": 1,
+          "policy": "LocalDevelopmentExplicitHostActivityV1",
+          "population_origin": [
+            55,
+            166,
+            129,
+            143,
+            143,
+            18,
+            211,
+            254,
+            18,
+            138,
+            71,
+            207,
+            212,
+            16,
+            236,
+            176,
+            250,
+            83,
+            178,
+            241,
+            182,
+            127,
+            38,
+            112,
+            119,
+            160,
+            169,
+            237,
+            204,
+            162,
+            193,
+            201
+          ],
+          "scope": {
+            "branch": 1,
+            "world": 1
+          },
+          "version": 2
+        },
+        "edges": [
+          {
+            "edge": 1,
+            "energy_mwh_per_second": 50,
+            "resource": 2101
+          },
+          {
+            "edge": 2,
+            "energy_mwh_per_second": 50,
+            "resource": 2102
+          },
+          {
+            "edge": 3,
+            "energy_mwh_per_second": 50,
+            "resource": 2102
+          },
+          {
+            "edge": 4,
+            "energy_mwh_per_second": 50,
+            "resource": 2101
+          }
+        ],
+        "graph": {
+          "demands": [],
+          "edges": [
+            {
+              "boundary_source": null,
+              "capacity_people": 1000,
+              "city_from": 1,
+              "city_to": 1,
+              "free_flow_seconds": 120,
+              "from": 1,
+              "id": 1,
+              "mode_mask": 2,
+              "open": true,
+              "to": 2
+            },
+            {
+              "boundary_source": null,
+              "capacity_people": 1000,
+              "city_from": 1,
+              "city_to": 1,
+              "free_flow_seconds": 180,
+              "from": 2,
+              "id": 2,
+              "mode_mask": 2,
+              "open": true,
+              "to": 3
+            },
+            {
+              "boundary_source": null,
+              "capacity_people": 1000,
+              "city_from": 1,
+              "city_to": 1,
+              "free_flow_seconds": 180,
+              "from": 3,
+              "id": 3,
+              "mode_mask": 2,
+              "open": true,
+              "to": 2
+            },
+            {
+              "boundary_source": null,
+              "capacity_people": 1000,
+              "city_from": 1,
+              "city_to": 1,
+              "free_flow_seconds": 120,
+              "from": 2,
+              "id": 4,
+              "mode_mask": 2,
+              "open": true,
+              "to": 1
+            }
+          ],
+          "entrances": [
+            {
+              "authorized": true,
+              "id": 101,
+              "mode_mask": 2,
+              "node": 1,
+              "owner": 3
+            },
+            {
+              "authorized": true,
+              "id": 102,
+              "mode_mask": 2,
+              "node": 3,
+              "owner": 1
+            }
+          ],
+          "nodes": [
+            {
+              "city_id": 1,
+              "id": 1
+            },
+            {
+              "city_id": 1,
+              "id": 2
+            },
+            {
+              "city_id": 1,
+              "id": 3
+            }
+          ],
+          "revision": 1
+        },
+        "profile": "LocalDevelopmentEdgeDrivenPoliceBootV3",
+        "routes": [
+          {
+            "back": [
+              3,
+              4,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "fee_payee": 3,
+            "fee_payer": 2,
+            "household": 7,
+            "out": [
+              1,
+              2,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "target_entrance": 102
+          }
+        ],
+        "version": 3
+      }
+    },
+    "scope": {
+      "branch": 1,
+      "world": 1
+    },
+    "seed": 107,
+    "version": 2
+  },
+  "sources": [
+    {
+      "amount": 1000000,
+      "id": 1,
+      "kind": "cash_capital"
+    },
+    {
+      "amount": 200000,
+      "id": 2,
+      "kind": "cash_capital"
+    },
+    {
+      "amount": 600000,
+      "id": 3,
+      "kind": "cash_capital"
+    },
+    {
+      "amount": 1200000,
+      "id": 4,
+      "kind": "cash_capital"
+    },
+    {
+      "amount": 240000,
+      "id": 5,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 100000,
+      "id": 21001,
+      "kind": "cash_capital"
+    },
+    {
+      "amount": 1000,
+      "id": 21002,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 0,
+      "id": 21003,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 2000,
+      "id": 22001,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 100,
+      "id": 22002,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 0,
+      "id": 22003,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 0,
+      "id": 22004,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 0,
+      "id": 22005,
+      "kind": "inventory_capital"
+    },
+    {
+      "amount": 0,
+      "id": 22006,
+      "kind": "inventory_capital"
+    }
+  ],
+  "stocks": [
+    {
+      "basis": 240000,
+      "commodity": "raw",
+      "id": 1,
+      "owner": 4,
+      "quantity": 600000,
+      "source": 5
+    },
+    {
+      "basis": 1000,
+      "commodity": "raw",
+      "id": 15,
+      "owner": 7,
+      "quantity": 1000,
+      "source": 21002
+    },
+    {
+      "basis": 0,
+      "commodity": "product",
+      "id": 16,
+      "owner": 7,
+      "quantity": 0,
+      "source": 21003
+    },
+    {
+      "basis": 2000,
+      "commodity": "fuel",
+      "id": 3001,
+      "owner": 3,
+      "quantity": 5000,
+      "source": 22001
+    },
+    {
+      "basis": 100,
+      "commodity": "electricity",
+      "id": 3002,
+      "owner": 3,
+      "quantity": 100000,
+      "source": 22002
+    },
+    {
+      "basis": 0,
+      "commodity": "water",
+      "id": 3003,
+      "owner": 3,
+      "quantity": 0,
+      "source": 22003
+    },
+    {
+      "basis": 0,
+      "commodity": "raw_water",
+      "id": 3004,
+      "owner": 3,
+      "quantity": 6000000,
+      "source": 22004
+    },
+    {
+      "basis": 0,
+      "commodity": "waste_water",
+      "id": 3005,
+      "owner": 3,
+      "quantity": 0,
+      "source": 22005
+    },
+    {
+      "basis": 0,
+      "commodity": "heat",
+      "id": 3006,
+      "owner": 3,
+      "quantity": 0,
+      "source": 22006
+    }
+  ],
+  "town": {
+    "delivery": [
+      {
+        "available_capacity": 1000,
+        "freight_account": 1,
+        "freight_per_q": 0,
+        "good": 1,
+        "household_group": 7,
+        "quote_id": 1,
+        "reachable": true,
+        "route_source": 77,
+        "shop": 1,
+        "utility_account": 1,
+        "utility_surcharge_per_q": 0
+      }
+    ],
+    "employers": [
+      {
+        "account": 7,
+        "worker_limit": 1
+      }
+    ],
+    "equity_charters": [
+      {
+        "company": 7,
+        "distribution_authority": {
+          "id": 7001,
+          "kind": "person"
+        },
+        "investors": [
+          {
+            "account": 2,
+            "opening_shares": 1010,
+            "party": {
+              "id": 7001,
+              "kind": "person"
+            }
+          }
+        ],
+        "opening_sources": [
+          {
+            "party": {
+              "id": 7001,
+              "kind": "person"
+            },
+            "source_id": 21001
+          },
+          {
+            "party": {
+              "id": 7001,
+              "kind": "person"
+            },
+            "source_id": 21002
+          },
+          {
+            "party": {
+              "id": 7001,
+              "kind": "person"
+            },
+            "source_id": 21003
+          }
+        ],
+        "policy": {
+          "cents_per_share": 100,
+          "cross_company_holding_allowed": false,
+          "max_direct_shareholders": 8,
+          "max_issued_shares": 10000,
+          "ordinary_shares_only": true,
+          "policy_id": 21,
+          "secondary_market_enabled": false,
+          "version": 1
+        }
+      }
+    ],
+    "households": [
+      {
+        "account": 2,
+        "households": 1,
+        "id": 7,
+        "need_good": 1,
+        "need_per_household": 100,
+        "reference_price_per_q": 1000
+      }
+    ],
+    "id": 1,
+    "recipes": [
+      {
+        "assigned_workers": 1,
+        "available_utility_per_day": 0,
+        "disposal_account": 1,
+        "disposal_cost_per_input_q": 0,
+        "employer": 7,
+        "freight_account": 1,
+        "freight_cost_per_input_q": 0,
+        "input_per_output": 1,
+        "input_stock_id": 15,
+        "output_good": 1,
+        "output_per_worker_day": 100,
+        "output_stock_id": 16,
+        "recipe_id": 1,
+        "utility_account": 3,
+        "utility_cost_per_output_q": 0,
+        "utility_per_output_q": 1,
+        "waste_per_output_q": 0
+      }
+    ],
+    "schema_version": 1,
+    "shops": [
+      {
+        "account": 7,
+        "good": 1,
+        "shelf_price_per_q": 10,
+        "shop_id": 1,
+        "stock_id": 16
+      }
+    ],
+    "tax_rules": [
+      {
+        "authority_account": 1,
+        "company": 7,
+        "kind": "daily_realized_market_margin",
+        "policy_id": 21,
+        "rate_basis_points": 5000
+      }
+    ],
+    "transport_allocation_sha256": [
+      128,
+      144,
+      208,
+      89,
+      50,
+      49,
+      75,
+      173,
+      157,
+      76,
+      85,
+      84,
+      248,
+      102,
+      130,
+      218,
+      169,
+      236,
+      151,
+      209,
+      151,
+      48,
+      50,
+      173,
+      12,
+      79,
+      184,
+      120,
+      152,
+      104,
+      182,
+      23
+    ],
+    "utility_supply": {
+      "boot_operator": 3,
+      "boot_stock_id": 3002,
+      "stock_quantity_per_utility_unit": 1000,
+      "tariff_per_utility_unit": 1
+    }
+  },
+  "venue": {
+    "limits": [
+      {
+        "maximum_people": 4,
+        "resource_id": 1592
+      }
+    ],
+    "offers": [
+      {
+        "accepted_version": 1,
+        "group_id": 7,
+        "operator": 7,
+        "partition": {
+          "group_id": 7,
+          "member_range_end": 4,
+          "member_range_start": 0,
+          "partition_source_id": 1,
+          "partition_version": 1
+        },
+        "population": {
+          "enrollment": 0,
+          "learners": 0,
+          "staff": 4,
+          "teachers": 0,
+          "visitors": 0
+        },
+        "purpose": 159,
+        "source_refs": [
+          {
+            "event_id": 0,
+            "kind": "genesis",
+            "operation_id": 0,
+            "revision": 0,
+            "scope": {
+              "branch": 1,
+              "world": 1
+            },
+            "source_id": 7001
+          },
+          null,
+          null,
+          null
+        ],
+        "use_id": 1591,
+        "venue_id": 1591,
+        "window": {
+          "end": 2664000,
+          "start": 2653200
+        }
+      },
+      {
+        "accepted_version": 1,
+        "group_id": 7,
+        "operator": 7,
+        "partition": {
+          "group_id": 7,
+          "member_range_end": 4,
+          "member_range_start": 0,
+          "partition_source_id": 1,
+          "partition_version": 1
+        },
+        "population": {
+          "enrollment": 0,
+          "learners": 0,
+          "staff": 4,
+          "teachers": 0,
+          "visitors": 0
+        },
+        "purpose": 159,
+        "source_refs": [
+          {
+            "event_id": 0,
+            "kind": "genesis",
+            "operation_id": 0,
+            "revision": 0,
+            "scope": {
+              "branch": 1,
+              "world": 1
+            },
+            "source_id": 7001
+          },
+          null,
+          null,
+          null
+        ],
+        "use_id": 1593,
+        "venue_id": 1591,
+        "window": {
+          "end": 2664000,
+          "start": 2655962
+        }
+      }
+    ],
+    "population_source": "housing_genesis_v1",
+    "profile": "managed_people_v1",
+    "venues": [
+      {
+        "aliases": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "operator": 7,
+        "owner": 7,
+        "permit_version": 1,
+        "purpose": 159,
+        "resource_id": 1592,
+        "venue_id": 1591
+      }
+    ]
+  }
+}
