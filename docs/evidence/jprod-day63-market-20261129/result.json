@@ -1,0 +1,324 @@
+{
+  "on-time": {
+    "short": {
+      "hired_at": 5270580,
+      "daily": [
+        {
+          "actual_sales": 0,
+          "day": 62,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030062,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        },
+        {
+          "actual_sales": 0,
+          "day": 63,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030063,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        }
+      ],
+      "payroll": {
+        "accrued": 160,
+        "billed": 160,
+        "last_accrual": 5443200,
+        "next_due": null,
+        "occurrences": 2,
+        "paid": 160,
+        "pending_cycle": null,
+        "remainder": 0,
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 5443200,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 24,
+          "payee": 2,
+          "payer": 7
+        },
+        "started": 5270580,
+        "work_seconds": 57600,
+        "working": false
+      },
+      "taxes": [],
+      "final_sequence": 1651,
+      "roads": {
+        "62": "e0d2a4b602453968196ac6d100c33322108e1a12888952d035db19e4f5986eb4",
+        "63": "7961204a40aad0262862880cd4e7f7d806606d261a23e7b52107176421705131"
+      },
+      "incremental_receipts_sha256": "d0482920eb3c7521ec81b3c10c8e913fae6ccc52c8dd491d477aaaf1d425ce0b",
+      "final_engine_sha256": "3bcdbb48d8a0d26ae76db9399606c68d743e0afd34efdcfc916abe0de8752ea3",
+      "cut": null
+    },
+    "restored": {
+      "hired_at": 5270580,
+      "daily": [
+        {
+          "actual_sales": 0,
+          "day": 62,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030062,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        },
+        {
+          "actual_sales": 0,
+          "day": 63,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030063,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        }
+      ],
+      "payroll": {
+        "accrued": 160,
+        "billed": 160,
+        "last_accrual": 5443200,
+        "next_due": null,
+        "occurrences": 2,
+        "paid": 160,
+        "pending_cycle": null,
+        "remainder": 0,
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 5443200,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 24,
+          "payee": 2,
+          "payer": 7
+        },
+        "started": 5270580,
+        "work_seconds": 57600,
+        "working": false
+      },
+      "taxes": [],
+      "final_sequence": 1655,
+      "roads": {
+        "62": "e0d2a4b602453968196ac6d100c33322108e1a12888952d035db19e4f5986eb4",
+        "63": "7961204a40aad0262862880cd4e7f7d806606d261a23e7b52107176421705131"
+      },
+      "incremental_receipts_sha256": "58b0a0d0ce48eb3b412975244b0783b03e45cffd9312123bcb9dc7c402aa3eb5",
+      "final_engine_sha256": "2df58782460840f1922d1b50159a2aedbf4ab4f0d6cc230b5fd09cfb52860fe8",
+      "cut": {
+        "pid": 7392,
+        "observed": 1619,
+        "reopened": 1619
+      }
+    }
+  },
+  "late": {
+    "short": {
+      "hired_at": 5270700,
+      "daily": [
+        {
+          "actual_sales": 0,
+          "day": 62,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030062,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        },
+        {
+          "actual_sales": 0,
+          "day": 63,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030063,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        }
+      ],
+      "payroll": {
+        "accrued": 160,
+        "billed": 160,
+        "last_accrual": 5443200,
+        "next_due": null,
+        "occurrences": 2,
+        "paid": 160,
+        "pending_cycle": null,
+        "remainder": 0,
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 5443200,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 24,
+          "payee": 2,
+          "payer": 7
+        },
+        "started": 5270700,
+        "work_seconds": 57600,
+        "working": false
+      },
+      "taxes": [],
+      "final_sequence": 1655,
+      "roads": {
+        "62": "e0d2a4b602453968196ac6d100c33322108e1a12888952d035db19e4f5986eb4",
+        "63": "7961204a40aad0262862880cd4e7f7d806606d261a23e7b52107176421705131"
+      },
+      "incremental_receipts_sha256": "927e277cfd7b707f62d3893e751d90d81f99e342bf64a7823aae71694deeedd4",
+      "final_engine_sha256": "b9ad5b94d9302ecb920188731f5f6fc1dcee764050844583b2ce3b06ccbecdda",
+      "cut": null
+    },
+    "restored": {
+      "hired_at": 5270700,
+      "daily": [
+        {
+          "actual_sales": 88,
+          "day": 62,
+          "disposal": 0,
+          "freight": 616,
+          "goods_payments": 880,
+          "idle_labor_expense": 10,
+          "labor_basis": 70,
+          "market_demand": 100,
+          "operation_id": 21030062,
+          "produced": 88,
+          "reference_need": 100,
+          "unmet_market_demand": 12,
+          "utilities": 88,
+          "wages_accrued": 80,
+          "waste": 0
+        },
+        {
+          "actual_sales": 0,
+          "day": 63,
+          "disposal": 0,
+          "freight": 0,
+          "goods_payments": 0,
+          "idle_labor_expense": 80,
+          "labor_basis": 0,
+          "market_demand": 0,
+          "operation_id": 21030063,
+          "produced": 0,
+          "reference_need": 100,
+          "unmet_market_demand": 0,
+          "utilities": 0,
+          "wages_accrued": 80,
+          "waste": 0
+        }
+      ],
+      "payroll": {
+        "accrued": 160,
+        "billed": 160,
+        "last_accrual": 5443200,
+        "next_due": null,
+        "occurrences": 2,
+        "paid": 160,
+        "pending_cycle": null,
+        "remainder": 0,
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 5443200,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 24,
+          "payee": 2,
+          "payer": 7
+        },
+        "started": 5270700,
+        "work_seconds": 57600,
+        "working": false
+      },
+      "taxes": [
+        [
+          {
+            "due": 5443200,
+            "id": 910,
+            "paid": 312,
+            "payee": 1,
+            "payer": 7,
+            "principal": 312,
+            "processed": true,
+            "source_ref": 10
+          },
+          {
+            "assessed": 312,
+            "company": 7,
+            "kind": "daily_realized_market_margin",
+            "period": 62,
+            "policy_id": 21,
+            "settlement_operation_id": 21030062,
+            "taxable_basis": 624
+          }
+        ]
+      ],
+      "final_sequence": 1659,
+      "roads": {
+        "62": "e0d2a4b602453968196ac6d100c33322108e1a12888952d035db19e4f5986eb4",
+        "63": "7961204a40aad0262862880cd4e7f7d806606d261a23e7b52107176421705131"
+      },
+      "incremental_receipts_sha256": "f5388154ae3ec580dcd9d7a46f5ef09164d7ad1cb139db7ddc703639dd88fe56",
+      "final_engine_sha256": "3de5460f3300119d9ae6f4c4ad08854712c7605ed76055a60c577f82997dff20",
+      "cut": {
+        "pid": 7452,
+        "observed": 1623,
+        "reopened": 1623
+      }
+    }
+  }
+}

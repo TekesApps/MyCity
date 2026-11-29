@@ -1,28 +1,17 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-29T04:11:54.900790+00:00",
-  "source_head": "v0.5.241",
-  "candidate": "同池并用与退出、缺电拒绝及收费复水通过两城原档验收，30 游戏秒逐秒对照的账物和容量差为零。",
+  "last_snapshot_at": "2026-11-29T04:16:07.616506+00:00",
+  "source_head": "v0.5.242",
+  "candidate": "四路同城对照完成第63日日结：迟到城复水后实销88，运费616分，税款312分已实缴；另三路实销均为0。",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
     "independent_preparations": 2,
     "reason_for_adjustment_required": true
   },
-  "active_shared_work": [
-    {
-      "issue": 115,
-      "owner": "root",
-      "scope": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。"
-    }
-  ],
-  "active_independent_preparations": [
-    {
-      "issue": 115,
-      "owner": "town_after_water"
-    }
-  ],
+  "active_shared_work": [],
+  "active_independent_preparations": [],
   "counting_rules": {
     "parents_are_not_active_work": true,
     "frozen_deliveries_are_not_active_workers": true,
@@ -876,6 +865,15 @@
       "release": "v0.5.241",
       "evidence": "docs/evidence/jprod-day61-feedback-20261129/STATUS.md",
       "next": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。"
+    },
+    {
+      "at": "2026-11-29T04:16:07.616506+00:00",
+      "event": "jprod-stage-accepted",
+      "issue": 115,
+      "parent": 21,
+      "release": "v0.5.242",
+      "evidence": "docs/evidence/jprod-day63-market-20261129/STATUS.md",
+      "next": "为原城补有来源的住宅及岗位交通接入口；停车换乘、多式联运、访客、水质与废物接收、税务送达及独立八城联合输入仍待相应 provider。"
     }
   ],
   "current_backlog": {
@@ -927,11 +925,11 @@
     }
   ],
   "phase_result": {
-    "accepted_scope": "同池并用与退出、缺电拒绝及收费复水通过两城原档验收，30 游戏秒逐秒对照的账物和容量差为零。",
+    "accepted_scope": "四路同城对照完成第63日日结：迟到城复水后实销88，运费616分，税款312分已实缴；另三路实销均为0。",
     "business_issues_closed_before_publication": 0,
     "historical_backfill": 0,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/jprod-day61-feedback-20261129/STATUS.md"
+    "proof": "docs/evidence/jprod-day63-market-20261129/STATUS.md"
   },
   "queued_next_102": {
     "owner": "root",
@@ -946,14 +944,14 @@
     "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
     "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
   },
-  "near_term_objective": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。",
+  "near_term_objective": "为原城补有来源的住宅及岗位交通接入口；停车换乘、多式联运、访客、水质与废物接收、税务送达及独立八城联合输入仍待相应 provider。",
   "next_acceptance_preparation": {
     "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
     "milestone_for_open_issue": 115,
-    "evidence": "docs/evidence/jprod-day61-feedback-20261129/STATUS.md",
+    "evidence": "docs/evidence/jprod-day63-market-20261129/STATUS.md",
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0
   },

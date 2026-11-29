@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-29",
-  "release": "v0.5.241",
+  "release": "v0.5.242",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -2678,9 +2678,9 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。",
-      "evidence": "docs/evidence/jprod-day61-feedback-20261129/STATUS.md",
-      "implementation_tags": "v0.5.241",
+      "remaining": "为原城补有来源的住宅及岗位交通接入口；停车换乘、多式联运、访客、水质与废物接收、税务送达及独立八城联合输入仍待相应 provider。",
+      "evidence": "docs/evidence/jprod-day63-market-20261129/STATUS.md",
+      "implementation_tags": "v0.5.242",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
       "issue_body_sha256": "7ad063ad65710c178517ab86fdf7dbcb973b515d479ee7f2ea6344159fe0ea52"
     },
@@ -4245,11 +4245,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.241",
-    "shared_core_in_progress": 1,
-    "independent_preparations_active": 1,
-    "note": "同池并用与退出、缺电拒绝及收费复水通过两城原档验收，30 游戏秒逐秒对照的账物和容量差为零。",
-    "next": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。"
+    "source_baseline": "v0.5.242",
+    "shared_core_in_progress": 0,
+    "independent_preparations_active": 0,
+    "note": "四路同城对照完成第63日日结：迟到城复水后实销88，运费616分，税款312分已实缴；另三路实销均为0。",
+    "next": "为原城补有来源的住宅及岗位交通接入口；停车换乘、多式联运、访客、水质与废物接收、税务送达及独立八城联合输入仍待相应 provider。"
   },
   "historical_execution_updates": [
     {

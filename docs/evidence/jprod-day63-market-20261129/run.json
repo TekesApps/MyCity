@@ -1,0 +1,22 @@
+{
+  "build": {
+    "finite_city_scenario": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build03/finite_city_scenario",
+      "sha256": "12117d529418bfb6894b41b0d67d3629471b215002be7b6b9b960b30538f64cd"
+    },
+    "mycity-headless": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build03/mycity-headless",
+      "sha256": "fbf2753a62bb4f45c15f681112378f0428d41b364577ba3879a11d7676a27daf"
+    }
+  },
+  "source_count": 527,
+  "manifest_sha256": "49f93b359ca46bd29d6f32a3db8d6fd98f44b2316320110334ea3fa1ace4d484",
+  "regression": "\nrunning 1 test\ntest finite_city_decisions_survive_cold_processes_and_conserve_actual_accounts ... RETAINED_FINITE_SCENARIO=/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build03/run/finite-city-6839-1795925639614538000\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.75s\n\n",
+  "prior_stage_repeated": true,
+  "prior_stage_report_matches": true,
+  "formal_market_time": "       18.92 real        12.87 user         2.83 sys\n            57835520  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              349535  page reclaims\n                1168  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                9536  voluntary context switches\n               37449  involuntary context switches\n          5216609217  instructions retired\n          1724026546  cycles elapsed\n            15565112  peak memory footprint\n",
+  "total_evidence_disk_usage": "285M\twork/jprod115-day61",
+  "host_memory_bytes": 34359738368,
+  "canonical_raw_directory": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61/stage3",
+  "disk_free": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk5s1   1.9Ti   1.2Ti   691Gi    64%    7.5M  7.2G    0%   /Volumes/HP P900"
+}

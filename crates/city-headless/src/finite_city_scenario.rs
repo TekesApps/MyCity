@@ -1,4 +1,5 @@
 //! Operate the same city through two production and maintenance cycles.
+mod market;
 mod opening;
 mod renewal;
 mod second_service;
@@ -517,13 +518,17 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status (see docs/jprod-day61-integration.md)".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status (see docs/jprod-day61-integration.md)".into());
     };
     let cmd = command.as_str();
     let path = Path::new(path);
     if cmd == "equipment-status" || shared_equipment::COMMANDS.contains(&cmd) {
         let mut city = Store::open(path, RULES).map_err(err)?;
         return shared_equipment::run(&mut city, cmd);
+    }
+    if market::COMMANDS.contains(&cmd) {
+        let mut city = Store::open(path, RULES).map_err(err)?;
+        return market::execute(&mut city, cmd);
     }
     if water::COMMANDS.contains(&cmd) {
         let mut city = Store::open(path, RULES).map_err(err)?;

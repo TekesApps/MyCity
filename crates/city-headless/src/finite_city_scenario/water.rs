@@ -16,8 +16,8 @@ pub(super) const COMMANDS: [&str; 6] = [
 ];
 
 const PUMPS: std::ops::RangeInclusive<u64> = 115_030_001..=115_030_004;
-const GENERATE: u64 = 115_030_005;
-const RESTART: u64 = 115_030_006;
+pub(super) const GENERATE: u64 = 115_030_005;
+pub(super) const RESTART: u64 = 115_030_006;
 
 fn start(facility: Facility) -> Action {
     Action::Boot {
@@ -54,7 +54,7 @@ fn pump_trial(s: &mut Store, op: u64) -> Result<Result<super::Receipt, TxError>,
     Ok(s.execute(SYSTEM, env).map_err(err)?.model)
 }
 
-fn shortage(s: &mut Store) -> Result<Option<u64>, String> {
+pub(super) fn shortage(s: &mut Store) -> Result<Option<u64>, String> {
     for op in PUMPS {
         if s.receipt(op)
             .map_err(err)?
@@ -89,6 +89,9 @@ pub(super) fn execute(s: &mut Store, command: &str) -> Result<Value, String> {
             }
         }
         "water-generate" => {
+            if committed(s, super::market::SHORT_CLOCK)? {
+                return Err("the market choice to keep the pump short is already recorded".into());
+            }
             if shortage(s)?.is_none() {
                 return Err(
                     "complete the pump demand and establish its input refusal first".into(),

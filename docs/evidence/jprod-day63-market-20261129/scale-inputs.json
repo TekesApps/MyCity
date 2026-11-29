@@ -1,0 +1,179 @@
+{
+  "scope": "Two v239 day-61 Stores, original v240 catalog. maps counts registered cities, not geometric neighbor references. Unknown observations are null.",
+  "rows": [
+    {
+      "field": "maps",
+      "jprod1_target": 8,
+      "source": "registered_regional_cities",
+      "day61": {
+        "on-time": 0,
+        "late": 0
+      }
+    },
+    {
+      "field": "households",
+      "jprod1_target": 22800,
+      "source": "town_households",
+      "day61": {
+        "on-time": 1,
+        "late": 1
+      }
+    },
+    {
+      "field": "housing",
+      "jprod1_target": 24000,
+      "source": "dwellings",
+      "day61": {
+        "on-time": 1,
+        "late": 1
+      }
+    },
+    {
+      "field": "population",
+      "jprod1_target": 57000,
+      "source": "people",
+      "day61": {
+        "on-time": 10,
+        "late": 10
+      }
+    },
+    {
+      "field": "visitors",
+      "jprod1_target": 1000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "operators",
+      "jprod1_target": 2500,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "entities",
+      "jprod1_target": 1980,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "labor",
+      "jprod1_target": 31200,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "accounts",
+      "jprod1_target": 40000,
+      "source": "accounts",
+      "day61": {
+        "on-time": 5,
+        "late": 5
+      }
+    },
+    {
+      "field": "inventory",
+      "jprod1_target": 110000,
+      "source": "stock_records",
+      "day61": {
+        "on-time": 9,
+        "late": 9
+      }
+    },
+    {
+      "field": "obligations",
+      "jprod1_target": 180000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "equity_links",
+      "jprod1_target": 12000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "meter",
+      "jprod1_target": 160000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "general_contracts",
+      "jprod1_target": 3000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "od",
+      "jprod1_target": 14800,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "path_refs",
+      "jprod1_target": 900000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "cargo_batches",
+      "jprod1_target": 8500,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "passenger_batches",
+      "jprod1_target": 40000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "bus_train_vehicles",
+      "jprod1_target": 2000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "ship_aircraft_vehicles",
+      "jprod1_target": 500,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "car_vehicles",
+      "jprod1_target": 30000,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "matters",
+      "jprod1_target": 120,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "team_members",
+      "jprod1_target": 32,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "analysis_tasks",
+      "jprod1_target": 32,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "models",
+      "jprod1_target": 1,
+      "source": null,
+      "day61": null
+    },
+    {
+      "field": "preview",
+      "jprod1_target": 1,
+      "source": null,
+      "day61": null
+    }
+  ]
+}
