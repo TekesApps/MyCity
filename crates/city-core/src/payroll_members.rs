@@ -38,11 +38,17 @@ enum Activity {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
+struct Renewal { position: u32, ends_at: u64 }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
 struct State {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    renewal: Option<Renewal>,
     payroll:u32, admitted:Option<Event>, coordinated_at:Option<u64>,
     activity:Activity, last_event:Option<Event>,
 }
-impl Record for State { fn inactive()->Self{Self{payroll:0,admitted:None,coordinated_at:None,activity:Activity::Unadmitted,last_event:None}} }
+impl Record for State { fn inactive()->Self{Self{renewal:None,payroll:0,admitted:None,coordinated_at:None,activity:Activity::Unadmitted,last_event:None}} }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Runtime {
@@ -101,7 +107,45 @@ impl Runtime {
     }
     fn fingerprint(&self)->Result<[u8;32],TxError>{encoded_hash(self)}
     fn index(&self,id:u32)->Result<usize,TxError>{self.states.iter().position(|s|s.payroll==id).ok_or(TxError::InvalidOperation)}
-    pub(crate) fn registered(&self,spec:&PayrollSpec)->bool{self.opening.bindings.iter().any(|b|b.spec.id==spec.id&&b.spec.payer==spec.payer&&b.spec.payee==spec.payee)}
+    fn binding(&self, i: usize) -> Result<Binding, TxError> {
+        if let Some(original) = self.opening.bindings.get(i) {
+            return Ok(*original);
+        }
+        let state = self.states[i];
+        let term = state.renewal.ok_or(TxError::InvalidOperation)?;
+        let mut binding = *self.opening.bindings.iter().find(|b| b.spec.id == term.position)
+            .ok_or(TxError::InvalidOperation)?;
+        binding.spec.id = state.payroll;
+        binding.spec.ends_at = term.ends_at;
+        Ok(binding)
+    }
+    pub(crate) fn registered(&self,spec:&PayrollSpec)->bool{
+        self.index(spec.id).and_then(|i|self.binding(i)).is_ok_and(|b|
+            b.spec.payer==spec.payer && b.spec.payee==spec.payee)
+    }
+    pub(crate) fn renew(&mut self, timeline: &Timeline, position: u32, id: u32, ends_at: u64,
+                        operation: u64, revision: u64) -> Result<t::Payroll, TxError> {
+        let at = timeline.progress.last_complete;
+        let opening = self.opening.bindings.iter().find(|b| b.spec.id == position)
+            .ok_or(TxError::InvalidOperation)?;
+        let previous = self.states.iter().rev().find(|s|
+            s.renewal.map_or(s.payroll, |term| term.position) == position)
+            .and_then(|s| timeline.payroll.iter().find(|p| p.spec.id == s.payroll))
+            .ok_or(TxError::InvalidOperation)?;
+        // Each Town day counts this registered position once, including on a late start.
+        // An old term ending mid-day must first reach its completed daily close.
+        if previous.working || previous.next_due.is_some() || previous.spec.ends_at > at / t::DAY * t::DAY
+            || self.states.last().is_some_and(|s| s.payroll >= id) {
+            return Err(TxError::InvalidOperation);
+        }
+        let payroll = t::Payroll::start_term(PayrollSpec { id, ends_at, ..opening.spec }, at)?;
+        self.states.try_push(State {
+            renewal: Some(Renewal { position, ends_at }), payroll: id,
+            admitted: Some(Event { operation, revision, at }), activity: Activity::Idle,
+            ..State::inactive()
+        }).map_err(|_| TxError::WorkingLimit)?;
+        Ok(payroll)
+    }
     pub(crate) fn is_ready(&self)->bool{self.ready}
     /// Coordinate each admitted row, possible yield steps, then finish P5.
     pub(crate) fn step_bound(&self)->usize{2*self.states.iter().filter(|s|s.admitted.is_some()).count()+1}
@@ -130,7 +174,7 @@ impl Runtime {
         match s.activity {
             Activity::Holding{activity,..}=>{
                 let a=ledger.active().iter().find(|a|a.id==activity).ok_or(TxError::InvalidOperation)?;
-                if a.owner!=u64::from(p.spec.id)||a.kind!=m::Kind::PayrollWork||a.members!=members(self.opening.bindings[i])||a.settled_through!=from
+                if a.owner!=u64::from(p.spec.id)||a.kind!=m::Kind::PayrollWork||a.members!=members(self.binding(i)?)||a.settled_through!=from
                     ||!shift_open(from,p)||to>from/t::DAY*t::DAY+17*3600||to>p.spec.ends_at{return Err(TxError::InvalidOperation);}Ok(true)
             },
             Activity::Idle|Activity::WaitingMember{..}=>Ok(false),Activity::Unadmitted=>Err(TxError::InvalidOperation),
@@ -140,7 +184,7 @@ impl Runtime {
     pub(crate) fn coordinate_one(&mut self,timeline:&Timeline,ledger:&mut m::Ledger,at:u64,operation:u64,revision:u64,begin_used:&mut bool)->Result<Step,TxError>{
         if !self.ready{return Err(TxError::InvalidOperation);}
         let Some(i)=self.states.iter().position(|s|s.admitted.is_some()&&s.coordinated_at!=Some(at))else{return Ok(Step::Done);};
-        let b=self.opening.bindings[i];let p=timeline.payroll.iter().find(|p|p.spec.id==b.spec.id).ok_or(TxError::InvalidOperation)?;
+        let b=self.binding(i)?;let p=timeline.payroll.iter().find(|p|p.spec.id==b.spec.id).ok_or(TxError::InvalidOperation)?;
         let open=shift_open(at,p);let e=Event{operation,revision,at};let source=|ledger:&m::Ledger|->Result<m::Source,TxError>{Ok(m::Source{scope:self.opening.scope,population_origin:self.opening.population_origin,epoch:crate::member_authority::EPOCH,ordinal:ledger.next_ordinal().map_err(member_error)?,operation_id:operation,occurred_at:at})};
         let mut event=false;
         match self.states[i].activity {
@@ -169,11 +213,14 @@ impl Runtime {
         self.states[i].coordinated_at=Some(at);self.states[i].last_event=Some(e);Ok(Step::Progress{member_event:event})
     }
     pub(crate) fn validate(&self,world:&World,timeline:Option<&Timeline>,ledger:&m::Ledger,max_revision:u64)->Result<(),TxError>{
-        self.opening.validate(world)?;if self.states.len()!=self.opening.bindings.len(){return Err(TxError::InvalidOperation);}
+        self.opening.validate(world)?;if self.states.len()<self.opening.bindings.len(){return Err(TxError::InvalidOperation);}
         let at=timeline.map_or(0,|t|if t.progress.phase==Some(crate::schedule::Phase::P0){t.progress.last_complete}else if t.progress.phase.is_some(){t.progress.at}else{t.progress.last_complete});
         let people=world.housing.as_deref().ok_or(TxError::InvalidOperation)?.opening.households.iter().map(|h|u64::from(h.people)).sum();
         ledger.validate_binding(world.scope,self.opening.population_origin,people,crate::member_authority::EPOCH,at).map_err(member_error)?;
-        for(i,s)in self.states.iter().enumerate(){let b=self.opening.bindings[i];if s.payroll!=b.spec.id{return Err(TxError::InvalidOperation);}
+        for(i,s)in self.states.iter().enumerate(){let b=self.binding(i)?;
+            if self.opening.bindings.get(i).is_some() == s.renewal.is_some()
+                || (i>0 && self.states[i-1].payroll>=s.payroll)
+                || (s.renewal.is_some() && s.admitted.is_none()) || s.payroll!=b.spec.id{return Err(TxError::InvalidOperation);}
             let p=timeline.and_then(|t|t.payroll.iter().find(|p|p.spec.id==s.payroll));
             if let Some(admit)=s.admitted {
                 let p=p.ok_or(TxError::InvalidOperation)?;
@@ -199,13 +246,19 @@ impl Runtime {
     pub(crate) fn begin_restore(&self)->Result<RestoreCheck,TxError>{Ok(RestoreCheck{expected:self.fingerprint()?,checked:[false;MAX_RESTORE_REFS]})}
     pub(crate) fn check_restore(&self,c:&mut RestoreCheck,index:usize,r:&JournalRecord)->Result<(),TxError>{
         if index>=MAX_RESTORE_REFS||c.checked[index]||c.expected!=self.fingerprint()?{return Err(TxError::InvalidOperation);}
-        let s=*self.states.get(index/3).ok_or(TxError::InvalidOperation)?;let b=self.opening.bindings[index/3];
+        let s=*self.states.get(index/3).ok_or(TxError::InvalidOperation)?;let b=self.binding(index/3)?;
         let e=match index%3{0=>s.admitted,1=>if let Activity::Holding{begin,..}=s.activity{Some(begin)}else{None},_=>s.last_event}.ok_or(TxError::InvalidOperation)?;
         let receipt=r.outcome.as_ref().map_err(invalid)?;
         if r.operation_id!=e.operation||r.actor!=0||receipt.revision!=e.revision||r.actions.iter().skip(1).any(Option::is_some){return Err(TxError::InvalidOperation);}
         let Some(Action::Timeline{command})=r.actions[0]else{return Err(TxError::InvalidOperation);};
-        let allowed=if index%3==0 {matches!(command,t::Command::AddPayroll{spec}if spec==b.spec)}else{match command{
-            t::Command::AddPayroll{spec}=>spec==b.spec,
+        let admission=match s.renewal {
+            Some(term)=>t::Command::RenewPayroll{position:term.position,id:s.payroll,ends_at:term.ends_at},
+            None=>t::Command::AddPayroll{spec:b.spec},
+        };
+        let allowed=if index%3==0 {
+            command==admission && receipt.timeline.is_some_and(|p|p.last_complete==e.at)
+        }else{match command{
+            t::Command::AddPayroll{..}|t::Command::RenewPayroll{..}=>command==admission,
             t::Command::Advance{target,..}=>target>=e.at,
             t::Command::StopWork{id}|t::Command::Terminate{id}|t::Command::EndForExit{id}|t::Command::SettlePayroll{id}|t::Command::ChangeCycle{id,..}=>id==s.payroll,
             _=>false,
@@ -283,7 +336,7 @@ mod tests {
         let spec=PayrollSpec{id:u32::MAX,payer:u32::MAX,payee:u32::MAX,home_city:u32::MAX,hourly_cents:crate::units::Money::new(i64::MAX).unwrap(),cycle:t::Cycle::Monthly{anchor:u8::MAX},ends_at:u64::MAX};
         let mut bindings=Rows::new().unwrap();let mut states=Rows::new().unwrap();
         let e=Event{operation:u64::MAX,revision:u64::MAX,at:u64::MAX};
-        for _ in 0..LIMIT{bindings.try_push(Binding{spec,members:MemberRange{start:u64::MAX,end:u64::MAX},source:Source{id:u64::MAX,version:u32::MAX}}).unwrap();states.try_push(State{payroll:u32::MAX,admitted:Some(e),coordinated_at:Some(u64::MAX),activity:Activity::Holding{activity:u64::MAX,begin:e},last_event:Some(e)}).unwrap();}
+        for _ in 0..LIMIT{bindings.try_push(Binding{spec,members:MemberRange{start:u64::MAX,end:u64::MAX},source:Source{id:u64::MAX,version:u32::MAX}}).unwrap();states.try_push(State{renewal:Some(Renewal{position:u32::MAX,ends_at:u64::MAX}),payroll:u32::MAX,admitted:Some(e),coordinated_at:Some(u64::MAX),activity:Activity::Holding{activity:u64::MAX,begin:e},last_event:Some(e)}).unwrap();}
         // Encoding upper bound deliberately includes values wider than any admitted
         // city permits. It is not a source of game facts or a valid population.
         let r=Runtime{opening:Box::new(Opening{version:u32::MAX,profile:Profile::LocalDevelopmentActualJobGroupV1,scope:Scope::new(u64::MAX,u64::MAX).unwrap(),population_origin:[255;32],member_version:u32::MAX,bindings}),states,ready:false};

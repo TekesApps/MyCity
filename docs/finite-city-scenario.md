@@ -40,3 +40,15 @@ MYCITY_FINITE_SCENARIO_ROOT="$PWD/work/finite-city-acceptance" \
   cargo test --release --locked --offline -j1 -p mycity-headless \
     --test finite_city_scenario -- --test-threads=1 --nocapture
 ```
+
+### 从第 31 日原档续聘和补产
+
+在已经完成 `settle` 的城市运行以下命令。若要比较两个选择，先在 CLI 退出后复制这份第 31 日存档，每个副本选择一次。`status` 的 `renewed_payroll` 对应新合同 23，`payroll` 仍可核对合同 21；`cycle2_market` 显示第 32、36、37 日的市场原票摘要。
+
+```sh
+"$bin" finite-city "$city" renew-on-time
+"$bin" finite-city "$city" status
+"$bin" finite-city "$city" operate
+```
+
+`renew-on-time` 当日续聘并启动第三批发电。`renew-late` 先结第 32 日，再续聘，在第 36 日日结前 30 秒开机。两条命令都停在发电在制阶段。下次启动 CLI 时，`operate` 按实际到期时刻入库，逐日结至第 37 日。旧合同的工资、停工空档和原资产第一次保养均可回查。[第二周期的设计与验收范围](finite-city-second-cycle.md)

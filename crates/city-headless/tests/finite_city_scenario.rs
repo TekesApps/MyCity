@@ -394,7 +394,10 @@ fn finite_city_decisions_survive_cold_processes_and_conserve_actual_accounts() {
         let settled = city.stage("settle", Some(&restored), "settled");
         assert_eq!(settled["game_seconds"], 31 * DAY);
         assert_eq!(settled["refill"], choice);
-        assert_eq!(settled["next_commands"], json!([]));
+        assert_eq!(
+            settled["next_commands"],
+            json!(["renew-on-time", "renew-late"])
+        );
         // Timeline walks expired payroll rows to each completed clock boundary.
         // The closed contract's work, billing and payments stay fixed.
         let mut expected_payroll = payroll.clone();

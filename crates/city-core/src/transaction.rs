@@ -7431,6 +7431,7 @@ impl Action {
                 command: crate::timeline::Command::Claims { .. }
                     | crate::timeline::Command::Lend { .. }
                     | crate::timeline::Command::AddPayroll { .. }
+                    | crate::timeline::Command::RenewPayroll { .. }
             } | Self::Exchange {
                 command: crate::exchange::Command::Dispatch { .. }
             } | Self::Boot {

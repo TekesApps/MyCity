@@ -1,0 +1,19 @@
+{
+  "baseline": "v0.5.236",
+  "source_manifest": "cli-source.json",
+  "program_sha256": {
+    "mycity-headless": "077614718b5ec33c4c7659a11c5ee325efd5d3ac20c37d3b5becd802b0b56cdd",
+    "finite_city_scenario": "03870ffc9bd8c4dcdc0b64fc758a0918a785a12aa9e47a82364d4a8a73553c2c"
+  },
+  "regressions": {
+    "housing": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.02s",
+    "journal": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.01s",
+    "bytes": "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 315 filtered out; finished in 0.02s",
+    "payroll": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s",
+    "sources": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+    "store": "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 3.13s"
+  },
+  "separate_core_test_sha256": "fb8eaa98d6833f72b5184b6f1066fad4e429552f01e891e834a28496d3483ead",
+  "retained": "work/finite-city-21-cycles/renew01",
+  "cold_processes": 9
+}

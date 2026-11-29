@@ -484,6 +484,7 @@ fn timeline(
         Claims,
         Lend,
         AddPayroll,
+        RenewPayroll,
         StopWork,
         ChangeCycle,
         Terminate,
@@ -540,6 +541,14 @@ fn timeline(
             let fields = Fields::parse(raw, &["kind", "spec"], false, scratch)?;
             Ok(Output::AddPayroll {
                 spec: fields.get(1, scratch)?,
+            })
+        }
+        Kind::RenewPayroll => {
+            let fields = Fields::parse(raw, &["kind", "position", "id", "ends_at"], false, scratch)?;
+            Ok(Output::RenewPayroll {
+                position: fields.get(1, scratch)?,
+                id: fields.get(2, scratch)?,
+                ends_at: fields.get(3, scratch)?,
             })
         }
         Kind::StopWork => {

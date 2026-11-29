@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
-  "date": "2026-11-28",
-  "release": "v0.5.236",
+  "date": "2026-11-29",
+  "release": "v0.5.237",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -4018,6 +4018,48 @@
       "implementation_tags": "not_run",
       "pr": "本轮无PR；尚未实现",
       "issue_body_sha256": "3c192d146ab97a8d31de46a3b21a3eb078d8de2495ae388b133c8686a32bf4e3"
+    },
+    {
+      "issue": 163,
+      "parent": 5,
+      "title": "[业务子任务] 原岗位跨期续聘与第31日后的有限补产经营",
+      "url": "https://github.com/TekesApps/MyCity/issues/163",
+      "owner": "root 集成与验收",
+      "write_authority": [],
+      "pr": "直接发布",
+      "issue_body_sha256": "c5c26e08dee7e37a683310c9109efcc391afcd5f93f6f832ecb1a5f4d5ad6156",
+      "required_capabilities": [
+        "v0.5.236 同城原档"
+      ],
+      "acceptance": [
+        "正式 CLI、账目、旧档恢复及共享回归"
+      ],
+      "stage": "完成",
+      "scope": "[业务子任务] 原岗位跨期续聘与第31日后的有限补产经营",
+      "remaining": "发布后回填关闭回执",
+      "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
+      "implementation_tags": "v0.5.237"
+    },
+    {
+      "issue": 164,
+      "parent": 36,
+      "title": "[业务子任务] 原资产第二次到期保养、实际补足与恢复使用",
+      "url": "https://github.com/TekesApps/MyCity/issues/164",
+      "owner": "root 集成与验收",
+      "write_authority": [],
+      "pr": "直接发布",
+      "issue_body_sha256": "d45e89722cea800787acb9a8573782f59b9c96b6b69711f32595fc5990d47c72",
+      "required_capabilities": [
+        "v0.5.236 同城原档"
+      ],
+      "acceptance": [
+        "正式 CLI、账目、旧档恢复及共享回归"
+      ],
+      "stage": "待开发",
+      "scope": "[业务子任务] 原资产第二次到期保养、实际补足与恢复使用",
+      "remaining": "按 Issue 合同验收",
+      "evidence": "docs/finite-city-second-cycle.md",
+      "implementation_tags": "待验收"
     }
   ],
   "capability_edges": [
@@ -4201,14 +4243,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.236",
+    "source_baseline": "v0.5.237",
     "shared_core_in_progress": 0,
-    "independent_preparations_active": 0,
-    "limits": [
-      1,
-      2
-    ],
-    "note": "Same-save finite scenario under #21 verified. No issue closed; no active assignment."
+    "independent_preparations_active": 1,
+    "note": "已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。",
+    "next": "#164 第二次保养"
   },
   "historical_execution_updates": [
     {

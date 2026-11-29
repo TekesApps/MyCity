@@ -1,5 +1,6 @@
 //! Local operator scenario for the first refill, maintenance and day 31 in one city.
 mod opening;
+mod renewal;
 use mycity_core::{
     boot::{Command as Boot, Facility},
     facility_authority::Command as Work,
@@ -306,18 +307,21 @@ fn committed(s: &mut Store, op: u64) -> Result<bool, String> {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Phase {
     Commissioned,
     Refilled,
     Paused,
     Restored,
     Settled,
+    Refilling,
+    Operated,
 }
 
 struct Progress {
     phase: Phase,
     choice: Option<&'static str>,
+    renewal: Option<&'static str>,
 }
 
 impl Progress {
@@ -329,7 +333,18 @@ impl Progress {
         } else {
             None
         };
-        let phase = if committed(s, MARKET_BASE + 31)? {
+        let renewal = if committed(s, renewal::ON_TIME)? {
+            Some("on-time")
+        } else if committed(s, renewal::LATE)? {
+            Some("late")
+        } else {
+            None
+        };
+        let phase = if committed(s, MARKET_BASE + 37)? {
+            Phase::Operated
+        } else if committed(s, renewal::THIRD_BATCH)? {
+            Phase::Refilling
+        } else if committed(s, MARKET_BASE + 31)? {
             Phase::Settled
         } else if committed(s, RELEASE)? {
             Phase::Restored
@@ -340,7 +355,11 @@ impl Progress {
         } else {
             Phase::Commissioned
         };
-        Ok(Self { phase, choice })
+        Ok(Self {
+            phase,
+            choice,
+            renewal,
+        })
     }
 
     fn next(&self) -> &'static [&'static str] {
@@ -353,7 +372,13 @@ impl Progress {
             Phase::Refilled => &["service-start"],
             Phase::Paused => &["service-resume"],
             Phase::Restored => &["settle"],
-            Phase::Settled => &[],
+            Phase::Settled => match self.renewal {
+                Some("late") => &["renew-late"],
+                Some("on-time") => &["renew-on-time"],
+                _ => &["renew-on-time", "renew-late"],
+            },
+            Phase::Refilling => &["operate"],
+            Phase::Operated => &[],
         }
     }
 }
@@ -361,6 +386,20 @@ impl Progress {
 fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
     let day3: Option<JournalRecord> = s.receipt(MARKET_BASE + 3).map_err(err)?;
     let prior = day3.map(|r| r.outcome).transpose().map_err(err)?;
+    let cycle_market = [32, 36, 37]
+        .into_iter()
+        .map(|day| {
+            let record = s.receipt(MARKET_BASE + day).map_err(err)?;
+            Ok((
+                day,
+                record
+                    .map(|r| r.outcome)
+                    .transpose()
+                    .map_err(err)?
+                    .and_then(|r| r.town),
+            ))
+        })
+        .collect::<Result<BTreeMap<_, _>, String>>()?;
     let engine = s.engine().map_err(err)?;
     let view = engine.world().view();
     let town = view.town.ok_or("missing town")?.state;
@@ -381,11 +420,16 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
         Phase::Paused => "service-paused",
         Phase::Restored => "service-restored",
         Phase::Settled => "settled",
+        Phase::Refilling => "cycle2-refilling",
+        Phase::Operated => "cycle2-operated",
     };
     Ok(json!({
         "phase": name,
         "next_commands": p.next(),
         "refill": p.choice,
+        "renewal": p.renewal,
+        "cycle2_market": cycle_market,
+        "renewed_payroll": timeline.payroll.iter().find(|r|r.spec.id==23),
         "game_seconds": timeline.progress.last_complete,
         "world": view.scope.world(),
         "branch": view.scope.branch(),
@@ -417,7 +461,7 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate".into());
     };
     let cmd = command.as_str();
     if !matches!(
@@ -429,6 +473,9 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
             | "service-start"
             | "service-resume"
             | "settle"
+            | "renew-on-time"
+            | "renew-late"
+            | "operate"
     ) {
         return Err(format!("unknown command {cmd}"));
     }
@@ -453,11 +500,18 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
             p.choice.unwrap_or_default()
         ));
     }
+    if (cmd == "renew-late" && p.renewal == Some("on-time"))
+        || (cmd == "renew-on-time" && p.renewal == Some("late"))
+    {
+        return Err("second-cycle renewal already chosen".into());
+    }
     let done = match cmd {
-        "refill-on-time" | "refill-late" => p.phase != Phase::Commissioned,
-        "service-start" => matches!(p.phase, Phase::Paused | Phase::Restored | Phase::Settled),
-        "service-resume" => matches!(p.phase, Phase::Restored | Phase::Settled),
-        "settle" => p.phase == Phase::Settled,
+        "refill-on-time" | "refill-late" => p.phase >= Phase::Refilled,
+        "service-start" => p.phase >= Phase::Paused,
+        "service-resume" => p.phase >= Phase::Restored,
+        "settle" => p.phase >= Phase::Settled,
+        "renew-on-time" | "renew-late" => p.phase >= Phase::Refilling,
+        "operate" => p.phase >= Phase::Operated,
         _ => false,
     };
     if done {
@@ -473,6 +527,8 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         "refill-on-time" | "refill-late" => refill(&mut s, cmd == "refill-late")?,
         "service-start" => service_start(&mut s)?,
         "service-resume" => service_resume(&mut s)?,
+        "renew-on-time" | "renew-late" => renewal::start(&mut s, cmd == "renew-late")?,
+        "operate" => renewal::finish(&mut s, p.renewal == Some("late"))?,
         "settle" => close_day(&mut s, 31, MARKET_BASE + 31)?,
         _ => unreachable!(),
     }

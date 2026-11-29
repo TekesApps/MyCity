@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.236`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.237`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.237 已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。 [验收与复跑](docs/evidence/finite-city-renewal-20261129/STATUS.md)。
 
 v0.5.236 提供 [#21 同城操作场景](docs/finite-city-scenario.md)。用 `mycity-headless finite-city` 比较两种补产时机，读档继续同一份保养工单，核对第 31 日经营账。[验收记录](docs/evidence/finite-city-scenario-20261128/STATUS.md)。
 

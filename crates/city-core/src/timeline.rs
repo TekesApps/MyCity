@@ -119,15 +119,21 @@ pub struct Payroll {
 }
 impl Payroll {
     pub(crate) fn new(spec: PayrollSpec, now: u64) -> Result<Self, TxError> {
+        if now % DAY != 0 {
+            return Err(TxError::Timeline(Error::Input));
+        }
+        Self::start_term(spec, now)
+    }
+    /// An explicit renewal may be signed after the workday has begun.
+    pub(crate) fn start_term(spec: PayrollSpec, now: u64) -> Result<Self, TxError> {
         if spec.id == 0
             || spec.payer == spec.payee
             || spec.hourly_cents == Money::ZERO
             || spec.ends_at <= now
-            || now % DAY != 0
         {
             return Err(TxError::Timeline(Error::Input));
         }
-        let due = spec.cycle.next(now)?.min(spec.ends_at);
+        let due = spec.cycle.next(now / DAY * DAY)?.min(spec.ends_at);
         Ok(Self {
             spec,
             started: now,
@@ -401,6 +407,11 @@ pub enum Command {
     },
     AddPayroll {
         spec: PayrollSpec,
+    },
+    RenewPayroll {
+        position: u32,
+        id: u32,
+        ends_at: u64,
     },
     StopWork {
         id: u32,

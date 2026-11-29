@@ -532,3 +532,49 @@ fn registered_contract_expiry_stops_future_claims_without_restarting_work(){
     assert_eq!((second.work_seconds,second.accrued.value(),second.paid.value(),second.remainder),(28800,80,80,0));
     assert_eq!(e.member_activity_summary().unwrap().active_count,0);
 }
+
+#[test]
+fn renewal_requires_an_expired_registered_position_and_pays_from_signature() {
+    let mut position = binding(21, 2, 3, 10);
+    position.spec.ends_at = DAY;
+    let (mut e, input) = engine(&[position]);
+    activate(&mut e, &input);
+    add_payroll(&mut e, position);
+    let renewal = |position, id| Action::Timeline {
+        command: TimelineCommand::RenewPayroll { position, id, ends_at: 2 * DAY },
+    };
+
+    let before = e.state_hash();
+    assert_eq!(attempt(&mut e, Caller::System, renewal(21, 23)), Err(TxError::InvalidOperation));
+    assert_eq!(e.state_hash(), before);
+
+    let signed = DAY + 13 * 3600 + 15 * 60;
+    advance(&mut e, signed);
+    let expired = payroll(&e, 21);
+    assert_eq!((expired.work_seconds, expired.accrued.value(), expired.paid.value()), (28_800, 80, 80));
+    assert!(!expired.working);
+    assert_eq!(e.member_activity_summary().unwrap().active_count, 0);
+    let before = e.state_hash();
+    assert_eq!(attempt(&mut e, Caller::Account(PAYER), renewal(21, 23)), Err(TxError::Unauthorized));
+    assert_eq!(e.state_hash(), before);
+    assert_eq!(attempt(&mut e, Caller::System, renewal(99, 23)), Err(TxError::InvalidOperation));
+    assert_eq!(e.state_hash(), before);
+
+    apply(&mut e, Caller::System, renewal(21, 23));
+    assert_eq!(payroll(&e, 21), expired);
+    let hired = payroll(&e, 23);
+    assert_eq!((hired.started, hired.last_accrual, hired.work_seconds), (signed, signed, 0));
+    assert_eq!(e.member_activity_summary().unwrap().active_count, 1);
+    let before = e.state_hash();
+    assert_eq!(attempt(&mut e, Caller::System, renewal(21, 24)), Err(TxError::InvalidOperation));
+    assert_eq!(e.state_hash(), before);
+
+    advance(&mut e, 2 * DAY);
+    let closed = payroll(&e, 23);
+    // 13:15 to 17:00 at 10 cents/hour earns 37 cents and half a cent of carry.
+    assert_eq!((closed.work_seconds, closed.accrued.value(), closed.remainder), (13_500, 37, 1_800));
+    assert_eq!((closed.billed.value(), closed.paid.value(), closed.working), (37, 37, false));
+    let original = payroll(&e, 21);
+    assert_eq!((original.spec, original.work_seconds, original.paid), (position.spec, 28_800, expired.paid));
+    assert_eq!(e.member_activity_summary().unwrap().active_count, 0);
+}

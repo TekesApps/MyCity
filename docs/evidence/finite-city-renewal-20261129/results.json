@@ -1,0 +1,314 @@
+{
+  "on-time": {
+    "on-time": {
+      "day31_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "day37_hash": "c3740aa968c55edc92357cea7db6a9291908b15a27f583ec1372d375911f6539",
+      "sales": 581,
+      "work_seconds": 172800,
+      "paid": 480,
+      "stocks": {
+        "1": [
+          600000,
+          240000
+        ],
+        "15": [
+          0,
+          0
+        ],
+        "16": [
+          0,
+          0
+        ],
+        "3001": [
+          2000,
+          800
+        ],
+        "3002": [
+          187000,
+          342
+        ],
+        "3003": [
+          402000,
+          201
+        ],
+        "3004": [
+          5400000,
+          0
+        ],
+        "3005": [
+          180000,
+          0
+        ],
+        "3006": [
+          1900000,
+          0
+        ]
+      },
+      "company_cash": 67144,
+      "tax": {
+        "company": 7,
+        "cumulative_assessed": 2684,
+        "last_claim_id": 910,
+        "last_operation_id": 21030037,
+        "policy_id": 21,
+        "retained_earnings_cents": -6424,
+        "through_day": 37
+      },
+      "wip": {
+        "completed": 2,
+        "cost": 730,
+        "due": 2678460,
+        "failed": 0,
+        "identity": 4,
+        "inputs": [
+          1000,
+          0,
+          60000,
+          0,
+          0,
+          0
+        ],
+        "phase": "Running",
+        "started": 2678400,
+        "tokens": [
+          18,
+          19
+        ]
+      },
+      "sequence": 973
+    },
+    "late": {
+      "day31_hash": "7f93542f4c04b7f38470e54d3d673566caa550cac9eab010a2a67f2b5e60a354",
+      "day37_hash": "cdf9efe8773d97dc6b6e398ec0351d4d202e87d2c65d0627f6f5a807f6afd14c",
+      "sales": 468,
+      "work_seconds": 144000,
+      "paid": 400,
+      "stocks": {
+        "1": [
+          600000,
+          240000
+        ],
+        "15": [
+          113,
+          113
+        ],
+        "16": [
+          0,
+          0
+        ],
+        "3001": [
+          2000,
+          800
+        ],
+        "3002": [
+          300000,
+          548
+        ],
+        "3003": [
+          402000,
+          201
+        ],
+        "3004": [
+          5400000,
+          0
+        ],
+        "3005": [
+          180000,
+          0
+        ],
+        "3006": [
+          1900000,
+          0
+        ]
+      },
+      "company_cash": 66695,
+      "tax": {
+        "company": 7,
+        "cumulative_assessed": 2272,
+        "last_claim_id": 909,
+        "last_operation_id": 21030037,
+        "policy_id": 21,
+        "retained_earnings_cents": -6836,
+        "through_day": 37
+      },
+      "wip": {
+        "completed": 2,
+        "cost": 730,
+        "due": 3110430,
+        "failed": 0,
+        "identity": 4,
+        "inputs": [
+          1000,
+          0,
+          60000,
+          0,
+          0,
+          0
+        ],
+        "phase": "Running",
+        "started": 3110370,
+        "tokens": [
+          18,
+          19
+        ]
+      },
+      "sequence": 974
+    }
+  },
+  "late": {
+    "on-time": {
+      "day31_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "day37_hash": "1226adf0c0e3951fb4cd71dce0e80e438a5b6a2a2b906c668e8c97745ccb8759",
+      "sales": 600,
+      "work_seconds": 172800,
+      "paid": 480,
+      "stocks": {
+        "1": [
+          600000,
+          240000
+        ],
+        "15": [
+          13,
+          13
+        ],
+        "16": [
+          0,
+          0
+        ],
+        "3001": [
+          2000,
+          800
+        ],
+        "3002": [
+          200000,
+          365
+        ],
+        "3003": [
+          402000,
+          201
+        ],
+        "3004": [
+          5400000,
+          0
+        ],
+        "3005": [
+          180000,
+          0
+        ],
+        "3006": [
+          1900000,
+          0
+        ]
+      },
+      "company_cash": 67155,
+      "tax": {
+        "company": 7,
+        "cumulative_assessed": 2632,
+        "last_claim_id": 910,
+        "last_operation_id": 21030037,
+        "policy_id": 21,
+        "retained_earnings_cents": -6476,
+        "through_day": 37
+      },
+      "wip": {
+        "completed": 2,
+        "cost": 730,
+        "due": 2678460,
+        "failed": 0,
+        "identity": 4,
+        "inputs": [
+          1000,
+          0,
+          60000,
+          0,
+          0,
+          0
+        ],
+        "phase": "Running",
+        "started": 2678400,
+        "tokens": [
+          18,
+          19
+        ]
+      },
+      "sequence": 974
+    },
+    "late": {
+      "day31_hash": "da4570b22f7beaa2b613224a1a6a7b5934993a6b5b9a30ca9a5d5c76b877a98a",
+      "day37_hash": "7890a416008b890ae3821492d20f33f3c4c04277aae2e9e417e16c81905d8e43",
+      "sales": 500,
+      "work_seconds": 144000,
+      "paid": 400,
+      "stocks": {
+        "1": [
+          600000,
+          240000
+        ],
+        "15": [
+          113,
+          113
+        ],
+        "16": [
+          0,
+          0
+        ],
+        "3001": [
+          2000,
+          800
+        ],
+        "3002": [
+          300000,
+          548
+        ],
+        "3003": [
+          402000,
+          201
+        ],
+        "3004": [
+          5400000,
+          0
+        ],
+        "3005": [
+          180000,
+          0
+        ],
+        "3006": [
+          1900000,
+          0
+        ]
+      },
+      "company_cash": 66695,
+      "tax": {
+        "company": 7,
+        "cumulative_assessed": 2272,
+        "last_claim_id": 909,
+        "last_operation_id": 21030037,
+        "policy_id": 21,
+        "retained_earnings_cents": -6836,
+        "through_day": 37
+      },
+      "wip": {
+        "completed": 2,
+        "cost": 730,
+        "due": 3110430,
+        "failed": 0,
+        "identity": 4,
+        "inputs": [
+          1000,
+          0,
+          60000,
+          0,
+          0,
+          0
+        ],
+        "phase": "Running",
+        "started": 3110370,
+        "tokens": [
+          18,
+          19
+        ]
+      },
+      "sequence": 975
+    }
+  }
+}
