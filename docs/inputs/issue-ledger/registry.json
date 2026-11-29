@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-29",
-  "release": "v0.5.240",
+  "release": "v0.5.241",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -2678,9 +2678,9 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。",
-      "evidence": "docs/evidence/jprod-day61-inputs-20261129/STATUS.md",
-      "implementation_tags": "v0.5.240",
+      "remaining": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。",
+      "evidence": "docs/evidence/jprod-day61-feedback-20261129/STATUS.md",
+      "implementation_tags": "v0.5.241",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
       "issue_body_sha256": "7ad063ad65710c178517ab86fdf7dbcb973b515d479ee7f2ea6344159fe0ea52"
     },
@@ -4245,11 +4245,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.240",
+    "source_baseline": "v0.5.241",
     "shared_core_in_progress": 1,
-    "independent_preparations_active": 2,
-    "note": "两份第 61 日原档核对了 98 行非 UI 需求和能力、333 项能力来源，七组协同缺口已逐项定位。",
-    "next": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。"
+    "independent_preparations_active": 1,
+    "note": "同池并用与退出、缺电拒绝及收费复水通过两城原档验收，30 游戏秒逐秒对照的账物和容量差为零。",
+    "next": "相同签约时点比较维持缺电和复水后的第62/63日生产、销售、工时与税单。"
   },
   "historical_execution_updates": [
     {

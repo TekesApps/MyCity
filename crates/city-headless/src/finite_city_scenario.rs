@@ -2,6 +2,8 @@
 mod opening;
 mod renewal;
 mod second_service;
+mod shared_equipment;
+mod water;
 use mycity_core::{
     boot::{Command as Boot, Facility},
     facility_authority::Command as Work,
@@ -515,9 +517,18 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status (see docs/jprod-day61-integration.md)".into());
     };
     let cmd = command.as_str();
+    let path = Path::new(path);
+    if cmd == "equipment-status" || shared_equipment::COMMANDS.contains(&cmd) {
+        let mut city = Store::open(path, RULES).map_err(err)?;
+        return shared_equipment::run(&mut city, cmd);
+    }
+    if water::COMMANDS.contains(&cmd) {
+        let mut city = Store::open(path, RULES).map_err(err)?;
+        return water::execute(&mut city, cmd);
+    }
     if !matches!(
         cmd,
         "init"
@@ -542,7 +553,6 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
     ) {
         return Err(format!("unknown command {cmd}"));
     }
-    let path = Path::new(path);
     let continuous = matches!(cmd, "run-on-time" | "run-late");
     let mut s = if cmd == "init" || continuous {
         opening::create(path, RULES)?

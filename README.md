@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.240`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.241`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.241 · #115 / #21。同池并用与退出、缺电拒绝及收费复水通过两城原档验收，30 游戏秒逐秒对照的账物和容量差为零。 [验收记录](docs/evidence/jprod-day61-feedback-20261129/STATUS.md)。
 
 v0.5.240 · #115 / #21。两份第 61 日原档核对了 98 行非 UI 需求和能力、333 项能力来源，七组协同缺口已逐项定位。 [验收记录](docs/evidence/jprod-day61-inputs-20261129/STATUS.md)。
 

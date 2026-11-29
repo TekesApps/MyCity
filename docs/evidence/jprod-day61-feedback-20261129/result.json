@@ -1,0 +1,192 @@
+{
+  "on-time": {
+    "original_sequence": 1588,
+    "road_proofs": 61,
+    "equipment_operations": 8,
+    "equipment_peak_occupied": 2,
+    "equipment_denials": [
+      "Capacity",
+      "Unauthorized"
+    ],
+    "pump_refusal": 115030002,
+    "final_sequence": 1604,
+    "fine_final_sequence": 1633,
+    "fee_change": 700,
+    "final_stocks": [
+      {
+        "basis": 400,
+        "commodity": "fuel",
+        "id": 3001,
+        "lot_id": 22001,
+        "offset": 4000,
+        "origin_basis": 2000,
+        "origin_quantity": 5000,
+        "owner": 3,
+        "quantity": 1000
+      },
+      {
+        "basis": 710,
+        "commodity": "electricity",
+        "id": 3002,
+        "lot_id": 22002,
+        "offset": 100000,
+        "origin_basis": 893,
+        "origin_quantity": 487000,
+        "owner": 3,
+        "quantity": 387000
+      },
+      {
+        "basis": 933,
+        "commodity": "water",
+        "id": 3003,
+        "lot_id": 22003,
+        "offset": 0,
+        "origin_basis": 933,
+        "origin_quantity": 1542000,
+        "owner": 3,
+        "quantity": 1542000
+      },
+      {
+        "basis": 0,
+        "commodity": "raw_water",
+        "id": 3004,
+        "lot_id": 22004,
+        "offset": 1800000,
+        "origin_basis": 0,
+        "origin_quantity": 6000000,
+        "owner": 3,
+        "quantity": 4200000
+      },
+      {
+        "basis": 0,
+        "commodity": "waste_water",
+        "id": 3005,
+        "lot_id": 22005,
+        "offset": 0,
+        "origin_basis": 0,
+        "origin_quantity": 240000,
+        "owner": 3,
+        "quantity": 240000
+      },
+      {
+        "basis": 0,
+        "commodity": "heat",
+        "id": 3006,
+        "lot_id": 22006,
+        "offset": 0,
+        "origin_basis": 0,
+        "origin_quantity": 2700000,
+        "owner": 3,
+        "quantity": 2700000
+      }
+    ],
+    "end_clock": 5270580,
+    "exact_window_seconds": 30,
+    "equal_world_fields": [
+      "accounts",
+      "stocks",
+      "boot",
+      "asset_capital",
+      "town",
+      "housing"
+    ],
+    "original_genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+    "new_receipts_sha256": "6f0a4640bf7a885c4f4969a0cf8a1169456afad8808024bbba0cd0826b3d0796",
+    "fine_receipts_sha256": "2f349a8619155de828c696dac39590bd29e929961068cca7c4352748a9819a3e"
+  },
+  "late": {
+    "original_sequence": 1588,
+    "road_proofs": 61,
+    "equipment_operations": 8,
+    "equipment_peak_occupied": 2,
+    "equipment_denials": [
+      "Capacity",
+      "Unauthorized"
+    ],
+    "pump_refusal": 115030004,
+    "final_sequence": 1608,
+    "fine_final_sequence": 1637,
+    "fee_change": 1100,
+    "final_stocks": [
+      {
+        "basis": 400,
+        "commodity": "fuel",
+        "id": 3001,
+        "lot_id": 22001,
+        "offset": 4000,
+        "origin_basis": 2000,
+        "origin_quantity": 5000,
+        "owner": 3,
+        "quantity": 1000
+      },
+      {
+        "basis": 552,
+        "commodity": "electricity",
+        "id": 3002,
+        "lot_id": 22002,
+        "offset": 100000,
+        "origin_basis": 736,
+        "origin_quantity": 400000,
+        "owner": 3,
+        "quantity": 300000
+      },
+      {
+        "basis": 1697,
+        "commodity": "water",
+        "id": 3003,
+        "lot_id": 22003,
+        "offset": 0,
+        "origin_basis": 1697,
+        "origin_quantity": 2742000,
+        "owner": 3,
+        "quantity": 2742000
+      },
+      {
+        "basis": 0,
+        "commodity": "raw_water",
+        "id": 3004,
+        "lot_id": 22004,
+        "offset": 3000000,
+        "origin_basis": 0,
+        "origin_quantity": 6000000,
+        "owner": 3,
+        "quantity": 3000000
+      },
+      {
+        "basis": 0,
+        "commodity": "waste_water",
+        "id": 3005,
+        "lot_id": 22005,
+        "offset": 0,
+        "origin_basis": 0,
+        "origin_quantity": 240000,
+        "owner": 3,
+        "quantity": 240000
+      },
+      {
+        "basis": 0,
+        "commodity": "heat",
+        "id": 3006,
+        "lot_id": 22006,
+        "offset": 0,
+        "origin_basis": 0,
+        "origin_quantity": 2900000,
+        "owner": 3,
+        "quantity": 2900000
+      }
+    ],
+    "end_clock": 5270700,
+    "exact_window_seconds": 30,
+    "equal_world_fields": [
+      "accounts",
+      "stocks",
+      "boot",
+      "asset_capital",
+      "town",
+      "housing"
+    ],
+    "original_genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+    "new_receipts_sha256": "ad29d76157fcb8b7967e24aed35189d72c262b17f6e29d9580cc66836830392f",
+    "fine_receipts_sha256": "056f079f8e5540117d099093e484bd83e1c5fee29989fde3325db8e8f5d44833"
+  }
+}

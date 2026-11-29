@@ -1,0 +1,22 @@
+{
+  "programs": {
+    "finite_city_scenario": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build02/finite_city_scenario",
+      "sha256": "12117d529418bfb6894b41b0d67d3629471b215002be7b6b9b960b30538f64cd"
+    },
+    "mycity-headless": {
+      "path": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build02/mycity-headless",
+      "sha256": "8878b84447108a33f4ae0d3c16e945ae61f1e37ea55b2f154cae79ad8b47f5b5"
+    }
+  },
+  "build_inputs": 526,
+  "manifest_sha256": "14dd56141a60cc7f5bec2ed4a8a976074ca6eb8f87fa6351b6084264aa46c205",
+  "build": "   Compiling mycity-headless v0.1.0 (/Users/frankqin/dev/MyCity/crates/city-headless)\n    Finished `release` profile [optimized] target(s) in 1m 51s\n",
+  "regression": "\nrunning 1 test\ntest finite_city_decisions_survive_cold_processes_and_conserve_actual_accounts ... RETAINED_FINITE_SCENARIO=/Volumes/HP P900/dev/MyCity/work/jprod115-day61/build02/run/finite-city-4939-1795925413702107000\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.86s\n\n",
+  "command": "mycity-headless finite-city <cloned late day-61 world> water-drain",
+  "single_cli_time": "        0.22 real         0.12 user         0.02 sys\n            57491456  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                3665  page reclaims\n                  13  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 259  voluntary context switches\n                  84  involuntary context switches\n          2625795140  instructions retired\n           575815807  cycles elapsed\n            46023040  peak memory footprint\n",
+  "joint_validation_time": "       23.39 real        17.58 user         2.93 sys\n            57540608  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              507828  page reclaims\n                1874  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                4216  voluntary context switches\n               35065  involuntary context switches\n          7630600229  instructions retired\n          2359780084  cycles elapsed\n            39027024  peak memory footprint\n",
+  "evidence_directory": "/Volumes/HP P900/dev/MyCity/work/jprod115-day61",
+  "retained_disk_usage": "161M\twork/jprod115-day61",
+  "volume_free": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk5s1   1.9Ti   1.2Ti   691Gi    64%    7.5M  7.2G    0%   /Volumes/HP P900"
+}
