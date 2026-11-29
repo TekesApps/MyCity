@@ -1380,7 +1380,8 @@ impl Engine {
         Ok(())
     }
     /// A narrow actual commissioning fact; no work or service completion is implied.
-    pub fn production_supply_quote(&self,recipe:u32,source:u32)->Result<production_supply::Quote,TxError>{production_supply::quote(&self.world,recipe,source)}
+    pub fn production_supply_quote(&self,recipe:u32,source:u32)->Result<production_supply::Quote,TxError>{production_supply::quote(&self.world,recipe,source,None)}
+    pub fn production_supply_quantity_quote(&self,recipe:u32,source:u32,output:Quantity)->Result<production_supply::Quote,TxError>{production_supply::quote(&self.world,recipe,source,Some(output))}
     pub fn production_supply_purchase(&self)->Option<&production_supply::Purchase>{self.world.facility_work.as_deref()?.production_supply.as_deref()}
     pub fn maintenance_material_quote(&self,contract:u64,source_stock:u32)->Result<crate::maintenance_authority::material::MaterialQuote,TxError>{
         crate::maintenance_authority::material::quote(&self.world,contract,source_stock)

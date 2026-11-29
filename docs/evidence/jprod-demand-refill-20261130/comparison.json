@@ -1,0 +1,389 @@
+{
+  "on-time": {
+    "source_sequence": 2436,
+    "sequence": 2486,
+    "signal": 21030092,
+    "historical_unmet": 0,
+    "daily": {
+      "94": {
+        "summary": {
+          "day": 94,
+          "operation_id": 21030094,
+          "reference_need": 100,
+          "market_demand": 0,
+          "actual_sales": 0,
+          "unmet_market_demand": 0,
+          "produced": 0,
+          "waste": 0,
+          "goods_payments": 0,
+          "freight": 0,
+          "utilities": 0,
+          "disposal": 0,
+          "labor_basis": 0,
+          "wages_accrued": 0,
+          "idle_labor_expense": 0
+        },
+        "accounts": {
+          "1": 1012899,
+          "2": 209020,
+          "3": 598491,
+          "4": 1229960,
+          "7": 49630
+        },
+        "stocks": {
+          "1": [
+            599850,
+            239940
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            87000,
+            159
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        },
+        "raw_basis": 0,
+        "tax": 0,
+        "tax_paid": 0,
+        "retained": -23654
+      },
+      "95": {
+        "summary": {
+          "day": 95,
+          "operation_id": 21030095,
+          "reference_need": 100,
+          "market_demand": 0,
+          "actual_sales": 0,
+          "unmet_market_demand": 0,
+          "produced": 0,
+          "waste": 0,
+          "goods_payments": 0,
+          "freight": 0,
+          "utilities": 0,
+          "disposal": 0,
+          "labor_basis": 0,
+          "wages_accrued": 0,
+          "idle_labor_expense": 0
+        },
+        "accounts": {
+          "1": 1012899,
+          "2": 209020,
+          "3": 598491,
+          "4": 1229960,
+          "7": 49630
+        },
+        "stocks": {
+          "1": [
+            599850,
+            239940
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            87000,
+            159
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        },
+        "raw_basis": 0,
+        "tax": 0,
+        "tax_paid": 0,
+        "retained": -23654
+      }
+    },
+    "engine_sha256": "57a83dc7cd5ca2035237492edd88bed59a1d6923307e2f31d7c01022291febd6",
+    "receipts_sha256": "4f6e615895a1c06547b0fd067d34862958fc9e147eb4a894ce0cd3c36ce57f86",
+    "road_proofs": {
+      "94": "68ee9931d745920bcf7dc1c2b8e65222d0ee0474eaf9b4a0814bd711462f6869",
+      "95": "6ad21f9d626045db68deac2658542dbe5ee6ca6ad15951fe370067b8c76d9cfb"
+    },
+    "original_operations": [
+      21030094,
+      21030095
+    ],
+    "recovery": {
+      "same-store": [],
+      "relocated-order": [
+        "order"
+      ]
+    }
+  },
+  "late": {
+    "source_sequence": 2433,
+    "sequence": 2489,
+    "signal": 21030092,
+    "historical_unmet": 37,
+    "daily": {
+      "94": {
+        "summary": {
+          "day": 94,
+          "operation_id": 21030094,
+          "reference_need": 100,
+          "market_demand": 100,
+          "actual_sales": 37,
+          "unmet_market_demand": 63,
+          "produced": 37,
+          "waste": 0,
+          "goods_payments": 370,
+          "freight": 259,
+          "utilities": 37,
+          "disposal": 0,
+          "labor_basis": 29,
+          "wages_accrued": 80,
+          "idle_labor_expense": 51
+        },
+        "accounts": {
+          "1": 1011518,
+          "2": 210941,
+          "3": 598378,
+          "4": 1229914,
+          "7": 49249
+        },
+        "stocks": {
+          "1": [
+            599963,
+            239986
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            200000,
+            365
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        },
+        "raw_basis": 14,
+        "tax": 119,
+        "tax_paid": 0,
+        "retained": -24154
+      },
+      "95": {
+        "summary": {
+          "day": 95,
+          "operation_id": 21030095,
+          "reference_need": 100,
+          "market_demand": 0,
+          "actual_sales": 0,
+          "unmet_market_demand": 0,
+          "produced": 0,
+          "waste": 0,
+          "goods_payments": 0,
+          "freight": 0,
+          "utilities": 0,
+          "disposal": 0,
+          "labor_basis": 0,
+          "wages_accrued": 0,
+          "idle_labor_expense": 0
+        },
+        "accounts": {
+          "1": 1011637,
+          "2": 210941,
+          "3": 598378,
+          "4": 1229914,
+          "7": 49130
+        },
+        "stocks": {
+          "1": [
+            599963,
+            239986
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            200000,
+            365
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        },
+        "raw_basis": 0,
+        "tax": 0,
+        "tax_paid": 119,
+        "retained": -24154
+      }
+    },
+    "engine_sha256": "6541fae4746ef4faae11073130013316263d6531a50595d9675a05a4382fe396",
+    "receipts_sha256": "c9fd546c4136976f4fb3ccb93a6b922f465e6a2c73bfc9a7912c0c92572e1d3a",
+    "road_proofs": {
+      "94": "68ee9931d745920bcf7dc1c2b8e65222d0ee0474eaf9b4a0814bd711462f6869",
+      "95": "6ad21f9d626045db68deac2658542dbe5ee6ca6ad15951fe370067b8c76d9cfb"
+    },
+    "original_operations": [
+      115054001,
+      115054002,
+      115054003,
+      115054004,
+      115054005,
+      115054007,
+      21030094,
+      21030095
+    ],
+    "recovery": {
+      "same-store": [],
+      "relocated-order": [
+        "order"
+      ],
+      "relocated-work": [
+        "work-midpoint"
+      ]
+    },
+    "pending_order": {
+      "ordered": {
+        "at": 8035200,
+        "operation": 115054001
+      },
+      "quote": {
+        "buyer": 7,
+        "destination": 15,
+        "lot": {
+          "basis": 14,
+          "lot": 5,
+          "offset": 0,
+          "origin_basis": 240000,
+          "origin_quantity": 600000,
+          "quantity": 37,
+          "stock": 1
+        },
+        "recipe": 1,
+        "requested_output": 37,
+        "seller": 4
+      },
+      "received": null
+    },
+    "mid_shift": {
+      "at": 8082000,
+      "payroll": {
+        "accrued": 40,
+        "billed": 0,
+        "last_accrual": 8082000,
+        "next_due": 8121600,
+        "occurrences": 0,
+        "paid": 0,
+        "pending_cycle": null,
+        "remainder": 0,
+        "spec": {
+          "cycle": {
+            "kind": "daily"
+          },
+          "ends_at": 8121600,
+          "home_city": 0,
+          "hourly_cents": 10,
+          "id": 26,
+          "payee": 2,
+          "payer": 7
+        },
+        "started": 8035200,
+        "work_seconds": 14400,
+        "working": true
+      },
+      "lease": {
+        "actor": 7,
+        "occupied": true,
+        "resource": 81,
+        "token": 26,
+        "units": 2
+      },
+      "member_count": 1
+    }
+  }
+}

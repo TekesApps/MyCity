@@ -1,0 +1,35 @@
+{
+  "version": "v0.5.246",
+  "previous_version": "v0.5.245",
+  "source_manifest_sha256": "d33fc37f0973dffa73fc2be6a198e908300aa5afed551afe4c78c8c7d169019c",
+  "binaries": {
+    "mycity-headless": "815861ddb6ab75dfc526270186fc7b0103ecdf5c07ef05bd78f326d92a57208a",
+    "finite_city_scenario": "506141c5f3cf3e3a390d512e5411e548c21fffef60629ae0cc70b452d7f9b038",
+    "construction_utilities": "521be8caee4ed2663fc666dc062ad6cab637db2f76cb185832bc2ddc9f7d31bf",
+    "payroll_members_store": "13fba71c003c42b6c472b5e8110f5ed52fcf04ff63eeed307872558695f0aab5",
+    "mycity-storage-worker": "265d3c4be75851b793c295c66604bb571eb63d6699bb945bd80204512e20bf71",
+    "facility_operation_store": "f48d8ec4391db61cc93d1b8ed381a88c715134c3f30a14c23e971224f7f9b754",
+    "construction_engine": "747feb9f4687369937ab88de9075360b6622aa60500c5bb89f87e4a63862eec6",
+    "facility_operation": "7397ff08f25ac56b303afd104a23e704334a00d57a50777addb031d6ca042aa4",
+    "maintenance_sources": "13c5a468a7d3e7949326adf53776f2bce5b595e23ea722a6b2ca7368e79fb7b7"
+  },
+  "checker_sha256": "24cee01e7378cf7138998842adf20221bb3c35cdfd956236050255d2748d14dd",
+  "regression": {
+    "facility_operation-gate": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s",
+    "construction_engine": "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "maintenance_sources": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "facility_operation": "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+    "facility_operation_store": "test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 7.76s",
+    "payroll_members_store": "test result: ok. 5 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 3.60s",
+    "finite_city_scenario": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.60s"
+  },
+  "prior_245_exact_comparison": "8eba870d07bf3e523290d5b68363acb1620419d483b19a92baaef2ff0e9fd7c8",
+  "invocations": 68,
+  "new_scenario_time": "23.03 real        16.59 user         3.13 sys\n           100663296  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              306378  page reclaims\n                 978  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                8902  voluntary context switches\n               47712  involuntary context switches\n         34489679217  instructions retired\n          7765368498  cycles elapsed\n            95748456  peak memory footprint",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "ram_bytes": 34359738368,
+  "work": "/Volumes/HP P900/dev/MyCity/work/jprod-demand",
+  "target": "/Volumes/HP P900/dev/MyCity/target",
+  "disk_free": "689Gi",
+  "work_size": "363M"
+}

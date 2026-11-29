@@ -858,7 +858,7 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
     } else if index==SUPPLY_ORDER || index==SUPPLY_DELIVERY {
         use crate::transaction::production_supply::Command as Supply;
         let p=r.production_supply.as_deref().ok_or(TxError::InvalidOperation)?;
-        let (actor,cmd)=if index==SUPPLY_ORDER {(p.quote.buyer,Supply::Order{recipe:p.quote.recipe,source:p.quote.lot.stock,quote_sha256:p.quote.sha256()?})}
+        let (actor,cmd)=if index==SUPPLY_ORDER {(p.quote.buyer,p.quote.order_command()?)}
             else {(p.quote.seller,Supply::Deliver{order:p.ordered.operation})};
         if record.actor!=actor || record.actions[0]!=Some(Action::ProductionSupply{command:cmd}){return Err(TxError::InvalidOperation);}
     } else if index==16 {

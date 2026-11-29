@@ -11,6 +11,12 @@ pub enum Command {
         source: u32,
         quote_sha256: [u8; 32],
     },
+    OrderQuantity {
+        recipe: u32,
+        source: u32,
+        output: Quantity,
+        quote_sha256: [u8; 32],
+    },
     Deliver {
         order: u64,
     },
@@ -23,8 +29,28 @@ pub struct Quote {
     pub seller: u32,
     pub destination: u32,
     pub lot: MaterialLot,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub requested_output: Option<Quantity>,
 }
 impl Quote {
+    pub fn order_command(&self) -> Result<Command, TxError> {
+        let recipe = self.recipe;
+        let source = self.lot.stock;
+        let quote_sha256 = self.sha256()?;
+        Ok(match self.requested_output {
+            Some(output) => Command::OrderQuantity {
+                recipe,
+                source,
+                output,
+                quote_sha256,
+            },
+            None => Command::Order {
+                recipe,
+                source,
+                quote_sha256,
+            },
+        })
+    }
     pub fn sha256(&self) -> Result<[u8; 32], TxError> {
         Ok(sha2::Sha256::digest(
             serde_json::to_vec(&("production-supply-v1", self))
@@ -41,7 +67,12 @@ pub struct Purchase {
     pub received: Option<Ticket>,
 }
 
-pub(super) fn quote(world: &World, recipe: u32, source: u32) -> Result<Quote, TxError> {
+pub(super) fn quote(
+    world: &World,
+    recipe: u32,
+    source: u32,
+    requested_output: Option<Quantity>,
+) -> Result<Quote, TxError> {
     let town = world.town.as_ref().ok_or(TxError::InvalidOperation)?;
     let f = world
         .facility_work
@@ -64,7 +95,17 @@ pub(super) fn quote(world: &World, recipe: u32, source: u32) -> Result<Quote, Tx
         .iter()
         .find(|r| r.recipe_id == recipe && r.employer == buyer)
         .ok_or(TxError::InvalidOperation)?;
-    if town.state.settled_day != 91
+    // The original day-91 order funds one whole worker-day. Later orders
+    // can fund a smaller run at the signed supplier lot price.
+    let available = match requested_output {
+        None => town.state.settled_day == 91,
+        Some(output) => {
+            town.state.settled_day >= 93
+                && output > Quantity::ZERO
+                && output <= cfg.output_per_worker_day
+        }
+    };
+    if !available
         || !matches!(asset, Some((_, _, 3, _, _)))
         || f.maintenance.as_deref().is_some_and(|m| m.is_suspended())
         || buyer == seller
@@ -108,8 +149,8 @@ pub(super) fn quote(world: &World, recipe: u32, source: u32) -> Result<Quote, Tx
     {
         return Err(TxError::Stock);
     }
-    let quantity = cfg
-        .output_per_worker_day
+    let quantity = requested_output
+        .unwrap_or(cfg.output_per_worker_day)
         .value()
         .checked_mul(cfg.input_per_output.value())
         .ok_or(TxError::Overflow)?;
@@ -120,6 +161,7 @@ pub(super) fn quote(world: &World, recipe: u32, source: u32) -> Result<Quote, Tx
         seller,
         destination: dst.id,
         lot,
+        requested_output,
     })
 }
 pub(super) fn prepare(
@@ -136,12 +178,26 @@ pub(super) fn prepare(
             recipe,
             source,
             quote_sha256,
+        }
+        | Command::OrderQuantity {
+            recipe,
+            source,
+            quote_sha256,
+            ..
         } => {
-            let q = quote(world, recipe, source)?;
+            let requested = match cmd {
+                Command::OrderQuantity { output, .. } => Some(output),
+                _ => None,
+            };
+            let q = quote(world, recipe, source, requested)?;
             if !matches!(caller,Caller::Account(id) if id==q.buyer) {
                 return Err(TxError::Unauthorized);
             }
-            if f.production_supply.is_some() || q.sha256()? != quote_sha256 {
+            if f.production_supply
+                .as_deref()
+                .is_some_and(|prior| requested.is_none() || prior.received.is_none())
+                || q.sha256()? != quote_sha256
+            {
                 return Err(TxError::InvalidOperation);
             }
             f.production_supply = Some(Box::new(Purchase {
@@ -161,7 +217,7 @@ pub(super) fn prepare(
             }
             if p.ordered.operation != order
                 || p.received.is_some()
-                || q != quote(world, q.recipe, q.lot.stock)?
+                || q != quote(world, q.recipe, q.lot.stock, q.requested_output)?
             {
                 return Err(TxError::InvalidOperation);
             }

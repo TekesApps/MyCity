@@ -181,25 +181,40 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
         return Err("complete the third service and its equipment use first".into());
     }
     step(&mut s, cmd)?;
+    shift_status(
+        &mut s,
+        cmd,
+        &[
+            ORDER,
+            DELIVERY,
+            RESERVE,
+            OCCUPY,
+            HIRE,
+            MIDNIGHT,
+            RELEASE,
+            BARE,
+            ONLY_RESERVED,
+            EARLY_RELEASE,
+            MARKET_BASE + 91,
+            MARKET_BASE + 92,
+            MARKET_BASE + 93,
+        ],
+        25,
+        SHIFT_DAY,
+    )
+}
+pub(super) fn shift_status(
+    s: &mut Store,
+    cmd: &str,
+    operation_ids: &[u64],
+    payroll_id: u32,
+    since: u64,
+) -> Result<Value, String> {
     if cmd != "status" && s.checkpoint_status().map_err(err)?.wal_bytes != 0 {
         s.checkpoint().map_err(err)?;
     }
     let mut operations = Vec::new();
-    for op in [
-        ORDER,
-        DELIVERY,
-        RESERVE,
-        OCCUPY,
-        HIRE,
-        MIDNIGHT,
-        RELEASE,
-        BARE,
-        ONLY_RESERVED,
-        EARLY_RELEASE,
-        MARKET_BASE + 91,
-        MARKET_BASE + 92,
-        MARKET_BASE + 93,
-    ] {
+    for &op in operation_ids {
         if let Some(row) = s.receipt(op).map_err(err)? {
             operations.push(row);
         }
@@ -213,10 +228,10 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
         .iter()
         .filter_map(|claim| {
             let src = t.tax_source_for_claim(claim)?;
-            (src.period >= SHIFT_DAY).then_some((claim, src))
+            (src.period >= since).then_some((claim, src))
         })
         .collect();
-    let payroll = t.payroll.iter().find(|p| p.spec.id == 25);
+    let payroll = t.payroll.iter().find(|p| p.spec.id == payroll_id);
     let lease = e
         .leases()
         .iter()
