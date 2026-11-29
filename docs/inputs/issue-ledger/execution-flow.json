@@ -1,17 +1,32 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-29T03:44:55Z",
-  "source_head": "v0.5.239",
-  "candidate": "已完成 #21 两个经营周期的复跑。两条路径各 6 次实际中断，恢复后各 1588 张原票、61 份日结道路凭证和完整引擎均与连续运行一致。",
+  "last_snapshot_at": "2026-11-29T04:02:03.720200+00:00",
+  "source_head": "v0.5.240",
+  "candidate": "两份第 61 日原档核对了 98 行非 UI 需求和能力、333 项能力来源，七组协同缺口已逐项定位。",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
     "independent_preparations": 2,
     "reason_for_adjustment_required": true
   },
-  "active_shared_work": [],
-  "active_independent_preparations": [],
+  "active_shared_work": [
+    {
+      "issue": 115,
+      "owner": "root",
+      "scope": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。"
+    }
+  ],
+  "active_independent_preparations": [
+    {
+      "issue": 115,
+      "owner": "equipment_share"
+    },
+    {
+      "issue": 115,
+      "owner": "water_input"
+    }
+  ],
   "counting_rules": {
     "parents_are_not_active_work": true,
     "frozen_deliveries_are_not_active_workers": true,
@@ -847,6 +862,15 @@
       "release": "v0.5.239",
       "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
       "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
+    },
+    {
+      "at": "2026-11-29T04:02:03.720200+00:00",
+      "event": "jprod-stage-accepted",
+      "issue": 115,
+      "parent": 21,
+      "release": "v0.5.240",
+      "evidence": "docs/evidence/jprod-day61-inputs-20261129/STATUS.md",
+      "next": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。"
     }
   ],
   "current_backlog": {
@@ -898,11 +922,11 @@
     }
   ],
   "phase_result": {
-    "finite_scenarios_accepted": 1,
+    "accepted_scope": "两份第 61 日原档核对了 98 行非 UI 需求和能力、333 项能力来源，七组协同缺口已逐项定位。",
     "business_issues_closed_before_publication": 0,
     "historical_backfill": 0,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md"
+    "proof": "docs/evidence/jprod-day61-inputs-20261129/STATUS.md"
   },
   "queued_next_102": {
     "owner": "root",
@@ -917,14 +941,14 @@
     "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
     "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
   },
-  "near_term_objective": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收",
+  "near_term_objective": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。",
   "next_acceptance_preparation": {
     "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
-    "milestone_for_open_issue": 21,
-    "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
+    "milestone_for_open_issue": 115,
+    "evidence": "docs/evidence/jprod-day61-inputs-20261129/STATUS.md",
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0
   },

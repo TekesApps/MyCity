@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-29",
-  "release": "v0.5.239",
+  "release": "v0.5.240",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -2665,10 +2665,10 @@
       "title": "[非UI/JPROD-integration] JPROD-1全产品非UI输入装配和跨系统协同验收",
       "url": "https://github.com/TekesApps/MyCity/issues/115",
       "parent": 21,
-      "stage": "待开发",
+      "stage": "开发中",
       "owner": "当前root协调/集成/验收；独立实施只沿原owner或明确新派工",
       "write_authority": [
-        "见对应Issue当前执行卡和原handoff/patch文件manifest；未授予新增写入，共享核心仅root"
+        "root，依据 #115 当前执行卡"
       ],
       "scope": "保留原Issue完整合同；本轮执行卡不缩减其范围",
       "required_capabilities": [
@@ -2678,11 +2678,11 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "以原Issue实际回填为准；源码候选不当真实provider/业务完成",
-      "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
-      "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
+      "remaining": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。",
+      "evidence": "docs/evidence/jprod-day61-inputs-20261129/STATUS.md",
+      "implementation_tags": "v0.5.240",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "2cde84e18daa10c8960207b09f73042dfdaefe10cf80a9063f8323baa6df9748"
+      "issue_body_sha256": "7ad063ad65710c178517ab86fdf7dbcb973b515d479ee7f2ea6344159fe0ea52"
     },
     {
       "issue": 116,
@@ -4245,11 +4245,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.239",
-    "shared_core_in_progress": 0,
-    "independent_preparations_active": 0,
-    "note": "已完成 #21 两个经营周期的复跑。两条路径各 6 次实际中断，恢复后各 1588 张原票、61 份日结道路凭证和完整引擎均与连续运行一致。",
-    "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
+    "source_baseline": "v0.5.240",
+    "shared_core_in_progress": 1,
+    "independent_preparations_active": 2,
+    "note": "两份第 61 日原档核对了 98 行非 UI 需求和能力、333 项能力来源，七组协同缺口已逐项定位。",
+    "next": "原设备多使用方竞争、实际占用、收费与退出；水务输入及其余组合按来源续办。"
   },
   "historical_execution_updates": [
     {

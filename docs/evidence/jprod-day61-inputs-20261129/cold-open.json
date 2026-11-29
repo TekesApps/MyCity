@@ -1,0 +1,13 @@
+{
+  "executable_sha256": "792d5569959f756e5ae549128674a32ebb9ebc79b65bec2572a3d1dfc1fb3fa8",
+  "branches": {
+    "on-time": {
+      "status_stdout_sha256": "0cd9d4fd6f62f0a4264fc2bef2c11292f84fe29765d7d5e7c7da55520d796968",
+      "current_sha256": "a7060d63425a72e8e6a17a8519901d7f7c4654c26e99a1606391654f9b92f9cf"
+    },
+    "late": {
+      "status_stdout_sha256": "ff5b2ea9d38274ebee199f47b1a2c22a9242db1bdb9b34d4f3f5303984eebdf4",
+      "current_sha256": "56088462e44587989083a56e2029f92feb8347d303d468325159bc4182a8f3dd"
+    }
+  }
+}

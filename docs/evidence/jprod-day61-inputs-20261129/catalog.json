@@ -1,0 +1,2287 @@
+{
+  "baseline": "v0.5.239",
+  "stores": {
+    "on-time": {
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "opening_rules": "finite-city-refill-maintenance-v1",
+      "scope": {
+        "world": 1,
+        "branch": 1
+      },
+      "root_sha256": "bff7039b31ee847ae9170c7cd913243f4e7d564000e25277221e8affb5da7f81",
+      "engine_sha256": "8104826c18fa57b837f9b1c704dcca159444a308b1cf4ba4bb71e21430d66220",
+      "receipts_sha256": "48f36131ec2688b8de02a1ee01c9908708d51a4b9a5729882197a0902c50b81a",
+      "road_proofs_sha256": "5afbfba0ddbb26a4bbefdf82720d7efb3dce068224ec4fb15976480d5392d033",
+      "receipts": 1588,
+      "road_proofs": 61,
+      "spatial_maps": [
+        1,
+        2
+      ],
+      "allocation": "8090d05932314bad9d4c5554f86682daa9ec97d1973032ad0c4fb8789868b617",
+      "allocation_scope": "single_town_exclusive",
+      "region_registry": null,
+      "registered_regional_cities": 0,
+      "activated_regional_cities": [],
+      "town_city": 1,
+      "people": 10,
+      "town_households": 1,
+      "dwellings": 1,
+      "accounts": 5,
+      "stock_records": 9,
+      "action_counts": {
+        "boot": 4,
+        "construction": 8,
+        "facility_work": 14,
+        "housing_lease": 1,
+        "occupy_capacity": 2,
+        "release_capacity": 2,
+        "reserve_capacity": 2,
+        "service_delivery": 1,
+        "timeline": 1484,
+        "town_transport_settle": 61,
+        "venue": 9
+      },
+      "day37_original": {
+        "day": 37,
+        "operation_id": 21030037,
+        "reference_need": 100,
+        "market_demand": 100,
+        "actual_sales": 81,
+        "unmet_market_demand": 19,
+        "produced": 81,
+        "waste": 0,
+        "goods_payments": 810,
+        "freight": 567,
+        "utilities": 81,
+        "disposal": 0,
+        "labor_basis": 64,
+        "wages_accrued": 80,
+        "idle_labor_expense": 16
+      },
+      "day61_assessment": {
+        "kind": "assessment",
+        "at": 5270400,
+        "depreciation": 1200,
+        "expense": 17635,
+        "retirement": 0
+      },
+      "tax_cursor": {
+        "company": 7,
+        "policy_id": 21,
+        "through_day": 61,
+        "last_operation_id": 21030061,
+        "last_claim_id": 910,
+        "cumulative_assessed": 2684,
+        "retained_earnings_cents": -15234
+      },
+      "maintenance": {
+        "project": 7,
+        "services_completed": 2,
+        "outage": {
+          "started_operation": 21080001,
+          "started_at": 5245200,
+          "restored_operation": 21080010,
+          "restored_at": 5249160
+        }
+      },
+      "electricity_exports": 875000,
+      "payroll": [
+        {
+          "id": 21,
+          "work_seconds": 84900,
+          "accrued": 235,
+          "paid": 235
+        },
+        {
+          "id": 23,
+          "work_seconds": 172800,
+          "accrued": 480,
+          "paid": 480
+        }
+      ],
+      "housing_leases": 1,
+      "closed_police_deliveries": [
+        1
+      ]
+    },
+    "late": {
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "opening_rules": "finite-city-refill-maintenance-v1",
+      "scope": {
+        "world": 1,
+        "branch": 1
+      },
+      "root_sha256": "fb1a98b2536c9da687421e6fa4fc2d52db96eb5c09a16ce1550ced2659094465",
+      "engine_sha256": "8919263a10ed5749919ceaf053dc9632bb69e058bc02090e92f8fa1111343fd5",
+      "receipts_sha256": "646da69e0385129c234206eab3fd0396d846696079da56b4972cba3057df2877",
+      "road_proofs_sha256": "5afbfba0ddbb26a4bbefdf82720d7efb3dce068224ec4fb15976480d5392d033",
+      "receipts": 1588,
+      "road_proofs": 61,
+      "spatial_maps": [
+        1,
+        2
+      ],
+      "allocation": "8090d05932314bad9d4c5554f86682daa9ec97d1973032ad0c4fb8789868b617",
+      "allocation_scope": "single_town_exclusive",
+      "region_registry": null,
+      "registered_regional_cities": 0,
+      "activated_regional_cities": [],
+      "town_city": 1,
+      "people": 10,
+      "town_households": 1,
+      "dwellings": 1,
+      "accounts": 5,
+      "stock_records": 9,
+      "action_counts": {
+        "boot": 4,
+        "construction": 8,
+        "facility_work": 12,
+        "housing_lease": 1,
+        "occupy_capacity": 2,
+        "release_capacity": 2,
+        "reserve_capacity": 2,
+        "service_delivery": 1,
+        "timeline": 1486,
+        "town_transport_settle": 61,
+        "venue": 9
+      },
+      "day37_original": {
+        "day": 37,
+        "operation_id": 21030037,
+        "reference_need": 100,
+        "market_demand": 100,
+        "actual_sales": 100,
+        "unmet_market_demand": 0,
+        "produced": 100,
+        "waste": 0,
+        "goods_payments": 1000,
+        "freight": 700,
+        "utilities": 100,
+        "disposal": 0,
+        "labor_basis": 80,
+        "wages_accrued": 80,
+        "idle_labor_expense": 0
+      },
+      "day61_assessment": {
+        "kind": "assessment",
+        "at": 5270400,
+        "depreciation": 1200,
+        "expense": 17650,
+        "retirement": 0
+      },
+      "tax_cursor": {
+        "company": 7,
+        "policy_id": 21,
+        "through_day": 61,
+        "last_operation_id": 21030061,
+        "last_claim_id": 909,
+        "cumulative_assessed": 2272,
+        "retained_earnings_cents": -15661
+      },
+      "maintenance": {
+        "project": 7,
+        "services_completed": 2,
+        "outage": {
+          "started_operation": 21080001,
+          "started_at": 5245200,
+          "restored_operation": 21080010,
+          "restored_at": 5249160
+        }
+      },
+      "electricity_exports": 762000,
+      "payroll": [
+        {
+          "id": 21,
+          "work_seconds": 84900,
+          "accrued": 235,
+          "paid": 235
+        },
+        {
+          "id": 23,
+          "work_seconds": 144000,
+          "accrued": 400,
+          "paid": 400
+        }
+      ],
+      "housing_leases": 1,
+      "closed_police_deliveries": [
+        1
+      ]
+    }
+  },
+  "separate_regional_reference": {
+    "source": "docs/evidence/m0-t13a-assembly",
+    "source_opening_sha256": "04c113c62b0b682f94f9abfbde7618b87bd972f3931504366be9e07c130b4726",
+    "source_engine_sha256": "1aa28d75ff43997b9405c022df72ec1094f25cdcc2b60ec72e7350d0e0fb6449",
+    "registered_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "active_at_end": 1,
+    "all_eight_switched": "not_verified",
+    "joined_to_day61": false
+  },
+  "witness_fields": {
+    "spatial": "spatial_maps, allocation, road_proofs",
+    "market": "day37_original, action_counts, electricity_exports",
+    "employment": "payroll, action_counts.facility_work",
+    "home_service": "housing_leases, closed_police_deliveries",
+    "asset": "maintenance, day61_assessment, tax_cursor",
+    "persistence": "genesis, engine_sha256, receipts_sha256, road_proofs_sha256"
+  },
+  "matrix": {
+    "G01": {
+      "title": "地形、灰度导入／检索、地图、土地与三维分层",
+      "criterion": "可合法取得／改造土地，坐标／高程／层位／权利／预算与来源闭合",
+      "issues": [
+        25,
+        27,
+        28,
+        29,
+        30,
+        41,
+        45,
+        53,
+        120,
+        121
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:30",
+      "witnesses": [
+        "spatial"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:11",
+        "设施与主体": "docs/product-governance-space-and-player.md:12",
+        "资源与容量": "docs/product-governance-space-and-player.md:13",
+        "成本收益": "docs/product-governance-space-and-player.md:14",
+        "交通环境": "docs/product-governance-space-and-player.md:15",
+        "法律流程": "docs/product-governance-space-and-player.md:16",
+        "失败退出": "docs/product-governance-space-and-player.md:17",
+        "玩家观察": "docs/product-governance-space-and-player.md:18",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:19"
+      }
+    },
+    "G02": {
+      "title": "Root、受限自定义、复合建筑／共享空间",
+      "criterion": "所有功能有面积／设备／容量／责任及生命周期账，不能零代价叠加",
+      "issues": [
+        31,
+        32,
+        33,
+        34,
+        67,
+        68,
+        78,
+        83,
+        97,
+        120
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:31",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:11",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:12",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:13",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:14",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:15",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:16",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:17",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:18",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:19"
+      }
+    },
+    "G03": {
+      "title": "建设、改造／拆除、维护更新",
+      "criterion": "所有交通／公用／复合设施套同一实际投入与多方程序，阶段安全退出",
+      "issues": [
+        31,
+        35,
+        36,
+        37,
+        41,
+        50,
+        76,
+        94,
+        99,
+        119,
+        121
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:32",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:35",
+        "设施与主体": "docs/product-governance-space-and-player.md:36",
+        "资源与容量": "docs/product-governance-space-and-player.md:37",
+        "成本收益": "docs/product-governance-space-and-player.md:38",
+        "交通环境": "docs/product-governance-space-and-player.md:39",
+        "法律流程": "docs/product-governance-space-and-player.md:40",
+        "失败退出": "docs/product-governance-space-and-player.md:41",
+        "玩家观察": "docs/product-governance-space-and-player.md:42",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:43"
+      }
+    },
+    "G04": {
+      "title": "立法、议会选举、行政、司法／救济",
+      "criterion": "提案可执行、表决与法源独立、事实到裁决／执行／权利恢复不悬空",
+      "issues": [
+        29,
+        38,
+        39,
+        40,
+        41,
+        59
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:33",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:53",
+        "设施与主体": "docs/product-governance-space-and-player.md:54",
+        "资源与容量": "docs/product-governance-space-and-player.md:55",
+        "成本收益": "docs/product-governance-space-and-player.md:56",
+        "交通环境": "docs/product-governance-space-and-player.md:57",
+        "法律流程": "docs/product-governance-space-and-player.md:58",
+        "失败退出": "docs/product-governance-space-and-player.md:59",
+        "玩家观察": "docs/product-governance-space-and-player.md:60",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:61"
+      }
+    },
+    "G05": {
+      "title": "财政、采购／补贴、长期预算与退出",
+      "criterion": "经常收入／支出／资本／援助／补贴与现金保护、真实对手和跨届责任闭合",
+      "issues": [
+        42,
+        43,
+        44,
+        46,
+        99,
+        117
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:34",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:79",
+        "设施与主体": "docs/product-governance-space-and-player.md:80",
+        "资源与容量": "docs/product-governance-space-and-player.md:81",
+        "成本收益": "docs/product-governance-space-and-player.md:82",
+        "交通环境": "docs/product-governance-space-and-player.md:83",
+        "法律流程": "docs/product-governance-space-and-player.md:84",
+        "失败退出": "docs/product-governance-space-and-player.md:85",
+        "玩家观察": "docs/product-governance-space-and-player.md:86",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:87"
+      }
+    },
+    "G06": {
+      "title": "市长／City Team、文本Agent、语音",
+      "criterion": "文字和语音同权限／工具／事项，知识／工时／工资／现实费用有来源",
+      "issues": [
+        35,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:35",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:105",
+        "设施与主体": "docs/product-governance-space-and-player.md:106",
+        "资源与容量": "docs/product-governance-space-and-player.md:107",
+        "成本收益": "docs/product-governance-space-and-player.md:108",
+        "交通环境": "docs/product-governance-space-and-player.md:109",
+        "法律流程": "docs/product-governance-space-and-player.md:110",
+        "失败退出": "docs/product-governance-space-and-player.md:111",
+        "玩家观察": "docs/product-governance-space-and-player.md:112",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:113"
+      }
+    },
+    "G07": {
+      "title": "UI、时间、视听、可访问性／设置、存档",
+      "criterion": "全路径无需控制台，程序／实物／结果分离，完整世界可恢复",
+      "issues": [
+        48,
+        49,
+        50,
+        51,
+        107,
+        108,
+        111,
+        116
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:36",
+      "witnesses": [
+        "persistence"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-governance-space-and-player.md:125",
+        "设施与主体": "docs/product-governance-space-and-player.md:126",
+        "资源与容量": "docs/product-governance-space-and-player.md:127",
+        "成本收益": "docs/product-governance-space-and-player.md:128",
+        "交通环境": "docs/product-governance-space-and-player.md:129",
+        "法律流程": "docs/product-governance-space-and-player.md:130",
+        "失败退出": "docs/product-governance-space-and-player.md:131",
+        "玩家观察": "docs/product-governance-space-and-player.md:132",
+        "聚合／writer／预算": "docs/product-governance-space-and-player.md:133"
+      }
+    },
+    "L01": {
+      "title": "人口／家庭的群体生命周期",
+      "criterion": "聚合年龄／家庭转变产生真实需求，成员身份／权益与去世清算一致",
+      "issues": [
+        26,
+        52
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:37",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:35",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:36",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:37",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:38",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:39",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:40",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:41",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:42",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:43"
+      }
+    },
+    "L02": {
+      "title": "住房、租买／产权、共享设施、迁居",
+      "criterion": "供需／权利／现金／容量／维护／迁居与资产交接统一",
+      "issues": [
+        26,
+        33,
+        40,
+        44,
+        53,
+        62,
+        119
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:38",
+      "witnesses": [
+        "home_service"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:53",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:54",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:55",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:56",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:57",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:58",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:59",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:60",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:61"
+      }
+    },
+    "L03": {
+      "title": "教育、资格、行业就业和薪资",
+      "criterion": "学位／技能／资格／工资分离，学校与劳动时间／经济有效果",
+      "issues": [
+        54,
+        55,
+        74,
+        95
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:39",
+      "witnesses": [
+        "employment"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:69",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:70",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:71",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:72",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:73",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:74",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:75",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:76",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:77"
+      }
+    },
+    "L04": {
+      "title": "消费、休闲／文化、旅游与家庭偏好",
+      "criterion": "支出按真实家庭预算与服务交付，偏好有分布且不按国籍硬编码",
+      "issues": [
+        56,
+        68,
+        69,
+        70,
+        90
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:40",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:87",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:88",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:89",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:90",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:91",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:92",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:93",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:94",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:95"
+      }
+    },
+    "L05": {
+      "title": "医疗、警务、消防与公共服务",
+      "criterion": "有需求／接纳／出勤／服务／恢复与未满足，有限跨城能力及费用",
+      "issues": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:41",
+      "witnesses": [
+        "home_service"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:103",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:104",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:105",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:106",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:107",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:108",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:109",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:110",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:111"
+      }
+    },
+    "L06": {
+      "title": "暴露、满意度、诉求／迁居后果",
+      "criterion": "所有场景同源暴露，缺测／自然需求／14日门及改善判定不失效",
+      "issues": [
+        61,
+        62,
+        98,
+        100
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:42",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:123",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:124",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:125",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:126",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:127",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:128",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:129",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:130",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:131"
+      }
+    },
+    "E01": {
+      "title": "公司、个人股份／投资、财务与清算",
+      "criterion": "主体可查／住所可追、资金与风险实际承担、退出不删除债权",
+      "issues": [
+        29,
+        42,
+        53,
+        63,
+        84,
+        117
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:43",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:137",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:138",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:139",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:140",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:141",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:142",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:143",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:144",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:145"
+      }
+    },
+    "E02": {
+      "title": "农业／采掘／工业／建筑／专业服务",
+      "criterion": "行业各有劳动／投入／产能／实际需求／环境与关停，不统一岗位常数",
+      "issues": [
+        55,
+        64,
+        65,
+        66,
+        87,
+        95,
+        97,
+        117,
+        119
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:44",
+      "witnesses": [
+        "market",
+        "employment"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:155",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:156",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:157",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:158",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:159",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:160",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:161",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:162",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:163"
+      }
+    },
+    "E03": {
+      "title": "商业、办公、餐饮、摊位与商户选址",
+      "criterion": "地价／租金／真实客流／支付与成本联动，摊位与宿主容量不可套利",
+      "issues": [
+        33,
+        56,
+        66,
+        67,
+        68,
+        71,
+        119
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:45",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:173",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:174",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:175",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:176",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:177",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:178",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:179",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:180",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:181"
+      }
+    },
+    "E04": {
+      "title": "旅游／商务／工业活动与出行需求",
+      "criterion": "出行目的有源／预算／时间／客流去向，不能设施自生乘客／消费",
+      "issues": [
+        69,
+        70,
+        84
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:46",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:193",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:194",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:195",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:196",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:197",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:198",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:199",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:200",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:201"
+      }
+    },
+    "E05": {
+      "title": "商品市场、物流、价格／合同与外贸",
+      "criterion": "订单／钱货预留／保管／在途／验收／付款及供需价格反馈闭合",
+      "issues": [
+        71,
+        72,
+        75,
+        81,
+        82,
+        94,
+        100
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:47",
+      "witnesses": [
+        "market"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-citizens-enterprises-and-spaces.md:211",
+        "设施与主体": "docs/product-citizens-enterprises-and-spaces.md:212",
+        "资源与容量": "docs/product-citizens-enterprises-and-spaces.md:213",
+        "成本收益": "docs/product-citizens-enterprises-and-spaces.md:214",
+        "交通环境": "docs/product-citizens-enterprises-and-spaces.md:215",
+        "法律流程": "docs/product-citizens-enterprises-and-spaces.md:216",
+        "失败退出": "docs/product-citizens-enterprises-and-spaces.md:217",
+        "玩家观察": "docs/product-citizens-enterprises-and-spaces.md:218",
+        "聚合／writer／预算": "docs/product-citizens-enterprises-and-spaces.md:219"
+      }
+    },
+    "T01": {
+      "title": "步行／自行车、曲线道路、桥隧／立交",
+      "criterion": "方向／模式／层位／冲突／占用／收费／施工／绕行及失败完整",
+      "issues": [
+        25,
+        30,
+        73,
+        76,
+        98,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:48",
+      "witnesses": [
+        "spatial",
+        "market"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:33",
+        "设施与主体": "docs/product-transport-and-logistics.md:34",
+        "资源与容量": "docs/product-transport-and-logistics.md:35",
+        "成本收益": "docs/product-transport-and-logistics.md:36",
+        "交通环境": "docs/product-transport-and-logistics.md:37",
+        "法律流程": "docs/product-transport-and-logistics.md:38",
+        "失败退出": "docs/product-transport-and-logistics.md:39",
+        "玩家观察": "docs/product-transport-and-logistics.md:40",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:41"
+      }
+    },
+    "T02": {
+      "title": "私家车、停车楼／机械库、充电与换乘",
+      "criterion": "车存量／可取位置／电油／车位／队列／收费与接驳完整",
+      "issues": [
+        73,
+        74,
+        77,
+        78,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:49",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:49",
+        "设施与主体": "docs/product-transport-and-logistics.md:50",
+        "资源与容量": "docs/product-transport-and-logistics.md:51",
+        "成本收益": "docs/product-transport-and-logistics.md:52",
+        "交通环境": "docs/product-transport-and-logistics.md:53",
+        "法律流程": "docs/product-transport-and-logistics.md:54",
+        "失败退出": "docs/product-transport-and-logistics.md:55",
+        "玩家观察": "docs/product-transport-and-logistics.md:56",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:57"
+      }
+    },
+    "T03": {
+      "title": "公交、站点／总站／车库与运营",
+      "criterion": "需求／线路／班次／车队／人员／上客／成本补贴／退出完整",
+      "issues": [
+        73,
+        74,
+        75,
+        79,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:50",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:65",
+        "设施与主体": "docs/product-transport-and-logistics.md:66",
+        "资源与容量": "docs/product-transport-and-logistics.md:67",
+        "成本收益": "docs/product-transport-and-logistics.md:68",
+        "交通环境": "docs/product-transport-and-logistics.md:69",
+        "法律流程": "docs/product-transport-and-logistics.md:70",
+        "失败退出": "docs/product-transport-and-logistics.md:71",
+        "玩家观察": "docs/product-transport-and-logistics.md:72",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:73"
+      }
+    },
+    "T04": {
+      "title": "有轨电车、地铁／轻轨",
+      "criterion": "牵引／混行／区间与站台冲突、折返／班次／换乘／维护完整",
+      "issues": [
+        30,
+        73,
+        74,
+        75,
+        80,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:51",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:81",
+        "设施与主体": "docs/product-transport-and-logistics.md:82",
+        "资源与容量": "docs/product-transport-and-logistics.md:83",
+        "成本收益": "docs/product-transport-and-logistics.md:84",
+        "交通环境": "docs/product-transport-and-logistics.md:85",
+        "法律流程": "docs/product-transport-and-logistics.md:86",
+        "失败退出": "docs/product-transport-and-logistics.md:87",
+        "玩家观察": "docs/product-transport-and-logistics.md:88",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:89"
+      }
+    },
+    "T05": {
+      "title": "客运铁路、货运铁路／联运",
+      "criterion": "客货共线／进路／站场／装卸／列车及跨图班次完整",
+      "issues": [
+        72,
+        73,
+        74,
+        75,
+        81,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:52",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:97",
+        "设施与主体": "docs/product-transport-and-logistics.md:98",
+        "资源与容量": "docs/product-transport-and-logistics.md:99",
+        "成本收益": "docs/product-transport-and-logistics.md:100",
+        "交通环境": "docs/product-transport-and-logistics.md:101",
+        "法律流程": "docs/product-transport-and-logistics.md:102",
+        "失败退出": "docs/product-transport-and-logistics.md:103",
+        "玩家观察": "docs/product-transport-and-logistics.md:104",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:105"
+      }
+    },
+    "T06": {
+      "title": "轮渡／车客渡、货运码头／港口",
+      "criterion": "航道／船舶／泊位／水深／客货转换与公司经济完整",
+      "issues": [
+        72,
+        73,
+        74,
+        75,
+        82,
+        96,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:53",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:113",
+        "设施与主体": "docs/product-transport-and-logistics.md:114",
+        "资源与容量": "docs/product-transport-and-logistics.md:115",
+        "成本收益": "docs/product-transport-and-logistics.md:116",
+        "交通环境": "docs/product-transport-and-logistics.md:117",
+        "法律流程": "docs/product-transport-and-logistics.md:118",
+        "失败退出": "docs/product-transport-and-logistics.md:119",
+        "玩家观察": "docs/product-transport-and-logistics.md:120",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:121"
+      }
+    },
+    "T07": {
+      "title": "三档机场、航空公司／航空货运",
+      "criterion": "跑道／机坪／航班／机型／燃油／地面服务／客货需求与空域完整",
+      "issues": [
+        30,
+        73,
+        74,
+        75,
+        83,
+        84,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:54",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-transport-and-logistics.md:129",
+        "设施与主体": "docs/product-transport-and-logistics.md:130",
+        "资源与容量": "docs/product-transport-and-logistics.md:131",
+        "成本收益": "docs/product-transport-and-logistics.md:132",
+        "交通环境": "docs/product-transport-and-logistics.md:133",
+        "法律流程": "docs/product-transport-and-logistics.md:134",
+        "失败退出": "docs/product-transport-and-logistics.md:135",
+        "玩家观察": "docs/product-transport-and-logistics.md:136",
+        "聚合／writer／预算": "docs/product-transport-and-logistics.md:137"
+      }
+    },
+    "U01": {
+      "title": "电源技术路线、电网／储能",
+      "criterion": "每技术有有限输入／输出／约束／成本／影响与退出，出力由真实供需决定",
+      "issues": [
+        32,
+        65,
+        85,
+        86,
+        87,
+        88,
+        89,
+        91,
+        96,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:55",
+      "witnesses": [
+        "market"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:19",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:20",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:21",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:22",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:23",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:24",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:25",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:26",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:27"
+      }
+    },
+    "U02": {
+      "title": "天然气、烹饪／供热与能源替代",
+      "criterion": "气源／调压／气网／计量／设备／峰均／安全／偏好经济闭合",
+      "issues": [
+        32,
+        56,
+        85,
+        90,
+        91
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:56",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:55",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:56",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:57",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:58",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:59",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:60",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:61",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:62",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:63"
+      }
+    },
+    "U03": {
+      "title": "取供水、净化／污水、排水与雨洪",
+      "criterion": "质量／流量／处理／污泥／排口／洪涝与成本全链有终点",
+      "issues": [
+        32,
+        85,
+        92,
+        93,
+        96,
+        118,
+        121
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:57",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:73",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:74",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:75",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:76",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:77",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:78",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:79",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:80",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:81"
+      }
+    },
+    "U04": {
+      "title": "垃圾、回收／处置、危险残余物",
+      "criterion": "来源／运输／处理配方／残余物／最终库容／后续责任闭合",
+      "issues": [
+        37,
+        89,
+        92,
+        94
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:58",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:93",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:94",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:95",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:96",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:97",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:98",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:99",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:100",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:101"
+      }
+    },
+    "U05": {
+      "title": "通信／数据服务与数字基础设施",
+      "criterion": "有限带宽／覆盖／可用性／电力／成本／用户效果和退出",
+      "issues": [
+        85,
+        95
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:59",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:109",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:110",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:111",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:112",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:113",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:114",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:115",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:116",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:117"
+      }
+    },
+    "N01": {
+      "title": "地形水域、天气／植被／绿化生态",
+      "criterion": "天气／可再生源／生长／水量边界与维护统一，不逐树逐滴模拟",
+      "issues": [
+        64,
+        88,
+        91,
+        93,
+        96,
+        97,
+        121
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:60",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:123",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:124",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:125",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:126",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:127",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:128",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:129",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:130",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:131"
+      }
+    },
+    "N02": {
+      "title": "环境场、噪声／排放／政策与土地反馈",
+      "criterion": "实际源、跨图传播、暴露／法定阈值与不重复经济后果闭合",
+      "issues": [
+        61,
+        98
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:61",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:141",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:142",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:143",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:144",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:145",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:146",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:147",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:148",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:149"
+      }
+    },
+    "N03": {
+      "title": "安全／故障／灾害与韧性",
+      "criterion": "事件源、减容／损害／出勤／物料／赔偿／修复有界且因果可查",
+      "issues": [
+        36,
+        40,
+        44,
+        57,
+        60,
+        89,
+        93,
+        99
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:62",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-utilities-environment-and-safety.md:157",
+        "设施与主体": "docs/product-utilities-environment-and-safety.md:158",
+        "资源与容量": "docs/product-utilities-environment-and-safety.md:159",
+        "成本收益": "docs/product-utilities-environment-and-safety.md:160",
+        "交通环境": "docs/product-utilities-environment-and-safety.md:161",
+        "法律流程": "docs/product-utilities-environment-and-safety.md:162",
+        "失败退出": "docs/product-utilities-environment-and-safety.md:163",
+        "玩家观察": "docs/product-utilities-environment-and-safety.md:164",
+        "聚合／writer／预算": "docs/product-utilities-environment-and-safety.md:165"
+      }
+    },
+    "R01": {
+      "title": "跨地图、区域市场／共享能力与结算",
+      "criterion": "双钟分工／同池／守恒／容量费用，开闭不重生资源／逃债；R54替代后台自主经济",
+      "issues": [
+        62,
+        100,
+        115,
+        118
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:63",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-runtime-budget-and-versions.md:9",
+        "设施与主体": "docs/product-runtime-budget-and-versions.md:10",
+        "资源与容量": "docs/product-runtime-budget-and-versions.md:11",
+        "成本收益": "docs/product-runtime-budget-and-versions.md:12",
+        "交通环境": "docs/product-runtime-budget-and-versions.md:13",
+        "法律流程": "docs/product-runtime-budget-and-versions.md:14",
+        "失败退出": "docs/product-runtime-budget-and-versions.md:15",
+        "玩家观察": "docs/product-runtime-budget-and-versions.md:16",
+        "聚合／writer／预算": "docs/product-runtime-budget-and-versions.md:17"
+      }
+    },
+    "R02": {
+      "title": "类型契约、唯一writer／调度／精度",
+      "criterion": "资源／时间／来源／误差／故障／工具／指标及依赖均有明确归属",
+      "issues": [
+        25,
+        26,
+        31,
+        34,
+        45,
+        47,
+        49,
+        50,
+        85,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        116,
+        118,
+        120
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:64",
+      "witnesses": [
+        "persistence"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-runtime-budget-and-versions.md:29",
+        "设施与主体": "docs/product-runtime-budget-and-versions.md:30",
+        "资源与容量": "docs/product-runtime-budget-and-versions.md:31",
+        "成本收益": "docs/product-runtime-budget-and-versions.md:32",
+        "交通环境": "docs/product-runtime-budget-and-versions.md:33",
+        "法律流程": "docs/product-runtime-budget-and-versions.md:34",
+        "失败退出": "docs/product-runtime-budget-and-versions.md:35",
+        "玩家观察": "docs/product-runtime-budget-and-versions.md:36",
+        "聚合／writer／预算": "docs/product-runtime-budget-and-versions.md:37"
+      }
+    },
+    "R03": {
+      "title": "聚合、16GB／磁盘、保存兼容／性能退化",
+      "criterion": "全功能同世界联合数量／字节预算、背压／持久来源与CPU/GPU边界",
+      "issues": [
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:65",
+      "witnesses": [
+        "persistence"
+      ],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-runtime-budget-and-versions.md:73",
+        "设施与主体": "docs/product-runtime-budget-and-versions.md:74",
+        "资源与容量": "docs/product-runtime-budget-and-versions.md:75",
+        "成本收益": "docs/product-runtime-budget-and-versions.md:76",
+        "交通环境": "docs/product-runtime-budget-and-versions.md:77",
+        "法律流程": "docs/product-runtime-budget-and-versions.md:78",
+        "失败退出": "docs/product-runtime-budget-and-versions.md:79",
+        "玩家观察": "docs/product-runtime-budget-and-versions.md:80",
+        "聚合／writer／预算": "docs/product-runtime-budget-and-versions.md:81"
+      }
+    },
+    "R04": {
+      "title": "分版本路线、总体输入与验收",
+      "criterion": "总体定义先闭合，再按依赖／体验划阶段，最终覆盖与协同分别独立检查",
+      "issues": [
+        51,
+        109,
+        111,
+        113,
+        114,
+        115,
+        116,
+        120
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:66",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "axis_sources": {
+        "需求来源": "docs/product-runtime-budget-and-versions.md:150",
+        "设施与主体": "docs/product-runtime-budget-and-versions.md:151",
+        "资源与容量": "docs/product-runtime-budget-and-versions.md:152",
+        "成本收益": "docs/product-runtime-budget-and-versions.md:153",
+        "交通环境": "docs/product-runtime-budget-and-versions.md:154",
+        "法律流程": "docs/product-runtime-budget-and-versions.md:155",
+        "失败退出": "docs/product-runtime-budget-and-versions.md:156",
+        "玩家观察": "docs/product-runtime-budget-and-versions.md:157",
+        "聚合／writer／预算": "docs/product-runtime-budget-and-versions.md:158"
+      }
+    },
+    "REQ01": {
+      "title": "Rust＋wgpu／macOS全屏高分辨率，2.5D／3D",
+      "criterion": "世界坐标／显示尺度／拾取与渲染LOD分离；3D同世界可解释",
+      "issues": [
+        19,
+        106,
+        116
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:72",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G07/R02/R03，T47",
+      "ui_boundary": "纳入Rust核心/wgpu计算能力与数据边界；全屏、高分辨率、2.5D/3D渲染表现延期。"
+    },
+    "REQ02": {
+      "title": "自找灰度地图导入、以后检索地图",
+      "criterion": "本地灰度与联网检索均有来源许可／坐标／失效／缓存及导入预览",
+      "issues": [
+        27,
+        28
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:73",
+      "witnesses": [
+        "spatial"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G01，空间／设计",
+      "ui_boundary": "纳入数据检索/许可/导入后端；搜索/导入预览界面延期。"
+    },
+    "REQ03": {
+      "title": "曲线道路，沿路铺水电，路加宽／桥改造",
+      "criterion": "新旧几何／路权／施工绕行／管线／容量与成本齐备",
+      "issues": [
+        76,
+        85,
+        12
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:74",
+      "witnesses": [
+        "spatial"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "T01/G03/U01/U03，E49",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ04": {
+      "title": "交通为第一模型，保存原始交通数据",
+      "criterion": "保存需求／匹配／路径／在途／实际流与来源，阶段重算不丢队列",
+      "issues": [
+        6,
+        25,
+        73
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:75",
+      "witnesses": [
+        "spatial",
+        "market",
+        "persistence"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "T01—07/R02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ05": {
+      "title": "环境／邻近影响不限本格",
+      "criterion": "空气／噪声等真实跨边界传播与人时暴露",
+      "issues": [
+        98,
+        61,
+        100
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:76",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "N02/L06/R01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ06": {
+      "title": "市长商业负责人组织自动区域交易",
+      "criterion": "私营／公共钱账分离，规则化撮合，不逐笔LLM",
+      "issues": [
+        71,
+        45,
+        43,
+        100
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:77",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "E05/G06/G05",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ07": {
+      "title": "市长给City Team命令，AgentKit输入",
+      "criterion": "公开工具／权限／回执／离线与真实费用，AgentKit内部不作为City权威",
+      "issues": [
+        45,
+        47,
+        46
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:78",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G06/G07",
+      "ui_boundary": "纳入Agent/命令/权限后端；输入控件和AgentKit内部实现不纳入。"
+    },
+    "REQ08": {
+      "title": "Agent精确建设／土地／建筑／比例／边界",
+      "criterion": "冻结目标／误差／几何与法定权利，批量命令不漏对象",
+      "issues": [
+        45,
+        29,
+        34
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:79",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G01/G02/G06，空间/工具",
+      "ui_boundary": "纳入typed几何目标/授权/边界；交互选取与编辑UI延期。"
+    },
+    "REQ09": {
+      "title": "16GB Mac、避免逐人逐设备，动画可随机",
+      "criterion": "有限cohort与活动驱动、表现取样不影响权威，新增内存独立算",
+      "issues": [
+        18,
+        22,
+        104,
+        109
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:80",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R03/L01/T01，人口／显示",
+      "ui_boundary": "纳入聚合和预算、表现不得反写事实约束；动画制作延期。"
+    },
+    "REQ10": {
+      "title": "统一最小格，大中小是地图容量",
+      "criterion": "16m土地索引统一，64/128/256格地图不改精度",
+      "issues": [
+        27,
+        3,
+        22
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:81",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G01/R03，map-sizes",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ11": {
+      "title": "邻城医院／警消／电力／贸易／交通共享",
+      "criterion": "关邻图仍消耗真实能力，同池分配及计量结算不重复",
+      "issues": [
+        57,
+        86,
+        100,
+        73
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:82",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "L05/U01/E05/T01—07/R01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ12": {
+      "title": "建设和拆除按真实尺度工期，多档时间",
+      "criterion": "真实工作量／养护／法定日历，倍速不瞬建／清债",
+      "issues": [
+        12,
+        50,
+        31,
+        37
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:83",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G03/G07，生命周期／共同钟",
+      "ui_boundary": "纳入日历/速度控制与工程；速度控件延期。"
+    },
+    "REQ13": {
+      "title": "道路／施工／铁路空气噪声和物件属性",
+      "criterion": "不同活动有单位源／传播／法规，实际输入决定影响",
+      "issues": [
+        98,
+        32,
+        76
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:84",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "N02/T01—07/G02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ14": {
+      "title": "阶段交通／人口变化增量重算，常态展示",
+      "criterion": "失效工作队列／停止条件／未求解状态有界，不以稳定画面停算",
+      "issues": [
+        101,
+        103,
+        25,
+        49
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:85",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T01/R02/R03",
+      "ui_boundary": "纳入任务/失效/查询/数据年龄；常态可视展示延期。"
+    },
+    "REQ15": {
+      "title": "团队随地图／财富扩编，兼任／知识改善",
+      "criterion": "工资／工时／专业覆盖及知识证据可查，不免费提高正确率",
+      "issues": [
+        46
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:86",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G06，team-staffing",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ16": {
+      "title": "法案、市民议会、司法与行政互动",
+      "criterion": "权限／表决／法律／财政／救济独立，非所有事由市长决定",
+      "issues": [
+        38,
+        40,
+        43
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:87",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G04/G05",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ17": {
+      "title": "定期选举、代表投票",
+      "criterion": "冻结选民／名单／偏好／整数计票，迁居／换届及旧法保留",
+      "issues": [
+        39
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:88",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G04，periodic-elections/POL-1",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ18": {
+      "title": "行业合理岗位、产出和相互作用",
+      "criterion": "各行业真实劳动／投入／业务需求／生产配方及联动，不按建筑发工资",
+      "issues": [
+        64,
+        65,
+        66,
+        55
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:89",
+      "witnesses": [
+        "market",
+        "employment"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "E02/L03/E05",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ19": {
+      "title": "教育→就业→收入→消费／住房→心情",
+      "criterion": "现金／资格／可达岗位、真实交付／暴露及迁居门形成闭环",
+      "issues": [
+        54,
+        55,
+        56,
+        26,
+        61,
+        62
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:90",
+      "witnesses": [
+        "employment",
+        "home_service"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "L01—06/E03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ20": {
+      "title": "每次操作有程序、多方参与、预算限制",
+      "criterion": "事项／协商／补偿／审批／施工／观察可追，超预算不不可逆先斩后奏",
+      "issues": [
+        35,
+        45,
+        41,
+        43
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:91",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G03—06/W50",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ21": {
+      "title": "工资日结／周结／月结是雇主属性",
+      "criterion": "按真实应计／支付来源与周期算工资税，不跨周期重复",
+      "issues": [
+        5,
+        55,
+        10
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:92",
+      "witnesses": [
+        "employment"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "L03/E01/R02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ22": {
+      "title": "Root泛化每物件输入输出、成本／容量／影响",
+      "criterion": "能力组合有来源／单位／唯一writer，树／设施／道路共用底层但机制不混",
+      "issues": [
+        31,
+        32,
+        33,
+        85
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:93",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G02/R02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ23": {
+      "title": "植被生长／养护、树种差异与地理适生",
+      "criterion": "[树种契约](tree-species-climate-and-air.md)：经纬度／气候／场地限制可选及成长，缺配准／参数不冒充适生或净化；维护与效果有界",
+      "issues": [
+        97,
+        96
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:94",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "N01/E02/G02/G01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ24": {
+      "title": "共享空间、政务＋商业、站内商业等复合",
+      "criterion": "楼体／独立功能／共享资源分账和竞争，受限自定义不低成本全能",
+      "issues": [
+        33,
+        34,
+        67
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:95",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G02/E03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ25": {
+      "title": "地上地下多层／空域与居民噪声立法",
+      "criterion": "净空／层位／进路／噪声走廊／管辖及许可不同于几何相交",
+      "issues": [
+        30,
+        76,
+        38,
+        98
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:96",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G01/T04—07/N02/G04",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ26": {
+      "title": "每栋建筑入口／门朝向／合法接路",
+      "criterion": "入口组真实通行与服务资源，旋转／迁改／在途退出一致",
+      "issues": [
+        25,
+        6,
+        33
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:97",
+      "witnesses": [
+        "spatial"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G01/G02/T01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ27": {
+      "title": "Root→能力→住宅工业商业市政模板→运算指标",
+      "criterion": "字段—系统—指标双向引用，每机制同单位／时间／失败态",
+      "issues": [
+        31,
+        34,
+        49,
+        17
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:98",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G02/R02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ28": {
+      "title": "不同住宅及风／油／核／聚变等电力路线",
+      "criterion": "各技术有真实有限源／出力／资源／成本／安全退出，聚变明示科幻假设",
+      "issues": [
+        53,
+        87,
+        88,
+        89,
+        86
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:99",
+      "witnesses": [
+        "market"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "L02/U01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ29": {
+      "title": "大小水泵及整套水务设施",
+      "criterion": "规格非重复容量，多水质／处理／供排／水源权／出口闭合",
+      "issues": [
+        92,
+        93
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:100",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "U03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ30": {
+      "title": "设备W、电水、装修／地价／租金决定业态与收益",
+      "criterion": "实际投入和支付需求约束选址／价格，估值不造现金／客流",
+      "issues": [
+        32,
+        29,
+        67,
+        68
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:101",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G02/E03/U01—03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ31": {
+      "title": "摊位／广场、纪念物／旅游维护收益",
+      "criterion": "有许可／空间／客流分配／工时／成本／清场；旅游不保底收入",
+      "issues": [
+        68,
+        69,
+        70,
+        97
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:102",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "E03/E04/N01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ32": {
+      "title": "收敛，保留／聚合／延后应有体系",
+      "criterion": "状态／事件／快照三类成本及误差可解释，不删除独立权利和金钱",
+      "issues": [
+        18,
+        103,
+        104,
+        22
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:103",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R02/R03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ33": {
+      "title": "天然气做饭、电炊／混合、家庭偏好",
+      "criterion": "燃气全链／真实设备替换／峰值与成本，有用需求只算一次",
+      "issues": [
+        90,
+        56
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:104",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "U02/L04，燃气／烹饪案例",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ34": {
+      "title": "单栋楼／独立单元／共享设施兼容开放街区与小区",
+      "criterion": "宿主／H／共用组和业主／付款人正交，不以小区当最小运营单元",
+      "issues": [
+        33,
+        26,
+        53
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:105",
+      "witnesses": [
+        "home_service"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "L02/G02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ35": {
+      "title": "不同产权楼共享庭院通道管线与分摊",
+      "criterion": "产权／用益／分配／费用／维护／空置／转售／拆除完整",
+      "issues": [
+        33,
+        29,
+        36,
+        40
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:106",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "L02/G02/G04",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ36": {
+      "title": "欠费／维护不足／实际故障／临时接管及退出",
+      "criterion": "催缴／救济／最低维护／保全／赔偿与财政有限退出，坏账不删原事实",
+      "issues": [
+        36,
+        99,
+        44,
+        40,
+        37
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:107",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G03—05/L02/N03",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ37": {
+      "title": "城市持续财政：税基周期、预算、长期维护",
+      "criterion": "经常与资本／现金与应收分开、年度／跨届／更新义务明确",
+      "issues": [
+        42,
+        43,
+        44,
+        36
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:108",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G05/E01，财政契约",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ38": {
+      "title": "物件覆盖不是90个名字，逐类投入运行废物退出",
+      "criterion": "机制而非美术清单覆盖，所有启停／残余物／接收能力有来源",
+      "issues": [
+        31,
+        32,
+        65,
+        94,
+        37
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:109",
+      "witnesses": [
+        "market"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "G02/E02/U01—05/R04",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ39": {
+      "title": "CPU/GPU Metal分工，精度同步与16GB",
+      "criterion": "CPU唯一资金／权利提交，GPU批量场计算有版本／误差及退回",
+      "issues": [
+        19,
+        105,
+        106,
+        104,
+        114
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:110",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R02/R03，CG39",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ40": {
+      "title": "每家公司／商户可查主体独立核算",
+      "criterion": "企业登记—资产／雇员／订单／成本／实际现金／利润到退出可追",
+      "issues": [
+        9,
+        10,
+        63,
+        49,
+        72
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:111",
+      "witnesses": [
+        "asset"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "E01—05",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ41": {
+      "title": "机场公司／航空公司、燃油与旅客目的需求",
+      "criterion": "票务／航班／飞机／地面服务／燃油／返程及真实需求收入完整",
+      "issues": [
+        83,
+        84,
+        69,
+        87
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:112",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T07/E04/E01/U01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ42": {
+      "title": "政府和个人投资持股／分红／再财政使用",
+      "criterion": "实缴与利润、分红现金门、持股人住所／变更及资金保护不套利",
+      "issues": [
+        10,
+        63,
+        42,
+        43
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:113",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "E01/G05/L02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ43": {
+      "title": "环境公服满意度迁居，自然需求／跨图／缺测／14日",
+      "criterion": "LS42机制全模式继承，未知上下界／改善与搬迁成本可查",
+      "issues": [
+        57,
+        58,
+        61,
+        62,
+        100
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:114",
+      "witnesses": [
+        "home_service"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "L05/L06/N02/R01",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ44": {
+      "title": "每栋楼／道路／区域都能选并用Agent调整",
+      "criterion": "精确typed引用与版本、可调整字段／许可／工程不可任意set",
+      "issues": [
+        45,
+        49,
+        25
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:115",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G01/G03/G06",
+      "ui_boundary": "纳入稳定对象ID/查询/受限调整；单楼路段区域点击选取UI延期。"
+    },
+    "REQ45": {
+      "title": "以后语音指令",
+      "criterion": "转写／指代／歧义／隐私／打断／授权，语音不新增权限",
+      "issues": [
+        48,
+        47,
+        45
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:116",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G06/G07",
+      "ui_boundary": "纳入ASR/转写/风险/隐私/取消后端；录音按钮和转写编辑控件延期。"
+    },
+    "REQ46": {
+      "title": "所有需求统一待办进度，可加速",
+      "criterion": "每请求回执、责任／阻断／阶段／ETA条件；不以工程%代程序完成",
+      "issues": [
+        35,
+        49,
+        50,
+        101
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:117",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "G03/G06/G07/W50",
+      "ui_boundary": "纳入统一待办/程序状态/ETA和推进控制；进度面板延期。"
+    },
+    "REQ47": {
+      "title": "公交站、火车／电车站、货运铁路",
+      "criterion": "设施＋线路／班次／车辆／换乘／运营与联运，不仅目录",
+      "issues": [
+        79,
+        80,
+        81,
+        73
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:118",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T03—05",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ48": {
+      "title": "摆渡码头、港口",
+      "criterion": "客货水运与两端泊位／航道／船队／接驳／企业全链",
+      "issues": [
+        82,
+        72
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:119",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T06",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ49": {
+      "title": "小中大三种机场",
+      "criterion": "三档具体组合／兼容／瓶颈／资本／噪声／地面能力，不三档万能倍率",
+      "issues": [
+        83,
+        84,
+        31
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:120",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T07",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ50": {
+      "title": "独立立体停车建筑",
+      "criterion": "坡道／机械不同机制、保管／取车／收费／安全和车辆存量完整",
+      "issues": [
+        78,
+        77,
+        32
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:121",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "T02",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ51": {
+      "title": "完整产品四视角与逐条跟踪，不用23/90证明",
+      "criterion": "四视角全域检查＋逐需求证据，不将总体能力用实施延期关闭",
+      "issues": [
+        23,
+        115
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:122",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "本矩阵／R04",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ52": {
+      "title": "所有能力达到统一九项深度",
+      "criterion": "需求、主体、资源、钱、交通环境、程序、失败、观察、预算均可定位",
+      "issues": [
+        23,
+        31,
+        115
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:123",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "本文第1节／全部能力卡",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ53": {
+      "title": "总体设计与分版本分离",
+      "criterion": "主要机制先明确，再给阶段依赖／可玩闭环与独立验收",
+      "issues": [
+        23,
+        116,
+        109
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:124",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R04／PRODUCT_BLUEPRINT",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ54": {
+      "title": "每扩功能都查聚合与增量预算",
+      "criterion": "同时存在联合数量和增量表，满额保留义务、降速不漏算",
+      "issues": [
+        104,
+        109,
+        110
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:125",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R02/R03／全部能力",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ55": {
+      "title": "两种独立检查：漏整块与协同",
+      "criterion": "独立覆盖检查与跨系统协同检查分开证据，不以轮次作为完成",
+      "issues": [
+        23,
+        115,
+        111
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:126",
+      "witnesses": [
+        "persistence"
+      ],
+      "full_contract": "not_verified",
+      "mapping": "R04",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ56": {
+      "title": "GitHub TekesApps公开MIT、文档提交tag递增",
+      "criterion": "当前仓库／许可证及每次发布main+附注tag一致；不属于游戏功能",
+      "issues": [
+        116
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:127",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "AGENTS／LICENSE／Git远端",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ57": {
+      "title": "城市发展年龄独立，邻城快照＋实际交互增量",
+      "criterion": "本地发展不补跑，合同／在途／债务用交互钟，水位／恢复不重复入账",
+      "issues": [
+        16,
+        100,
+        107
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:129",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R01/R02/R54",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ58": {
+      "title": "同存档全城市市场与迁移，近远有别",
+      "criterion": "远端可发现，近端距离成本通常更低；实际路线／瓶颈／费用时间共同准入",
+      "issues": [
+        100,
+        69,
+        73,
+        71
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:130",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "E05/L06/T01—07/R54",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ59": {
+      "title": "预测2000实迁1998可接受统计误差",
+      "criterion": "缺额容差事先约定且可观察；源／在途／目的实际人口守恒，具名权益不近似",
+      "issues": [
+        52,
+        62,
+        100,
+        103
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:131",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "L01/L06/R54",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ60": {
+      "title": "在基本物理规则上尽量模拟现实",
+      "criterion": "米制网络与设备／源投入／转换效率限制实际供给；范围示例不冒充物理定律，近似披露",
+      "issues": [
+        65,
+        85,
+        96,
+        89,
+        73,
+        115
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:132",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "U01—05/T01—07/N01—03/R54",
+      "ui_boundary": "本条非UI语义全部纳入；展示只通过只读数据接口留给未来UI。"
+    },
+    "REQ61": {
+      "title": "空间数据适合wgpu，macOS Metal、后续Windows DX12",
+      "criterion": "CPU厘米权威与GPU分块SoA／显式对齐分开；布局与误差可检，后端实际编译／读回与Windows验收另测",
+      "issues": [
+        19,
+        105,
+        106,
+        25,
+        116
+      ],
+      "blueprint": "docs/product-coverage-and-requirements.md:134",
+      "witnesses": [],
+      "full_contract": "not_verified",
+      "mapping": "R02/R03/G01/T07",
+      "ui_boundary": "纳入CPU/GPU布局/能力/回退与后端验证；渲染及窗口适配不在本轮。"
+    }
+  },
+  "jprod_targets": {
+    "maps": 8,
+    "households": 22800,
+    "housing": 24000,
+    "population": 57000,
+    "visitors": 1000,
+    "operators": 2500,
+    "entities": 1980,
+    "labor": 31200,
+    "accounts": 40000,
+    "inventory": 110000,
+    "obligations": 180000,
+    "equity_links": 12000,
+    "meter": 160000,
+    "general_contracts": 3000,
+    "od": 14800,
+    "path_refs": 900000,
+    "cargo_batches": 8500,
+    "passenger_batches": 40000,
+    "bus_train_vehicles": 2000,
+    "ship_aircraft_vehicles": 500,
+    "car_vehicles": 30000,
+    "matters": 120,
+    "team_members": 32,
+    "analysis_tasks": 32,
+    "models": 1,
+    "preview": 1
+  },
+  "combinations": [
+    {
+      "name": "停车换乘",
+      "partial": null,
+      "missing": "车辆和车位保管、步行接驳、换乘上下客与收费原票",
+      "issues": [
+        73,
+        75,
+        77,
+        78,
+        79
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "客货联运",
+      "partial": "日道路货运原票",
+      "missing": "客货共线、站场装卸、多段交接和返运原票",
+      "issues": [
+        72,
+        73,
+        74,
+        81
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "访客返程",
+      "partial": null,
+      "missing": "外来访客身份、到店付费、住宿周转与返程原票",
+      "issues": [
+        69,
+        70,
+        73
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "共用设备",
+      "partial": "原项目7设备停机、付薪保养、两次复位",
+      "missing": "不同使用方同时申请同一设备、排队或拒绝、费用与退出",
+      "issues": [
+        32,
+        33,
+        118
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "能源水质废物",
+      "partial": "发电出口和日用能",
+      "missing": "处理同批原水、水质变化和污泥废物接收终点",
+      "issues": [
+        85,
+        92,
+        94,
+        133
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "法律税费",
+      "partial": "第61日资产费用事件和税游标引用同一日结原票",
+      "missing": "法源、通知、救济和执行与税费同根",
+      "issues": [
+        38,
+        40,
+        42,
+        43
+      ],
+      "full_contract": "blocked"
+    },
+    {
+      "name": "同窗误差与保存",
+      "partial": "已验证的连续档原票、引擎和历史同源中断对照",
+      "missing": "同窗口精细参考、预定误差判据及资源预算与保存联验",
+      "issues": [
+        107,
+        109,
+        110,
+        114
+      ],
+      "full_contract": "blocked"
+    }
+  ]
+}

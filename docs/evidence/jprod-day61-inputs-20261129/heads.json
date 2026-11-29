@@ -1,0 +1,1072 @@
+{
+  "on-time": {
+    "root_sha256": "bff7039b31ee847ae9170c7cd913243f4e7d564000e25277221e8affb5da7f81",
+    "checkpoint_sha256": "56940fb3530018ca0fefd9fc7a62417e6b4e6b40812dfddb0cd971e8089e1d8f",
+    "genesis_sha256": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+    "sequence": 1588,
+    "clock": {
+      "target": null,
+      "at": 5270400,
+      "last_complete": 5270400,
+      "phase": null,
+      "lane": 0,
+      "cursor": 0,
+      "serial": 1481,
+      "page_sources": 0,
+      "page_paid": 0
+    },
+    "housing_units": [
+      {
+        "unit_id": 71,
+        "building_id": 70,
+        "owner_account": 1,
+        "household_id": 7,
+        "lease_id": 901,
+        "arrears_ref": 0,
+        "clause_version": 1,
+        "billing_anchor": 1,
+        "rent_per_cycle": 1000,
+        "deposit_held": 0,
+        "last_accounted_at": 5097600,
+        "next_due_at": 7776000
+      }
+    ],
+    "venues": [
+      {
+        "venue_id": 1591,
+        "resource_id": 1592,
+        "aliases": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "owner": 7,
+        "operator": 7,
+        "purpose": 159,
+        "permit_version": 1
+      }
+    ],
+    "employment": [
+      {
+        "id": 22,
+        "version": 2,
+        "device_id": 7,
+        "role": "ElectricalMaintenance",
+        "members": {
+          "start": 0,
+          "end": 4
+        },
+        "employer_account": 7,
+        "employee_account": 2,
+        "venue_use_id": 1591,
+        "hourly_cents_per_member": 2000,
+        "start": 2653200,
+        "end": 2664000
+      },
+      null,
+      null,
+      null
+    ],
+    "effective_shift_end": 5256000,
+    "record": {
+      "ordinal": 14,
+      "operation_id": 22001574,
+      "occurred_at": 5249160
+    },
+    "work_phase": "Stopped",
+    "police_routes": [
+      {
+        "household": 7,
+        "target_entrance": 102,
+        "fee_payer": 2,
+        "fee_payee": 3,
+        "out": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "back": [
+          3,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "police_crews": [
+      {
+        "crew": 1,
+        "station_entrance": 101,
+        "driver": 0,
+        "energy_stock": 3002,
+        "water_stock": 3003,
+        "police_utility_water_stock": 3003,
+        "employer": 3,
+        "wages": [
+          {
+            "member": 0,
+            "account": 2,
+            "cents_per_hour": 1200,
+            "valid_from": 0,
+            "valid_until": 100000
+          },
+          {
+            "member": 1,
+            "account": 2,
+            "cents_per_hour": 1200,
+            "valid_from": 0,
+            "valid_until": 100000
+          },
+          null,
+          null
+        ]
+      }
+    ],
+    "police_entrances": [
+      {
+        "id": 101,
+        "owner": 3,
+        "node": 1,
+        "mode_mask": 2,
+        "authorized": true
+      },
+      {
+        "id": 102,
+        "owner": 1,
+        "node": 3,
+        "mode_mask": 2,
+        "authorized": true
+      }
+    ],
+    "police_edge_state": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "market_hash": "8090d05932314bad9d4c5554f86682daa9ec97d1973032ad0c4fb8789868b617",
+    "quote": [
+      {
+        "quote_id": 1,
+        "shop": 1,
+        "household_group": 7,
+        "good": 1,
+        "reachable": true,
+        "route_source": 77,
+        "freight_account": 1,
+        "utility_account": 1,
+        "available_capacity": 1000,
+        "freight_per_q": 0,
+        "utility_surcharge_per_q": 0
+      }
+    ],
+    "market_entrances": [
+      {
+        "id": 11,
+        "owner": 2,
+        "node": 1,
+        "mode_mask": 1,
+        "authorized": true
+      },
+      {
+        "id": 12,
+        "owner": 7,
+        "node": 3,
+        "mode_mask": 1,
+        "authorized": true
+      }
+    ],
+    "market_demand": [
+      {
+        "source_id": 101,
+        "origin_entrance": 11,
+        "destination_entrance": 12,
+        "mode": 1,
+        "people": 4
+      },
+      {
+        "source_id": 102,
+        "origin_entrance": 12,
+        "destination_entrance": 11,
+        "mode": 1,
+        "people": 4
+      }
+    ],
+    "market_partitions": [
+      {
+        "quote_id": 1,
+        "outbound_source": 101,
+        "return_source": 102,
+        "trip_count": 4,
+        "goods_per_trip": 25
+      }
+    ],
+    "road_policy": "repeat_fixed_daily_demand",
+    "market_day": {
+      "day": 61,
+      "operation_id": 21030061,
+      "reference_need": 100,
+      "market_demand": 0,
+      "actual_sales": 0,
+      "unmet_market_demand": 0,
+      "produced": 0,
+      "waste": 0,
+      "goods_payments": 0,
+      "freight": 0,
+      "utilities": 0,
+      "disposal": 0,
+      "labor_basis": 0,
+      "wages_accrued": 0,
+      "idle_labor_expense": 0
+    },
+    "market_proof": {
+      "schema": 1,
+      "world_id": 1,
+      "branch_id": 1,
+      "profile_id": 1,
+      "allocation_profile_sha256": [
+        128,
+        144,
+        208,
+        89,
+        50,
+        49,
+        75,
+        173,
+        157,
+        76,
+        85,
+        84,
+        248,
+        102,
+        130,
+        218,
+        169,
+        236,
+        151,
+        209,
+        151,
+        48,
+        50,
+        173,
+        12,
+        79,
+        184,
+        120,
+        152,
+        104,
+        182,
+        23
+      ],
+      "service_day": 61,
+      "period_seconds": 86400,
+      "generation": 61,
+      "opening": {
+        "revision": 1,
+        "nodes": [
+          {
+            "id": 1,
+            "city_id": 1
+          },
+          {
+            "id": 2,
+            "city_id": 1
+          },
+          {
+            "id": 3,
+            "city_id": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": 21,
+            "from": 1,
+            "to": 2,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 30,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 22,
+            "from": 2,
+            "to": 1,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 30,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 23,
+            "from": 3,
+            "to": 2,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 41,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 24,
+            "from": 2,
+            "to": 3,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 41,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          }
+        ],
+        "entrances": [
+          {
+            "id": 11,
+            "owner": 2,
+            "node": 1,
+            "mode_mask": 1,
+            "authorized": true
+          },
+          {
+            "id": 12,
+            "owner": 7,
+            "node": 3,
+            "mode_mask": 1,
+            "authorized": true
+          }
+        ],
+        "demands": [
+          {
+            "source_id": 101,
+            "origin_entrance": 11,
+            "destination_entrance": 12,
+            "mode": 1,
+            "people": 4
+          },
+          {
+            "source_id": 102,
+            "origin_entrance": 12,
+            "destination_entrance": 11,
+            "mode": 1,
+            "people": 4
+          }
+        ]
+      },
+      "assignment": {
+        "network_revision": 1,
+        "input_fingerprint": [
+          25,
+          40,
+          181,
+          82,
+          195,
+          22,
+          5,
+          117,
+          89,
+          254,
+          229,
+          234,
+          114,
+          141,
+          182,
+          9,
+          215,
+          204,
+          236,
+          91,
+          188,
+          100,
+          112,
+          241,
+          108,
+          172,
+          16,
+          3,
+          50,
+          25,
+          55,
+          197
+        ],
+        "edge_flows": [
+          {
+            "edge_id": 21,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 34
+          },
+          {
+            "edge_id": 22,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 34
+          },
+          {
+            "edge_id": 23,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 47
+          },
+          {
+            "edge_id": 24,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 47
+          }
+        ],
+        "unserved": [],
+        "boundary_flows": [],
+        "demand_outcomes": [
+          {
+            "source_id": 101,
+            "requested_people": 4,
+            "served_people": 4,
+            "unserved_people": 0,
+            "mean_travel_seconds": 81
+          },
+          {
+            "source_id": 102,
+            "requested_people": 4,
+            "served_people": 4,
+            "unserved_people": 0,
+            "mean_travel_seconds": 81
+          }
+        ],
+        "path_receipts": [
+          {
+            "source_id": 101,
+            "people": 4,
+            "edge_ids": [
+              21,
+              24
+            ]
+          },
+          {
+            "source_id": 102,
+            "people": 4,
+            "edge_ids": [
+              23,
+              22
+            ]
+          }
+        ],
+        "requested_people": 8,
+        "served_people": 8,
+        "unserved_people": 0,
+        "routing_steps": 2
+      },
+      "partitions": [
+        {
+          "quote_id": 1,
+          "outbound_source": 101,
+          "return_source": 102,
+          "trip_count": 4,
+          "goods_per_trip": 25
+        }
+      ],
+      "fee_policy": {
+        "provider_account": 1,
+        "cents_per_travel_second": 1
+      }
+    },
+    "catalog": null,
+    "permissions": null
+  },
+  "late": {
+    "root_sha256": "fb1a98b2536c9da687421e6fa4fc2d52db96eb5c09a16ce1550ced2659094465",
+    "checkpoint_sha256": "495a95ab36314a142096a0bc32bea6624adf219bca9f7c98ee212605a730a1d3",
+    "genesis_sha256": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+    "sequence": 1588,
+    "clock": {
+      "target": null,
+      "at": 5270400,
+      "last_complete": 5270400,
+      "phase": null,
+      "lane": 0,
+      "cursor": 0,
+      "serial": 1483,
+      "page_sources": 0,
+      "page_paid": 0
+    },
+    "housing_units": [
+      {
+        "unit_id": 71,
+        "building_id": 70,
+        "owner_account": 1,
+        "household_id": 7,
+        "lease_id": 901,
+        "arrears_ref": 0,
+        "clause_version": 1,
+        "billing_anchor": 1,
+        "rent_per_cycle": 1000,
+        "deposit_held": 0,
+        "last_accounted_at": 5097600,
+        "next_due_at": 7776000
+      }
+    ],
+    "venues": [
+      {
+        "venue_id": 1591,
+        "resource_id": 1592,
+        "aliases": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "owner": 7,
+        "operator": 7,
+        "purpose": 159,
+        "permit_version": 1
+      }
+    ],
+    "employment": [
+      {
+        "id": 22,
+        "version": 2,
+        "device_id": 7,
+        "role": "ElectricalMaintenance",
+        "members": {
+          "start": 0,
+          "end": 4
+        },
+        "employer_account": 7,
+        "employee_account": 2,
+        "venue_use_id": 1591,
+        "hourly_cents_per_member": 2000,
+        "start": 2653200,
+        "end": 2664000
+      },
+      null,
+      null,
+      null
+    ],
+    "effective_shift_end": 5256000,
+    "record": {
+      "ordinal": 14,
+      "operation_id": 22001574,
+      "occurred_at": 5249160
+    },
+    "work_phase": "Stopped",
+    "police_routes": [
+      {
+        "household": 7,
+        "target_entrance": 102,
+        "fee_payer": 2,
+        "fee_payee": 3,
+        "out": [
+          1,
+          2,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "back": [
+          3,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "police_crews": [
+      {
+        "crew": 1,
+        "station_entrance": 101,
+        "driver": 0,
+        "energy_stock": 3002,
+        "water_stock": 3003,
+        "police_utility_water_stock": 3003,
+        "employer": 3,
+        "wages": [
+          {
+            "member": 0,
+            "account": 2,
+            "cents_per_hour": 1200,
+            "valid_from": 0,
+            "valid_until": 100000
+          },
+          {
+            "member": 1,
+            "account": 2,
+            "cents_per_hour": 1200,
+            "valid_from": 0,
+            "valid_until": 100000
+          },
+          null,
+          null
+        ]
+      }
+    ],
+    "police_entrances": [
+      {
+        "id": 101,
+        "owner": 3,
+        "node": 1,
+        "mode_mask": 2,
+        "authorized": true
+      },
+      {
+        "id": 102,
+        "owner": 1,
+        "node": 3,
+        "mode_mask": 2,
+        "authorized": true
+      }
+    ],
+    "police_edge_state": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "market_hash": "8090d05932314bad9d4c5554f86682daa9ec97d1973032ad0c4fb8789868b617",
+    "quote": [
+      {
+        "quote_id": 1,
+        "shop": 1,
+        "household_group": 7,
+        "good": 1,
+        "reachable": true,
+        "route_source": 77,
+        "freight_account": 1,
+        "utility_account": 1,
+        "available_capacity": 1000,
+        "freight_per_q": 0,
+        "utility_surcharge_per_q": 0
+      }
+    ],
+    "market_entrances": [
+      {
+        "id": 11,
+        "owner": 2,
+        "node": 1,
+        "mode_mask": 1,
+        "authorized": true
+      },
+      {
+        "id": 12,
+        "owner": 7,
+        "node": 3,
+        "mode_mask": 1,
+        "authorized": true
+      }
+    ],
+    "market_demand": [
+      {
+        "source_id": 101,
+        "origin_entrance": 11,
+        "destination_entrance": 12,
+        "mode": 1,
+        "people": 4
+      },
+      {
+        "source_id": 102,
+        "origin_entrance": 12,
+        "destination_entrance": 11,
+        "mode": 1,
+        "people": 4
+      }
+    ],
+    "market_partitions": [
+      {
+        "quote_id": 1,
+        "outbound_source": 101,
+        "return_source": 102,
+        "trip_count": 4,
+        "goods_per_trip": 25
+      }
+    ],
+    "road_policy": "repeat_fixed_daily_demand",
+    "market_day": {
+      "day": 61,
+      "operation_id": 21030061,
+      "reference_need": 100,
+      "market_demand": 0,
+      "actual_sales": 0,
+      "unmet_market_demand": 0,
+      "produced": 0,
+      "waste": 0,
+      "goods_payments": 0,
+      "freight": 0,
+      "utilities": 0,
+      "disposal": 0,
+      "labor_basis": 0,
+      "wages_accrued": 0,
+      "idle_labor_expense": 0
+    },
+    "market_proof": {
+      "schema": 1,
+      "world_id": 1,
+      "branch_id": 1,
+      "profile_id": 1,
+      "allocation_profile_sha256": [
+        128,
+        144,
+        208,
+        89,
+        50,
+        49,
+        75,
+        173,
+        157,
+        76,
+        85,
+        84,
+        248,
+        102,
+        130,
+        218,
+        169,
+        236,
+        151,
+        209,
+        151,
+        48,
+        50,
+        173,
+        12,
+        79,
+        184,
+        120,
+        152,
+        104,
+        182,
+        23
+      ],
+      "service_day": 61,
+      "period_seconds": 86400,
+      "generation": 61,
+      "opening": {
+        "revision": 1,
+        "nodes": [
+          {
+            "id": 1,
+            "city_id": 1
+          },
+          {
+            "id": 2,
+            "city_id": 1
+          },
+          {
+            "id": 3,
+            "city_id": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": 21,
+            "from": 1,
+            "to": 2,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 30,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 22,
+            "from": 2,
+            "to": 1,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 30,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 23,
+            "from": 3,
+            "to": 2,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 41,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          },
+          {
+            "id": 24,
+            "from": 2,
+            "to": 3,
+            "city_from": 1,
+            "city_to": 1,
+            "free_flow_seconds": 41,
+            "capacity_people": 4,
+            "mode_mask": 1,
+            "open": true,
+            "boundary_source": null
+          }
+        ],
+        "entrances": [
+          {
+            "id": 11,
+            "owner": 2,
+            "node": 1,
+            "mode_mask": 1,
+            "authorized": true
+          },
+          {
+            "id": 12,
+            "owner": 7,
+            "node": 3,
+            "mode_mask": 1,
+            "authorized": true
+          }
+        ],
+        "demands": [
+          {
+            "source_id": 101,
+            "origin_entrance": 11,
+            "destination_entrance": 12,
+            "mode": 1,
+            "people": 4
+          },
+          {
+            "source_id": 102,
+            "origin_entrance": 12,
+            "destination_entrance": 11,
+            "mode": 1,
+            "people": 4
+          }
+        ]
+      },
+      "assignment": {
+        "network_revision": 1,
+        "input_fingerprint": [
+          25,
+          40,
+          181,
+          82,
+          195,
+          22,
+          5,
+          117,
+          89,
+          254,
+          229,
+          234,
+          114,
+          141,
+          182,
+          9,
+          215,
+          204,
+          236,
+          91,
+          188,
+          100,
+          112,
+          241,
+          108,
+          172,
+          16,
+          3,
+          50,
+          25,
+          55,
+          197
+        ],
+        "edge_flows": [
+          {
+            "edge_id": 21,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 34
+          },
+          {
+            "edge_id": 22,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 34
+          },
+          {
+            "edge_id": 23,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 47
+          },
+          {
+            "edge_id": 24,
+            "people": 4,
+            "capacity_people": 4,
+            "cost_seconds": 47
+          }
+        ],
+        "unserved": [],
+        "boundary_flows": [],
+        "demand_outcomes": [
+          {
+            "source_id": 101,
+            "requested_people": 4,
+            "served_people": 4,
+            "unserved_people": 0,
+            "mean_travel_seconds": 81
+          },
+          {
+            "source_id": 102,
+            "requested_people": 4,
+            "served_people": 4,
+            "unserved_people": 0,
+            "mean_travel_seconds": 81
+          }
+        ],
+        "path_receipts": [
+          {
+            "source_id": 101,
+            "people": 4,
+            "edge_ids": [
+              21,
+              24
+            ]
+          },
+          {
+            "source_id": 102,
+            "people": 4,
+            "edge_ids": [
+              23,
+              22
+            ]
+          }
+        ],
+        "requested_people": 8,
+        "served_people": 8,
+        "unserved_people": 0,
+        "routing_steps": 2
+      },
+      "partitions": [
+        {
+          "quote_id": 1,
+          "outbound_source": 101,
+          "return_source": 102,
+          "trip_count": 4,
+          "goods_per_trip": 25
+        }
+      ],
+      "fee_policy": {
+        "provider_account": 1,
+        "cents_per_travel_second": 1
+      }
+    },
+    "catalog": null,
+    "permissions": null
+  }
+}
