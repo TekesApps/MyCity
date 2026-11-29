@@ -18,7 +18,10 @@ pub struct Opening {pub authority_version:u32,pub work:w::Opening,
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
 #[serde(tag="kind",rename_all="snake_case",deny_unknown_fields)]
-pub enum Command { Begin{contract_id:u64}, Stop{contract_id:u64}, Pay{contract_id:u64,cents:u64}, Suspend{contract_id:u64}, Resume{contract_id:u64,use_id:u64}, Restore{contract_id:u64} }
+pub enum Command {
+    OrderServiceMaterial{contract_id:u64,source_stock:u32,quote_sha256:[u8;32]},
+    ReceiveServiceMaterial{contract_id:u64,order_operation:u64},
+    ConfirmElectricalCrew{contract_id:u64,members:crate::member_qualification::MemberRange,result:crate::course_completion::GroupResult}, Begin{contract_id:u64}, Stop{contract_id:u64}, Pay{contract_id:u64,cents:u64}, Suspend{contract_id:u64}, Resume{contract_id:u64,use_id:u64}, Restore{contract_id:u64} }
 #[derive(Clone,Debug,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct Runtime { version:u32, pub(crate) state:w::Runtime, begin_revisions:[Option<u64>;4], runs:[Option<StartedRun>;4], income_window_anchor:Option<IncomeWindowAnchor>,
@@ -160,8 +163,12 @@ pub(crate) fn wage_contracts(r:Option<&Runtime>,account:u32,start:u64,end:u64,no
     let Some(r)=r else{return Ok((0,0,false));};if !r.ready||![AUTHORITY_VERSION,MAINTENANCE_AUTHORITY_VERSION].contains(&r.version){return Err(TxError::InvalidOperation);}
     let mut qualifying=0u16;let mut active=0u16;let mut arrears=false;
     for c in r.state.opening().contracts.iter().flatten(){if c.employee_account!=account{continue;}let(_,a)=contract(r,c.id)?;if a.phase==w::Phase::Pending{continue;}
-        let through=if a.phase==w::Phase::Stopped{a.settled}else{c.end};if a.started<end&&through>start{qualifying=qualifying.checked_add(1).ok_or(TxError::Overflow)?;}
-        if a.phase==w::Phase::Active&&c.end>now{active=active.checked_add(1).ok_or(TxError::Overflow)?;}arrears|=a.earned>a.paid;
+        let through=if a.phase==w::Phase::Stopped{a.settled}else{r.state.work_end(*c)};let renewed=r.maintenance.as_deref().and_then(|m|m.repair.as_deref()).and_then(|p|p.shift)
+            .and_then(|s| a.last_resume.filter(|resume|resume.source.occurred_at>=s.starts).map(|_|s));
+        let first_end=if let Some(s)=renewed {a.last_resume.filter(|v|v.previous_stop.occurred_at<s.starts)
+            .map_or(c.end,|v|v.previous_stop.occurred_at).min(c.end)}else{through};
+        if (a.started<end && first_end>start) || renewed.is_some_and(|s|s.starts<end && through>start){qualifying=qualifying.checked_add(1).ok_or(TxError::Overflow)?;}
+        if a.phase==w::Phase::Active&&r.state.work_end(*c)>now{active=active.checked_add(1).ok_or(TxError::Overflow)?;}arrears|=a.earned>a.paid;
     }Ok((qualifying,active,arrears))
 }
 fn window_hash(r:&Runtime,window:&crate::housing_income::PaidWageWindow)->Result<[u8;32],TxError>{digest(&("original-household-paid-window-v2",r.version,r.state.opening().binding,window))}
@@ -221,11 +228,7 @@ fn repair_venue(
         .iter()
         .find(|o| o.use_id == c.venue_use_id)
         .ok_or(TxError::Lease)?;
-    let actual = venue
-        .opening
-        .offers
-        .iter()
-        .find(|o| o.use_id == use_id)
+    let actual = venue.offer(world, use_id)
         .ok_or(TxError::Lease)?;
     if actual.venue_id != original.venue_id
         || actual.partition != original.partition
@@ -237,13 +240,13 @@ fn repair_venue(
     }
     c.venue_use_id = use_id;
     c.start = from;
-    c.end = c.end.min(actual.window.end);
+    c.end = world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?.state.work_end(c).min(actual.window.end);
     registered_venue(world, c)?;
     Ok(c)
 }
 fn registered_venue(world:&World,c:w::Contract)->Result<(),TxError>{
     let v=world.venue.as_deref().ok_or(TxError::InvalidOperation)?;
-    let o=v.opening.offers.iter().find(|o|o.use_id==c.venue_use_id).ok_or(TxError::InvalidOperation)?;
+    let o=v.offer(world,c.venue_use_id).ok_or(TxError::InvalidOperation)?;
     let d=v.opening.venues.iter().find(|d|d.venue_id==o.venue_id).ok_or(TxError::InvalidOperation)?;
     if o.operator!=c.employer_account||d.operator!=c.employer_account||o.partition.member_range_start!=c.members.start||o.partition.member_range_end!=c.members.end
         ||o.window.start>c.start||o.window.end<c.end||u64::from(o.population.staff)!=c.members.end-c.members.start
@@ -273,14 +276,18 @@ fn provider<'a>(world:&'a World,c:w::Contract,proposed:Option<&'a crate::continu
     Ok(s)
 }
 fn qualified(world:&World,c:w::Contract,at:u64)->Result<q::JobCheck,TxError>{
+    if let Some(shift)=world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref())
+        .filter(|m| m.opening.contract_id == c.id && m.is_suspended())
+        .and_then(|m|m.repair.as_deref()).and_then(|p|p.shift) {
+        return q::check_service_job(world,at,c,shift);
+    }
     q::check_job_at_boundary(world,at,q::JobRequirements{members:c.members,minimum_background:None,minimum_skill:None,required_base_mask:c.role.required_base().bit(),required_endorsement_mask:0})
 }
 fn covered(s:&crate::continuous_supply::Runtime,device:u64,from:u64,until:u64)->Result<u64,TxError>{s.work_covered(device,from,until)}
-fn initial_funding(c:w::Contract,r:w::Record)->Result<u64,TxError>{let mut terms=c;terms.start=r.started.checked_add(r.idle_seconds).ok_or(TxError::Overflow)?;terms.maximum_earned_cents().map_err(rule)}
 pub(crate) fn required_protection(r:Option<&Runtime>,account:u32)->Result<Money,TxError>{
     let Some(r)=r else{return Ok(Money::ZERO);};let mut n=0u64;
     for c in r.state.opening().contracts.iter().flatten(){let(_,a)=contract(r,c.id)?;if c.employer_account!=account{continue;}
-        let v=match a.phase{w::Phase::Pending=>0,w::Phase::Active=>initial_funding(*c,a)?.checked_sub(a.paid).ok_or(TxError::Protection)?,w::Phase::Stopped=>a.due()};n=n.checked_add(v).ok_or(TxError::Overflow)?;
+        let v=match a.phase{w::Phase::Pending=>0,w::Phase::Active=>a.protected_wage(*c,r.state.work_end(*c)).map_err(rule)?,w::Phase::Stopped=>a.due()};n=n.checked_add(v).ok_or(TxError::Overflow)?;
     }money(n)
 }
 pub(crate) fn initialize(input:Opening,world:&World)->Result<Box<Runtime>,String>{
@@ -326,6 +333,9 @@ pub(crate) fn validate(world:&World,r:Option<&Runtime>,l:Option<&m::Ledger>,time
             let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
             m.validate(world,capital,tick(timeline))?;
             if r.runs.iter().any(Option::is_some) {return Err(TxError::InvalidOperation);}
+            crate::maintenance_authority::material::view(m)?;
+            let shift=m.repair.as_deref().and_then(|p|p.shift);
+            if r.state.work_end(*c)!=shift.map_or(c.end,|s|s.ends) {return Err(TxError::InvalidOperation);}
             if let Some(repair)=m.repair.as_deref() {
                 repair.validate(m.snapshot.as_ref().ok_or(TxError::InvalidOperation)?,m.opening.component,&a)?;
                 if a.phase==w::Phase::Active {
@@ -391,12 +401,32 @@ pub(crate) fn validate(world:&World,r:Option<&Runtime>,l:Option<&m::Ledger>,time
 pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,command:Command,op:u64,funds:&mut impl Funds)->Result<Candidate,TxError>{
     let base=world.facility_work.as_deref().ok_or(TxError::InvalidOperation)?;if !base.ready{return Err(TxError::InvalidOperation);}
     let at=crate::education_authority::completed(timeline)?;
-    let id=match command{Command::Begin{contract_id}|Command::Stop{contract_id}|Command::Pay{contract_id,..}|Command::Suspend{contract_id}|Command::Restore{contract_id}|Command::Resume{contract_id,..}=>contract_id};
+    let id=match command{Command::OrderServiceMaterial{contract_id,..}|Command::ReceiveServiceMaterial{contract_id,..}|Command::ConfirmElectricalCrew{contract_id,..}|Command::Begin{contract_id}|Command::Stop{contract_id}|Command::Pay{contract_id,..}|Command::Suspend{contract_id}|Command::Restore{contract_id}|Command::Resume{contract_id,..}=>contract_id};
     let(c,a)=contract(base,id)?;
     if !matches!(caller,Caller::System)&&!matches!(caller,Caller::Account(id)if id==c.employer_account||matches!(command,Command::Stop{..})&&id==c.employee_account){return Err(TxError::Unauthorized);}
-    if matches!(command,Command::Begin{..}|Command::Resume{..})&&!matches!(caller,Caller::System){return Err(TxError::Unauthorized);}
+    if matches!(command,Command::ConfirmElectricalCrew{..}|Command::Begin{..}|Command::Resume{..})&&!matches!(caller,Caller::System){return Err(TxError::Unauthorized);}
     let mut r=Box::new(base.clone());let mut l=world.member_activity.clone().ok_or(TxError::InvalidOperation)?;
     match command {
+        Command::ConfirmElectricalCrew{members,result,..} => {
+            let m = r.maintenance.as_deref_mut().ok_or(TxError::InvalidOperation)?;
+            let s = m.snapshot.as_ref().ok_or(TxError::InvalidOperation)?;
+            let order = crate::maintenance_authority::repair::next_order(s)?.ok_or(TxError::InvalidOperation)?;
+            let v = world.venue.as_deref().ok_or(TxError::Lease)?;
+            if m.opening.version != crate::maintenance_authority::REPAIR_VERSION || !m.is_suspended()
+                || m.opening.contract_id != c.id || order.ordinal != 2 || at < c.end
+                || a.phase != w::Phase::Stopped || a.paid != a.earned
+                || !crate::transaction::venue_driver::shift_offers_fit(v.opening.offers.len()+1)
+                || v.opening.offers.iter().any(|o|o.use_id==op) {
+                return Err(TxError::InvalidOperation);
+            }
+            let repair = m.repair.as_deref_mut().ok_or(TxError::InvalidOperation)?;
+            if repair.shift.is_some() { return Err(TxError::InvalidOperation); }
+            let ends = at.checked_add(c.end - c.start).ok_or(TxError::Overflow)?;
+            let assessment=q::returning_electricians(world,c,a.started,members,result)?;
+            repair.shift = Some(crate::maintenance_authority::ServiceShift { operation:op, starts:at, ends, assessment });
+            r.state.renew_service_until(ends);
+            m.last_operation = op;
+        }
         Command::Begin{..}|Command::Resume{..}=>{
             let resume=matches!(command,Command::Resume{..});
             let venue_terms=if c.role==w::Role::ElectricalMaintenance {
@@ -404,6 +434,8 @@ pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,comm
                 if m.opening.version!=crate::maintenance_authority::REPAIR_VERSION || !m.is_suspended() || !m.is_due()?
                     || !world.construction.is_some_and(|p|p.operating_published)
                     || a.phase!=if resume {w::Phase::Stopped} else {w::Phase::Pending} {return Err(TxError::InvalidOperation);}
+                if at >= c.end && !m.repair.as_deref().and_then(|p|p.shift)
+                    .is_some_and(|s| s.starts <= at && at < s.ends) { return Err(TxError::Unauthorized); }
                 if !m.has_remaining_material(world)? {return Err(TxError::Stock);}
                 repair_venue(world,c,match command {Command::Resume{use_id,..}=>use_id,_=>c.venue_use_id},at)?
             }else{
@@ -413,7 +445,7 @@ pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,comm
             if r.state.opening().contracts.iter().flatten().any(|other|other.id!=id&&other.device_id==c.device_id&&contract(&r,other.id).is_ok_and(|(_,r)|r.phase==w::Phase::Active)){return Err(TxError::InvalidOperation);}
             presence(world,venue_terms,at,at,None)?;let v=world.venue.as_deref().ok_or(TxError::InvalidOperation)?;
             if !v.states.iter().any(|s|s.use_id==venue_terms.venue_use_id&&s.status==UseStatus::Actual){return Err(TxError::InvalidOperation);}
-            if timeline.is_some_and(|t|t.payroll.iter().any(|p|!world.payroll_members.as_deref().is_some_and(|r|r.registered(&p.spec))&&p.spec.payee==c.employee_account&&p.working&&p.started<c.end&&p.spec.ends_at>at)){return Err(TxError::InvalidOperation);}
+            if timeline.is_some_and(|t|t.payroll.iter().any(|p|!world.payroll_members.as_deref().is_some_and(|r|r.registered(&p.spec))&&p.spec.payee==c.employee_account&&p.working&&p.started<r.state.work_end(c)&&p.spec.ends_at>at)){return Err(TxError::InvalidOperation);}
             let q=qualified(world,c,at)?;if q.status!=q::JobStatus::Eligible{return Err(TxError::Unauthorized);}
             let event=member_source(&r,&l,op,at)?;let pc=l.prepare_begin(event,at,id,m::Kind::FacilityOperation,[Some(c.members),None]).map_err(fail)?;
             *l=pc.into_next(&l).map_err(fail)?;
@@ -433,7 +465,7 @@ pub(crate) fn prepare(world:&World,timeline:Option<&Timeline>,caller:Caller,comm
         },
         Command::Stop{..}=>close(&mut r,&mut l,c,op,at,funds)?,
         Command::Pay{cents,..}=>pay(&mut r,c,cents,op,at,funds)?,
-        Command::Suspend{..}|Command::Restore{..}=>return Err(TxError::InvalidOperation), // Root owns original Resource/Lease mutation.
+        Command::OrderServiceMaterial{..}|Command::ReceiveServiceMaterial{..}|Command::Suspend{..}|Command::Restore{..}=>return Err(TxError::InvalidOperation), // Root owns original Resource/Lease mutation.
     }
     if matches!(command,Command::Begin{..}) {let i=r.state.opening().contracts.iter().position(|c|c.is_some_and(|c|c.id==id)).ok_or(TxError::InvalidOperation)?;r.begin_revisions[i]=Some(world.revision.checked_add(1).ok_or(TxError::Overflow)?);}
     Ok(Candidate{runtime:r,ledger:l})
@@ -483,7 +515,7 @@ pub(crate) fn joint_terms(world:&World,r:Option<&Runtime>,at:u64)->Result<JointT
     Ok(JointTerms{electric:e,water:w,electric_carry:ec,water_carry:wc})
 }
 pub(crate) fn check_payroll(r:Option<&Runtime>,payee:u32,start:u64,end:u64,working:bool)->Result<(),TxError>{
-    if !working{return Ok(());}if let Some(r)=r{for c in r.state.opening().contracts.iter().flatten(){let(_,a)=contract(r,c.id)?;if a.phase==w::Phase::Active&&c.employee_account==payee&&a.started<end&&start<c.end{return Err(TxError::InvalidOperation);}}}Ok(())
+    if !working{return Ok(());}if let Some(r)=r{for c in r.state.opening().contracts.iter().flatten(){let(_,a)=contract(r,c.id)?;if a.phase==w::Phase::Active&&c.employee_account==payee&&a.last_resume.map_or(a.started,|x|x.source.occurred_at)<end&&start<r.state.work_end(*c){return Err(TxError::InvalidOperation);}}}Ok(())
 }
 pub(crate) fn can_continue(world:&World,r:&Runtime,at:u64)->Result<bool,TxError>{
     let s=world.continuous_supply.as_deref().ok_or(TxError::InvalidOperation)?;let device=u64::from(s.opening().resources[0]);let mut count=0;
@@ -605,11 +637,12 @@ pub(crate) fn settle_repair(
             return Err(TxError::InvalidOperation);
         }
         let quantity = order.material_for(elapsed)?;
-        let cost = funds.take_repair_material(
-            registration.material_stock,
-            c.employer_account,
-            quantity,
-        )?;
+        let cost=if let Some(purchase)=repair.purchase {
+            let (_,_,_,_,previous)=snapshot.maintenance_progress(registration.component).ok_or(TxError::InvalidOperation)?;
+            purchase.issued_cost(previous,quantity)?
+        } else {
+            funds.take_repair_material(registration.material_stock,c.employer_account,quantity)?
+        };
         let work = r
             .state
             .record_interval(
@@ -671,14 +704,17 @@ pub(crate) fn settle_repair(
     Ok(())
 }
 fn maintenance_hash(m:&crate::maintenance_authority::Runtime)->Result<[u8;32],TxError>{digest(&("actual-maintenance-state-v1",m))}
-pub const MAX_ANCHORS:usize=23;
+pub const MAX_ANCHORS:usize=25;
 // The maintenance opening excludes continuous production. Its original receipts use
 // three of the four production-run slots, leaving every legacy slot and index intact.
 const RESUME_ANCHOR:usize=17;
 const PRIOR_STOP:usize=18;
 const RESTORE_ANCHOR:usize=19;
+const SHIFT_ANCHOR:usize=20;
 const MAINTENANCE_ANCHOR:usize=21;
-const INCOME_ANCHOR:usize=MAX_ANCHORS-1;
+const INCOME_ANCHOR:usize=22;
+const MATERIAL_ORDER:usize=23;
+const MATERIAL_DELIVERY:usize=24;
 pub struct RestoreCheck {fingerprint:[u8;32],checked:[bool;MAX_ANCHORS]}
 fn anchors(r:&Runtime)->[Option<w::EventRef>;MAX_ANCHORS]{
     let mut out=[None;MAX_ANCHORS];
@@ -688,6 +724,13 @@ fn anchors(r:&Runtime)->[Option<w::EventRef>;MAX_ANCHORS]{
     if let Some(m)=r.maintenance.as_deref() {
         if let Some(resume)=r.state.records().iter().flatten().find_map(|a|a.last_resume) {
             out[RESUME_ANCHOR]=Some(resume.source);out[PRIOR_STOP]=Some(resume.previous_stop);
+        }
+        if let Some(order)=m.repair.as_deref().and_then(|p|p.purchase){
+            out[MATERIAL_ORDER]=Some(w::EventRef{ordinal:0,operation_id:order.ordered.operation,occurred_at:order.ordered.at});
+            out[MATERIAL_DELIVERY]=order.received.map(|x|w::EventRef{ordinal:0,operation_id:x.operation,occurred_at:x.at});
+        }
+        if let Some(s)=m.repair.as_deref().and_then(|p|p.shift) {
+            out[SHIFT_ANCHOR]=Some(w::EventRef{ordinal:0,operation_id:s.operation,occurred_at:s.starts});
         }
         if let Some(o)=m.outage.filter(|o|o.restored_at.is_some()) {
             out[RESTORE_ANCHOR]=Some(w::EventRef{ordinal:0,operation_id:o.restored_operation,occurred_at:o.restored_at.expect("restored")});
@@ -731,6 +774,36 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
         if !eligible{return Err(TxError::InvalidOperation);}
         let window=world.housing.as_deref().and_then(|h|h.paid_wages.as_deref()).ok_or(TxError::InvalidOperation)?;
         if window_hash(r,window)?!=anchor.hash{return Err(TxError::InvalidOperation);}
+    } else if matches!(index,MATERIAL_ORDER|MATERIAL_DELIVERY) {
+        let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
+        let purchase=m.repair.as_ref().and_then(|p|p.purchase).ok_or(TxError::InvalidOperation)?;
+        let q=purchase.quote;
+        let project=world.construction.as_ref().ok_or(TxError::InvalidOperation)?;
+        if q.buyer!=project.owner || q.seller!=project.contractor || q.contract!=m.opening.contract_id
+            || q.material_stock!=m.opening.material_stock || q.ordinal!=2
+            || record.facility_context().and_then(|v|v.maintenance).is_none(){return Err(TxError::InvalidOperation);}
+        let valid=match record.actions[0]{
+            Some(Action::FacilityWork{command:Command::OrderServiceMaterial{contract_id,source_stock,quote_sha256}})=>
+                index==MATERIAL_ORDER && record.actor==q.buyer && contract_id==q.contract && source_stock==q.incoming.stock
+                    && quote_sha256==q.sha256()?,
+            Some(Action::FacilityWork{command:Command::ReceiveServiceMaterial{contract_id,order_operation}})=>
+                index==MATERIAL_DELIVERY && record.actor==q.seller && contract_id==q.contract
+                    && order_operation==purchase.ordered.operation && a.occurred_at>=purchase.ordered.at,
+            _=>false,
+        };
+        if !valid{return Err(TxError::InvalidOperation);}
+    } else if index==SHIFT_ANCHOR && r.maintenance.is_some() {
+        let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
+        let shift=m.repair.as_deref().and_then(|p|p.shift).ok_or(TxError::InvalidOperation)?;
+        let (terms,row)=contract(r,m.opening.contract_id)?;
+        let Some(Action::FacilityWork{command:Command::ConfirmElectricalCrew{contract_id,members,result}})=record.actions[0]
+            else{return Err(TxError::InvalidOperation);};
+        if record.actor!=0 || contract_id!=terms.id
+            || q::returning_electricians(world,terms,row.started,members,result)?!=shift.assessment
+            || shift.ends.checked_sub(shift.starts)!=Some(terms.end-terms.start)
+            || record.facility_context().and_then(|v|v.maintenance).is_none() {
+            return Err(TxError::InvalidOperation);
+        }
     } else if index==MAINTENANCE_ANCHOR {
         let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
         if record.expected_revision.checked_add(1)!=Some(receipt.revision)
@@ -740,7 +813,10 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
             &&(record.actor==0||record.actor==owner);
         let admission=record.actor==0 && matches!(record.actions[0],Some(Action::FacilityWork{command:Command::Begin{contract_id}|Command::Resume{contract_id,..}}) if contract_id==m.opening.contract_id);
         let restore=(record.actor==0 || record.actor==owner) && matches!(record.actions[0],Some(Action::FacilityWork{command:Command::Restore{contract_id}}) if contract_id==m.opening.contract_id);
-        if !timeline&&!suspend&&!admission&&!restore{return Err(TxError::InvalidOperation);}
+        let assessment=record.actor==0 && matches!(record.actions[0],Some(Action::FacilityWork{command:Command::ConfirmElectricalCrew{contract_id,..}}) if contract_id==m.opening.contract_id);
+        let material=matches!(record.actions[0],Some(Action::FacilityWork{command:Command::OrderServiceMaterial{..}|Command::ReceiveServiceMaterial{..}}))
+            && [MATERIAL_ORDER,MATERIAL_DELIVERY].iter().any(|i|anchors(r)[*i].is_some_and(|v|v.operation_id==record.operation_id));
+        if !timeline&&!suspend&&!admission&&!restore&&!assessment&&!material{return Err(TxError::InvalidOperation);}
     } else if r.maintenance.as_deref().is_some_and(|m|m.repair.is_some()) && matches!(index,RESUME_ANCHOR|PRIOR_STOP|RESTORE_ANCHOR) {
         let m=r.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
         let repair=m.repair.as_deref().ok_or(TxError::InvalidOperation)?;

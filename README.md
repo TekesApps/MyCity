@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.237`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.238`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.238 已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。 [验收与复跑](docs/evidence/finite-city-second-service-20261129/STATUS.md)。
 
 v0.5.237 已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。 [验收与复跑](docs/evidence/finite-city-renewal-20261129/STATUS.md)。
 

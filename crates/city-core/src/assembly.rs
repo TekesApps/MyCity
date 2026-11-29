@@ -1104,7 +1104,7 @@ impl World {
         }
         if let Some(venue) = self.venue.as_deref() {
             venue.validate_population(self.scope, self.housing.as_deref().map(|h| &h.opening))?;
-            venue.validate_facts()?;
+            venue.validate_facts(self)?;
             for row in venue.opening.venues.iter() {
                 self.account_handle(row.owner)?;
                 self.account_handle(row.operator)?;

@@ -52,3 +52,30 @@ MYCITY_FINITE_SCENARIO_ROOT="$PWD/work/finite-city-acceptance" \
 ```
 
 `renew-on-time` 当日续聘并启动第三批发电。`renew-late` 先结第 32 日，再续聘，在第 36 日日结前 30 秒开机。两条命令都停在发电在制阶段。下次启动 CLI 时，`operate` 按实际到期时刻入库，逐日结至第 37 日。旧合同的工资、停工空档和原资产第一次保养均可回查。[第二周期的设计与验收范围](finite-city-second-cycle.md)
+
+### 办理第二次保养
+
+在同一城市完成 `operate` 后继续。原项目在投运后 60 日到期。此时第一周期的电气资格与现场票已到期，原工程容量由 2 降为 0。
+
+```sh
+"$bin" finite-city "$city" second-outage
+"$bin" finite-city "$city" second-start     # 当期班组尚未核准，返回 Unauthorized
+"$bin" finite-city "$city" second-crew
+"$bin" finite-city "$city" status
+```
+
+`second-crew` 记录当期四人的电气复核结果，凭新票进入原场地。查看 `second_material_short`。若为 true，此时 `second-start` 返回 Stock。用下面两条命令由公司 7 订购实际缺口、承包方 4 确认交货。订货和收货之间可以退出。若库存已足，直接进入维修。
+
+```sh
+"$bin" finite-city "$city" second-order
+"$bin" finite-city "$city" second-receive
+```
+
+```sh
+"$bin" finite-city "$city" second-start
+"$bin" finite-city "$city" status
+"$bin" finite-city "$city" second-finish
+"$bin" finite-city "$city" close-cycle
+```
+
+`second-start` 停在本次已工作 2161 秒的现场，期间巡检完成，服务仍在进行。下次冷开后 `second-finish` 完成余下 1799 秒，安全退出、支付本期实薪、恢复设备，并实际预订、占用、释放两单位容量。`close-cycle` 办理第 61 日日结。两期累计工时工资见 `labor`；在 `maintenance` 核对两次巡检与保养计数，在 `material_purchase` 核对本期采购原票、两批原料与余量。

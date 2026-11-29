@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-29",
-  "release": "v0.5.237",
+  "release": "v0.5.238",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -4036,7 +4036,7 @@
       ],
       "stage": "完成",
       "scope": "[业务子任务] 原岗位跨期续聘与第31日后的有限补产经营",
-      "remaining": "发布后回填关闭回执",
+      "remaining": "已发布及关闭",
       "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
       "implementation_tags": "v0.5.237"
     },
@@ -4055,11 +4055,11 @@
       "acceptance": [
         "正式 CLI、账目、旧档恢复及共享回归"
       ],
-      "stage": "待开发",
+      "stage": "完成",
       "scope": "[业务子任务] 原资产第二次到期保养、实际补足与恢复使用",
-      "remaining": "按 Issue 合同验收",
-      "evidence": "docs/finite-city-second-cycle.md",
-      "implementation_tags": "待验收"
+      "remaining": "发布后回填关闭回执",
+      "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
+      "implementation_tags": "v0.5.238"
     }
   ],
   "capability_edges": [
@@ -4243,11 +4243,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.237",
+    "source_baseline": "v0.5.238",
     "shared_core_in_progress": 0,
-    "independent_preparations_active": 1,
-    "note": "已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。",
-    "next": "#164 第二次保养"
+    "independent_preparations_active": 0,
+    "note": "已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。",
+    "next": "#21 两周期写入中断与逐票对照"
   },
   "historical_execution_updates": [
     {

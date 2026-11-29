@@ -254,6 +254,12 @@ impl Record {
             earned: 0, paid: 0, remainder: 0, last_interval: None, last_payment: None, stopped: None, idle_seconds:0, last_resume:None }
     }
     pub fn due(&self) -> u64 { self.earned - self.paid }
+
+    pub(crate) fn protected_wage(self, terms:Contract, end:u64)->Result<u64,Error>{
+        let remaining=end.checked_sub(self.settled).ok_or(Error::Invalid)?;
+        let (future,_)=wage(terms,remaining,self.remainder)?;
+        self.due().checked_add(future).ok_or(Error::Overflow)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -265,6 +271,8 @@ pub(crate) struct Runtime {
     last_ordinal: u64,
     last_operation_id: u64,
     last_tick: u64,
+    #[serde(default, skip_serializing_if="zero_seconds")]
+    service_shift_end: u64,
 }
 
 pub(crate) struct Candidate { expected: Runtime, next: Runtime }
@@ -316,7 +324,7 @@ impl Runtime {
             return Err(Error::UnresolvedBudget);
         }
         let records = opening.contracts.map(|c| c.map(|c| Record::pending(c.id)));
-        Ok(Self { version: 1, opening, records, last_ordinal: 0, last_operation_id: 0, last_tick: 0 })
+        Ok(Self { version: 1, opening, records, last_ordinal: 0, last_operation_id: 0, last_tick: 0, service_shift_end: 0 })
     }
     /// Opening-time wire reservation, not raw-layout evidence. Bounds compact
     /// serde_json bytes of THIS Runtime, excluding any root-owned outer wrapper.
@@ -351,7 +359,7 @@ impl Runtime {
             }),
         }));
         Ok(Self { version: 1, opening: *opening, records, last_ordinal: u64::MAX,
-            last_operation_id: u64::MAX, last_tick: u64::MAX })
+            last_operation_id: u64::MAX, last_tick: u64::MAX, service_shift_end: if opening.contracts.iter().flatten().any(|c| c.role == Role::ElectricalMaintenance) { u64::MAX } else { 0 } })
     }
     pub const fn owned_bytes() -> usize { std::mem::size_of::<Self>() }
     /// Includes complete expected + next fixed states, without heap allocations.
@@ -360,6 +368,12 @@ impl Runtime {
     /// Native compiler stack frames and serializer overlap need root measurement.
     pub const fn prepare_extra_bytes() -> usize { Self::candidate_bytes() + Self::owned_bytes() }
     pub const fn restore_bytes() -> usize { std::mem::size_of::<Self>() }
+    pub(crate) fn renew_service_until(&mut self, end: u64) { self.service_shift_end = end; }
+
+    pub(crate) fn work_end(&self, c: Contract) -> u64 {
+        if c.role == Role::ElectricalMaintenance { c.end.max(self.service_shift_end) } else { c.end }
+    }
+
     pub fn records(&self) -> &[Option<Record>; MAX_CONTRACTS] { &self.records }
     pub fn opening(&self) -> &Opening { &self.opening }
     pub fn next_ordinal(&self) -> Result<u64, Error> { self.last_ordinal.checked_add(1).ok_or(Error::Overflow) }
@@ -426,7 +440,7 @@ impl Runtime {
                 if a.contract != c { return Err(Error::Binding); }
                 let r = next.records[i].as_mut().ok_or(Error::Invalid)?;
                 if c.role != Role::ElectricalMaintenance || r.phase != Phase::Stopped { return Err(Error::State); }
-                if a.activity_id == 0 || s.occurred_at < c.start || s.occurred_at >= c.end {
+                if a.activity_id == 0 || s.occurred_at < c.start || s.occurred_at >= self.work_end(c) {
                     return Err(Error::Invalid);
                 }
                 if self.records.iter().flatten().any(|old| old.activity_id == a.activity_id) { return Err(Error::Binding); }
@@ -464,7 +478,7 @@ impl Runtime {
         }
         if r.phase != Phase::Active { return Err(Error::State); }
         if observed.from != r.settled || observed.until <= observed.from
-            || observed.until > c.end || observed.until > s.occurred_at
+            || observed.until > self.work_end(c) || observed.until > s.occurred_at
             || observed.ledger_operation_id == 0 || observed.device_operation_id == 0
             || observed.timeline_operation_id == 0 { return Err(Error::Invalid); }
         let seconds = observed.until - observed.from;
@@ -515,7 +529,7 @@ impl Runtime {
             self.validate_source(begin)?;
             check_qualification_binding(r.qualification_source.ok_or(Error::Invalid)?, begin.source(original.binding))?;
             if r.activity_id == 0 || r.started != begin.occurred_at || r.started < c.start
-                || r.started >= c.end || r.settled < r.started || r.settled > c.end
+                || r.started >= c.end || r.settled < r.started || r.settled > self.work_end(c)
                 || r.settled > self.last_tick || r.work_seconds.checked_add(r.idle_seconds) != r.settled.checked_sub(r.started)
                 || r.paid > r.earned || r.earned > MAX_CENTS || u128::from(r.remainder) >= DENOMINATOR {
                 return Err(Error::Invalid);

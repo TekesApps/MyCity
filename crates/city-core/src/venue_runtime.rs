@@ -75,6 +75,35 @@ pub(crate) struct Runtime {
     pub facts: Rows<ActivityFacts, {v::MAX_USE_STATES}>,
 }
 impl Runtime {
+    pub(crate) fn service_offer(&self, world: &crate::assembly::World) -> Option<v::UseOffer> {
+        let facility = world.facility_work.as_deref()?;
+        let maintenance = facility.maintenance.as_deref()?;
+        let shift = maintenance.repair.as_deref()?.shift?;
+        let terms = facility.state.opening().contracts.iter().flatten()
+            .find(|c| c.id == maintenance.opening.contract_id)?;
+        let mut offer = *self.opening.offers.iter().find(|o| o.use_id == terms.venue_use_id)?;
+        offer.use_id = shift.operation;
+        offer.window = v::UseWindow { start: shift.starts, end: shift.ends };
+        Some(offer)
+    }
+
+    pub(crate) fn offer(&self, world: &crate::assembly::World, id: u64) -> Option<v::UseOffer> {
+        self.opening.offers.iter().find(|o| o.use_id == id).copied()
+            .or_else(|| self.service_offer(world).filter(|o| o.use_id == id))
+    }
+
+    pub(crate) fn offers(&self, world: &crate::assembly::World) -> Result<std::borrow::Cow<'_, [v::UseOffer]>, crate::transaction::TxError> {
+        let Some(shift) = self.service_offer(world) else {
+            return Ok(std::borrow::Cow::Borrowed(&self.opening.offers));
+        };
+        let len = self.opening.offers.len()+1;
+        if !crate::transaction::venue_driver::shift_offers_fit(len) {return Err(crate::transaction::TxError::WorkingLimit); }
+        let mut rows = Vec::with_capacity(len);
+        rows.extend_from_slice(&self.opening.offers);
+        rows.push(shift);
+        Ok(std::borrow::Cow::Owned(rows))
+    }
+
     /// Bind ranges to already registered original game people, never inferred from account IDs.
     pub fn validate_population(&self, scope: Scope, housing: Option<&crate::housing::OpeningHousing>) -> Result<(), &'static str> {
         let housing = housing.ok_or("venue_population_source_missing")?;
@@ -136,20 +165,20 @@ impl Runtime {
     }
     /// Due is derived from persistent offers and the caller's authoritative completed tick.
     /// Neither this read nor an unactivated venue task can release an Actual obligation.
-    pub fn exit_due(&self, use_id: u64, completed_tick: u64) -> bool {
+    pub fn exit_due(&self, world: &crate::assembly::World, use_id: u64, completed_tick: u64) -> bool {
         self.states.iter().any(|state| state.use_id == use_id && state.status == v::UseStatus::Actual)
-            && self.opening.offers.iter().any(|offer| offer.use_id == use_id && completed_tick >= offer.window.end)
+            && self.offer(world, use_id).is_some_and(|offer| completed_tick >= offer.window.end)
     }
-    pub fn validate_facts(&self) -> Result<(), &'static str> {
-        self.validate_fact_tables(&self.states, &self.facts)
+    pub fn validate_facts(&self, world: &crate::assembly::World) -> Result<(), &'static str> {
+        self.validate_fact_tables(world, &self.states, &self.facts)
     }
-    pub fn validate_fact_tables(&self, states: &[v::UseState], facts_rows: &[ActivityFacts]) -> Result<(), &'static str> {
+    pub fn validate_fact_tables(&self, world: &crate::assembly::World, states: &[v::UseState], facts_rows: &[ActivityFacts]) -> Result<(), &'static str> {
         for (i, facts) in facts_rows.iter().enumerate() {
             if facts.use_id == 0 || facts_rows[..i].iter().any(|old| old.use_id == facts.use_id) {
                 return Err("venue_duplicate_fact_use");
             }
             let state = states.iter().find(|row| row.use_id == facts.use_id).ok_or("venue_orphan_activity")?;
-            let offer = self.opening.offers.iter().find(|row| row.use_id == facts.use_id).ok_or("venue_fact_offer")?;
+            let offer = self.offer(world, facts.use_id).ok_or("venue_fact_offer")?;
             if facts.exited.is_some() && facts.entered.is_none() { return Err("venue_exit_without_entry"); }
             if facts.entered.is_some() != matches!(state.status, v::UseStatus::Actual | v::UseStatus::Released)
                 || facts.exited.is_some() != (state.status == v::UseStatus::Released) {

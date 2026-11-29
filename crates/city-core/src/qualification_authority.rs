@@ -52,6 +52,68 @@ pub struct JobRequirements {
 pub enum JobStatus {Eligible,Ineligible,Unknown}
 #[derive(Debug,Serialize)]
 pub struct JobCheck {pub source:ReadSource,pub members:m::MemberRange,pub status:JobStatus,pub reason:String}
+/// A host-observed current assessment for the original four-person repair crew.
+#[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ElectricalAssessment {
+    pub members:m::MemberRange,
+    pub role:crate::facility_work::Role,
+    pub result:c::GroupResult,
+    pub prior_source:[u8;16],
+    pub prior_authority:[u8;16],
+    pub issuer:AssessmentIssuer,
+}
+#[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize,Deserialize)]
+pub(crate) enum AssessmentIssuer { GameHost }
+
+/// Resolve the exact original positive electrical fact when it was valid.
+pub(crate) fn returning_electricians(
+    world:&World, terms:crate::facility_work::Contract, prior_at:u64,
+    observed:m::MemberRange, result:c::GroupResult,
+)->Result<ElectricalAssessment,TxError>{
+    if terms.role!=crate::facility_work::Role::ElectricalMaintenance
+        || terms.members!=observed || result!=c::GroupResult::Pass {return Err(TxError::Unauthorized);}
+    let runtime=world.qualification.as_deref().ok_or(TxError::InvalidOperation)?;
+    let facts=&runtime.state.opening;
+    let prior=GameTime::new(i64::try_from(prior_at).map_err(fail)?).map_err(fail)?;
+    let old=facts.baselines.iter().flatten().find(|row|
+        row.base_known && row.base_mask&m::BaseQualification::Electric.bit()!=0
+        && row.members.start<=observed.start && row.members.end>=observed.end
+        && facts.baseline_sources.iter().flatten().any(|source|
+            source.id==row.source_id && source.authority_id==facts.authority.id
+            && source.valid_from<=prior && prior<=source.valid_until))
+        .ok_or(TxError::Unauthorized)?;
+    if facts.authority.issued_at>prior || prior>facts.authority.valid_until {return Err(TxError::Unauthorized);}
+    Ok(ElectricalAssessment{members:observed,role:terms.role,result,prior_source:old.source_id,
+        prior_authority:facts.authority.id,issuer:AssessmentIssuer::GameHost})
+}
+
+pub(crate) fn check_service_job(
+    world:&World, at:u64, terms:crate::facility_work::Contract,
+    shift:crate::maintenance_authority::ServiceShift,
+)->Result<JobCheck,TxError>{
+    let runtime=world.qualification.as_deref().ok_or(TxError::InvalidOperation)?;
+    if !runtime.is_ready(){return Err(TxError::InvalidOperation);}
+    let mut source=source_at_tick(world,at)?;
+    source.root=digest(&(source.root,shift),b"current-electrical-maintenance-assessment-v1",2048)?;
+    let cert=shift.assessment;
+    let mut rows=[None;m::MAX_READ_ROWS];
+    if cert.role==terms.role && cert.result==c::GroupResult::Pass && shift.starts<=at && at<shift.ends {
+        rows[0]=Some(m::CapabilityRow{members:cert.members,base_known:true,
+            base_mask:m::BaseQualification::Electric.bit(),background:None,skill:None,
+            endorsements_known:false,endorsement_mask:0});
+    }
+    let projection=m::ReadSnapshot{source,requested:terms.members,rows,complete:true};
+    let check=crate::labor_qualification::check(&projection,source,crate::labor_qualification::Request{
+        members:terms.members,total_members:runtime.state.opening.total_people,
+        minimum_background:None,minimum_skill:None,required_base_mask:terms.role.required_base().bit(),
+        required_endorsement_mask:0});
+    use crate::labor_qualification::Status;
+    Ok(JobCheck{source,members:terms.members,status:match check.status{
+        Status::Eligible=>JobStatus::Eligible,Status::Ineligible=>JobStatus::Ineligible,Status::Unknown=>JobStatus::Unknown},
+        reason:format!("{:?}",check.reason)})
+}
+
 pub(crate) fn check_job(world:&World,timeline:Option<&Timeline>,request:JobRequirements)->Result<JobCheck,TxError> {
     let r=world.qualification.as_deref().ok_or(TxError::InvalidOperation)?;
     if !r.is_ready() {return Err(TxError::InvalidOperation);}

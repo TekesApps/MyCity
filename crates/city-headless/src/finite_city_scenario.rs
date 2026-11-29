@@ -1,6 +1,7 @@
 //! Local operator scenario for the first refill, maintenance and day 31 in one city.
 mod opening;
 mod renewal;
+mod second_service;
 use mycity_core::{
     boot::{Command as Boot, Facility},
     facility_authority::Command as Work,
@@ -316,12 +317,19 @@ enum Phase {
     Settled,
     Refilling,
     Operated,
+    Outage,
+    Staffed,
+    Servicing,
+    BackInUse,
+    CycleClosed,
 }
 
 struct Progress {
     phase: Phase,
     choice: Option<&'static str>,
     renewal: Option<&'static str>,
+    ordered: bool,
+    short: bool,
 }
 
 impl Progress {
@@ -340,7 +348,37 @@ impl Progress {
         } else {
             None
         };
-        let phase = if committed(s, MARKET_BASE + 37)? {
+        let ordered = committed(s, second_service::ORDER)?;
+        let supplied = committed(s, second_service::RECEIVE)?;
+        let raw = s
+            .engine()
+            .map_err(err)?
+            .world()
+            .view()
+            .stocks
+            .iter()
+            .find(|r| r.id == 15)
+            .ok_or("missing material")?
+            .quantity
+            .value();
+        let at = s
+            .engine()
+            .map_err(err)?
+            .timeline()
+            .ok_or("missing timeline")?
+            .progress
+            .last_complete;
+        let phase = if committed(s, MARKET_BASE + 61)? {
+            Phase::CycleClosed
+        } else if committed(s, second_service::RELEASE)? {
+            Phase::BackInUse
+        } else if at >= second_service::PARTIAL && committed(s, second_service::START)? {
+            Phase::Servicing
+        } else if committed(s, second_service::ENTER)? {
+            Phase::Staffed
+        } else if committed(s, second_service::SUSPEND)? {
+            Phase::Outage
+        } else if committed(s, MARKET_BASE + 37)? {
             Phase::Operated
         } else if committed(s, renewal::THIRD_BATCH)? {
             Phase::Refilling
@@ -359,6 +397,8 @@ impl Progress {
             phase,
             choice,
             renewal,
+            ordered,
+            short: !supplied && raw < 25,
         })
     }
 
@@ -378,7 +418,14 @@ impl Progress {
                 _ => &["renew-on-time", "renew-late"],
             },
             Phase::Refilling => &["operate"],
-            Phase::Operated => &[],
+            Phase::Operated => &["second-outage"],
+            Phase::Outage => &["second-crew", "second-start"],
+            Phase::Staffed if self.short && self.ordered => &["second-receive", "second-start"],
+            Phase::Staffed if self.short => &["second-order", "second-start"],
+            Phase::Staffed => &["second-start"],
+            Phase::Servicing => &["second-finish"],
+            Phase::BackInUse => &["close-cycle"],
+            Phase::CycleClosed => &[],
         }
     }
 }
@@ -422,6 +469,11 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
         Phase::Settled => "settled",
         Phase::Refilling => "cycle2-refilling",
         Phase::Operated => "cycle2-operated",
+        Phase::Outage => "second-outage",
+        Phase::Staffed => "second-staffed",
+        Phase::Servicing => "second-servicing",
+        Phase::BackInUse => "second-back-in-use",
+        Phase::CycleClosed => "cycle-closed",
     };
     Ok(json!({
         "phase": name,
@@ -429,6 +481,8 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
         "refill": p.choice,
         "renewal": p.renewal,
         "cycle2_market": cycle_market,
+        "material_purchase": engine.maintenance_material_purchase().map_err(err)?,
+        "second_material_short": (p.phase==Phase::Staffed).then_some(p.short),
         "renewed_payroll": timeline.payroll.iter().find(|r|r.spec.id==23),
         "game_seconds": timeline.progress.last_complete,
         "world": view.scope.world(),
@@ -461,7 +515,7 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle".into());
     };
     let cmd = command.as_str();
     if !matches!(
@@ -476,6 +530,13 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
             | "renew-on-time"
             | "renew-late"
             | "operate"
+            | "second-outage"
+            | "second-crew"
+            | "second-order"
+            | "second-receive"
+            | "second-start"
+            | "second-finish"
+            | "close-cycle"
     ) {
         return Err(format!("unknown command {cmd}"));
     }
@@ -512,6 +573,13 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         "settle" => p.phase >= Phase::Settled,
         "renew-on-time" | "renew-late" => p.phase >= Phase::Refilling,
         "operate" => p.phase >= Phase::Operated,
+        "second-outage" => p.phase >= Phase::Outage,
+        "second-crew" => p.phase >= Phase::Staffed,
+        "second-order" => p.ordered,
+        "second-receive" => p.ordered && !p.short,
+        "second-start" => p.phase >= Phase::Servicing,
+        "second-finish" => p.phase >= Phase::BackInUse,
+        "close-cycle" => p.phase >= Phase::CycleClosed,
         _ => false,
     };
     if done {
@@ -529,6 +597,13 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         "service-resume" => service_resume(&mut s)?,
         "renew-on-time" | "renew-late" => renewal::start(&mut s, cmd == "renew-late")?,
         "operate" => renewal::finish(&mut s, p.renewal == Some("late"))?,
+        "second-outage" => second_service::outage(&mut s)?,
+        "second-crew" => second_service::crew(&mut s)?,
+        "second-order" => second_service::order(&mut s)?,
+        "second-receive" => second_service::receive(&mut s)?,
+        "second-start" => second_service::start(&mut s, &p)?,
+        "second-finish" => second_service::finish(&mut s)?,
+        "close-cycle" => close_day(&mut s, 61, MARKET_BASE + 61)?,
         "settle" => close_day(&mut s, 31, MARKET_BASE + 31)?,
         _ => unreachable!(),
     }

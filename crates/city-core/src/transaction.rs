@@ -13,7 +13,7 @@ pub use bundle::{EngineWorkspace, EngineWorkspaceIdentity};
 #[path = "timeline_driver.rs"]
 mod timeline_driver;
 mod workspace;
-mod venue_driver;
+pub(crate) mod venue_driver;
 mod time_capacity_driver;
 pub use slots::{EngineSlot, SlotIdentity};
 
@@ -1277,7 +1277,7 @@ impl Engine {
         runtime.states.iter().find(|row| row.use_id == use_id)?;
         let timeline = self.timeline.as_ref()?;
         if timeline.progress.phase.is_some() || timeline.progress.target.is_some() { return None; }
-        Some(runtime.exit_due(use_id, timeline.progress.last_complete))
+        Some(runtime.exit_due(&self.world, use_id, timeline.progress.last_complete))
     }
 
     pub fn education_restore_anchor(&self) -> Option<crate::education_runtime::ReceiptAnchor> {
@@ -1377,6 +1377,13 @@ impl Engine {
         Ok(())
     }
     /// A narrow actual commissioning fact; no work or service completion is implied.
+    pub fn maintenance_material_quote(&self,contract:u64,source_stock:u32)->Result<crate::maintenance_authority::material::MaterialQuote,TxError>{
+        crate::maintenance_authority::material::quote(&self.world,contract,source_stock)
+    }
+    pub fn maintenance_material_purchase(&self)->Result<Option<crate::maintenance_authority::material::MaterialView>,TxError>{
+        let Some(m)=self.world.facility_work.as_deref().and_then(|f|f.maintenance.as_deref())else{return Ok(None);};
+        crate::maintenance_authority::material::view(m)
+    }
     pub fn maintenance_summary(&self)->Option<crate::maintenance_authority::View>{self.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref()).and_then(crate::maintenance_authority::view)}
     pub fn facility_work_is_authenticated(&self)->bool{self.world.facility_work.as_deref().is_none_or(|r|r.is_ready())}
     pub fn facility_work_registration(&self)->Option<[u8;32]>{self.world.facility_work.as_deref().map(|r|r.registration().expect("validated facility registration"))}
@@ -2373,7 +2380,10 @@ impl Engine {
                 Action::FacilityWork{command}=>{
                     if env.actions.len()!=1{return Err(TxError::InvalidOperation);}
                     let at=crate::education_authority::completed(timeline.as_ref())?;
-                    if let crate::facility_authority::Command::Suspend{contract_id}=command {
+                    if matches!(command,crate::facility_authority::Command::OrderServiceMaterial{..}|crate::facility_authority::Command::ReceiveServiceMaterial{..}){
+                        let m=facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()).ok_or(TxError::InvalidOperation)?;
+                        prepare_service_material(&self.world,m,&mut accounts,&mut stocks,command,caller,env.operation_id,at)?;
+                    }else if let crate::facility_authority::Command::Suspend{contract_id}=command {
                         facility_work.as_deref_mut().and_then(|r|r.maintenance.as_deref_mut()).ok_or(TxError::InvalidOperation)?
                             .suspend(&self.world,caller,contract_id,at,env.operation_id,&mut resources,&leases)?;
                     }else if let crate::facility_authority::Command::Restore{contract_id}=command {
@@ -5847,6 +5857,52 @@ fn consume_stock(stock: &mut Stock, quantity: Quantity, basis: Money) -> Result<
     Ok(())
 }
 
+fn prepare_service_material(
+    world:&World, maintenance:&mut crate::maintenance_authority::Runtime, accounts:&mut DirtyAccounts,
+    stocks:&mut DirtyStocks, command:crate::facility_authority::Command, caller:Caller, op:u64, at:u64,
+)->Result<(),TxError>{
+    use crate::{facility_authority::Command,maintenance_authority::material::{MaterialLot,Purchase,Ticket}};
+    let project=world.construction.as_ref().ok_or(TxError::InvalidOperation)?;
+    let market=world.town.as_ref().map(|m|&m.state);
+    if [project.owner,project.contractor].iter().any(|id|market_is_exiting(market,*id)||market_is_suspended(market,*id))
+        || !maintenance.is_suspended(){return Err(TxError::InvalidOperation);}
+    let repair=maintenance.repair.as_deref_mut().ok_or(TxError::InvalidOperation)?;
+    let ticket=Ticket{operation:op,at};
+    match command {
+        Command::OrderServiceMaterial{contract_id,source_stock,quote_sha256}=>{
+            if !matches!(caller,Caller::Account(id) if id==project.owner){return Err(TxError::Unauthorized);}
+            let quote=crate::maintenance_authority::material::quote(world,contract_id,source_stock)?;
+            if quote.sha256()?!=quote_sha256{return Err(TxError::InvalidOperation);}
+            // Keep the buyer's original slice in the job's reserved inventory.
+            // Only subsequent actual P5 delivery charges it to the asset.
+            if let Some(old)=quote.existing {
+                let i=stage_stock(world,stocks,world.stock_ref(old.stock).map_err(|_|TxError::InvalidHandle)?)?;
+                consume_stock(&mut stocks[i].1,old.quantity,old.basis)?;
+            }
+            repair.purchase=Some(Purchase{quote,ordered:ticket,received:None});
+        }
+        Command::ReceiveServiceMaterial{contract_id,order_operation}=>{
+            if !matches!(caller,Caller::Account(id) if id==project.contractor){return Err(TxError::Unauthorized);}
+            let purchase=repair.purchase.as_mut().ok_or(TxError::InvalidOperation)?;
+            let quote=purchase.quote;
+            if quote.contract!=contract_id || purchase.ordered.operation!=order_operation || purchase.received.is_some(){
+                return Err(TxError::InvalidOperation);
+            }
+            let offered=quote.incoming;
+            let i=stage_stock(world,stocks,world.stock_ref(offered.stock).map_err(|_|TxError::InvalidHandle)?)?;
+            let stock=stocks[i].1;
+            if stock.owner!=world.account_handle(project.contractor).map_err(|_|TxError::InvalidHandle)?
+                || MaterialLot::from_stock(stock,offered.quantity)?!=offered{return Err(TxError::Stock);}
+            market_transfer(world,accounts,quote.buyer,quote.seller,offered.basis)?;
+            consume_stock(&mut stocks[i].1,offered.quantity,offered.basis)?;
+            purchase.received=Some(ticket);
+        }
+        _=>return Err(TxError::InvalidOperation),
+    }
+    maintenance.last_operation=op;
+    Ok(())
+}
+
 fn market_transfer(
     world: &World,
     accounts: &mut DirtyAccounts,
@@ -7418,7 +7474,7 @@ impl crate::exchange::Ledger for BootLedger<'_> {
 impl Action {
     pub fn is_new_commitment(&self) -> bool {
         if matches!(self,Self::TimeCapacity{command:crate::time_capacity::Command::Register{..}|crate::time_capacity::Command::Reserve{..}|crate::time_capacity::Command::Enter{..}}) {return true;}
-        if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Start{..}}|Self::FacilityWork{command:crate::facility_authority::Command::Begin{..}|crate::facility_authority::Command::Resume{..}}){return true;}
+        if matches!(self,Self::ContinuousSupply{command:crate::continuous_supply::Command::Start{..}}|Self::FacilityWork{command:crate::facility_authority::Command::Begin{..}|crate::facility_authority::Command::Resume{..}|crate::facility_authority::Command::OrderServiceMaterial{..}}){return true;}
         if let Self::Education {command:crate::education_authority::Command::Event {command,..}}=self {
             return matches!(command.action,crate::education_runtime::Action::ActivateNoInstruction
                 |crate::education_runtime::Action::BeginPreparation|crate::education_runtime::Action::BeginLesson);

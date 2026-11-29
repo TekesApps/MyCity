@@ -17,6 +17,10 @@ pub(crate) struct Repair {
     pub use_id: u64,
     pub material_cost: Money,
     pub last: Option<Delivered>,
+    #[serde(default, skip_serializing_if="Option::is_none")]
+    pub shift: Option<super::ServiceShift>,
+    #[serde(default, skip_serializing_if="Option::is_none")]
+    pub purchase: Option<super::material::Purchase>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

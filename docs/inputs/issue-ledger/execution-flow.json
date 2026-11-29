@@ -1,9 +1,9 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-29T03:10:32Z",
-  "source_head": "v0.5.237",
-  "candidate": "已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。",
+  "last_snapshot_at": "2026-11-29T03:33:51Z",
+  "source_head": "v0.5.238",
+  "candidate": "已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
@@ -11,13 +11,7 @@
     "reason_for_adjustment_required": true
   },
   "active_shared_work": [],
-  "active_independent_preparations": [
-    {
-      "issue": 164,
-      "owner": "cycle2_maintenance",
-      "scope": "隔离准备当期人员、场地与实物采购；root 统一集成"
-    }
-  ],
+  "active_independent_preparations": [],
   "counting_rules": {
     "parents_are_not_active_work": true,
     "frozen_deliveries_are_not_active_workers": true,
@@ -88,7 +82,8 @@
       151,
       155,
       159,
-      163
+      163,
+      164
     ],
     "historical_backfill_business": [],
     "defects_closed": [
@@ -834,6 +829,15 @@
       "release": "v0.5.237",
       "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
       "next": "#164 第二次保养"
+    },
+    {
+      "at": "2026-11-29T03:33:51Z",
+      "event": "finite-city-accepted",
+      "issue": 164,
+      "parent": 21,
+      "release": "v0.5.238",
+      "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
+      "next": "#21 两周期写入中断与逐票对照"
     }
   ],
   "current_backlog": {
@@ -889,7 +893,7 @@
     "business_issues_closed_before_publication": 0,
     "historical_backfill": 0,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/finite-city-renewal-20261129/STATUS.md"
+    "proof": "docs/evidence/finite-city-second-service-20261129/STATUS.md"
   },
   "queued_next_102": {
     "owner": "root",
@@ -898,29 +902,29 @@
     "note": "inspect exact current provider before choosing next seam; no batch module dispatch, no new grant or inferred cost from observations"
   },
   "latest_finite_increment": {
-    "issue": 163,
+    "issue": 164,
     "parent": 21,
-    "release": "v0.5.237",
-    "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
-    "next": "#164 第二次保养"
+    "release": "v0.5.238",
+    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
+    "next": "#21 两周期写入中断与逐票对照"
   },
-  "near_term_objective": "#164 第二次保养",
+  "near_term_objective": "#21 两周期写入中断与逐票对照",
   "next_acceptance_preparation": {
     "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
     "milestone_for_open_issue": 21,
-    "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
+    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0
   },
   "next_finite_city": {
-    "issue": 163,
+    "issue": 164,
     "parent": 21,
-    "release": "v0.5.237",
-    "evidence": "docs/evidence/finite-city-renewal-20261129/STATUS.md",
-    "next": "#164 第二次保养"
+    "release": "v0.5.238",
+    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
+    "next": "#21 两周期写入中断与逐票对照"
   },
   "publication_pending": [],
   "prior_execution_snapshots": [

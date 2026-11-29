@@ -1,0 +1,27 @@
+{
+  "cli_sha256": "4e5151fd1cc815a58052eed1fcb013b98e234e2a9f1f0a428bf9acc045809f95",
+  "cli_build_and_4_worlds": "work/finite-city-21-cycles/service-exact",
+  "source_manifest": "source.json",
+  "source_files": 524,
+  "original_cli_and_controls": "work/finite-city-21-cycles/service-release01",
+  "checks": {
+    "result": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.50s",
+    "journal": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.01s",
+    "housing": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.02s",
+    "sources": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s",
+    "controls": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.38s",
+    "facility-with-root": "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.92s",
+    "role": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 6.56s"
+  },
+  "four_results_equal_before_and_after_test_source_added": true,
+  "controls": {
+    "failed_originals": 10,
+    "successful_originals": 3,
+    "separate_checkpoint_replay_process": true
+  },
+  "prior_attempts": {
+    "old_program_and_new_role_test": "normal_pool_ready_deadline; ready.json and the role test showed different source identifiers",
+    "facility_log": "missing MYCITY_FACILITY_TEST_ROOT; rerun with original 13 cases and a retained directory"
+  },
+  "normal_role_peak_bytes": 56000760
+}

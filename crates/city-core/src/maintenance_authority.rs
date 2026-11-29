@@ -6,8 +6,21 @@ use serde::{Serialize,Deserialize};
 pub const REGISTRATION_ONLY_VERSION:u32=1;
 pub const VERSION:u32=2;
 pub(crate) mod repair;
+pub mod material;
 pub const REPAIR_VERSION:u32=3;
 pub const PURPOSE:u16=159;
+
+/// The host's current, job-specific electrical clearance. The operation selects
+/// the fresh venue use. Personnel, rates and room come from the original contract.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ServiceShift {
+    pub operation: u64,
+    pub starts: u64,
+    pub ends: u64,
+    pub assessment: crate::qualification_authority::ElectricalAssessment,
+}
+
 pub const MAX_OWNED_BYTES:usize=8*1024;
 // One fixed component, bounded integer fields and fixed strings; reserve the
 // complete future snapshot before accepting registration.
@@ -79,6 +92,10 @@ impl Runtime {
         let (_, _, _, _, issued) = snap
             .maintenance_progress(self.opening.component)
             .ok_or(TxError::InvalidOperation)?;
+        if let Some(reserved)=material::view(self)? {
+            let available=reserved.existing_remaining.checked_add(reserved.incoming_remaining).map_err(|_|TxError::Overflow)?;
+            return Ok(available.value() >= snap.profile().service_material.value() - issued.value());
+        }
         let stock = world
             .stocks
             .get(
@@ -214,6 +231,12 @@ impl Runtime {
 }
 
 #[derive(Clone,Copy,Debug,PartialEq,Eq,Serialize)]
-pub struct View {pub project:u64,pub component:u64,pub commissioned_at:u64,pub commission_operation:u64,pub condition_bps:u16,pub at:u64,pub strategy_version:u32,pub due:Option<bool>,pub suspended:bool}
-pub(crate) fn view(r:&Runtime)->Option<View>{r.snapshot.as_ref().map(|s|View{project:r.opening.project,component:r.opening.component,
-    commissioned_at:s.clock_origin().value()as u64,commission_operation:s.source_snapshot(),condition_bps:s.condition_bps(r.opening.component).expect("validated component"),at:r.last_at,strategy_version:r.opening.version,due:if r.is_live(){Some(r.is_due().expect("validated maintenance"))}else{None},suspended:r.is_suspended()})}
+pub struct View {
+    pub inspections_completed:u64,pub services_completed:u64,pub inspection_work:u64,pub service_work:u64,
+    pub service_material:Quantity,pub delivery_serial:u64,pub crew_assessment_operation:Option<u64>,
+    pub project:u64,pub component:u64,pub commissioned_at:u64,pub commission_operation:u64,pub condition_bps:u16,pub at:u64,pub strategy_version:u32,pub due:Option<bool>,pub suspended:bool}
+pub(crate) fn view(r:&Runtime)->Option<View>{r.snapshot.as_ref().and_then(|s|{
+    let (inspections_completed,inspection_work,services_completed,service_work,service_material)=s.maintenance_progress(r.opening.component)?;
+    Some(View{inspections_completed,services_completed,inspection_work,service_work,service_material,
+        delivery_serial:s.last_receipt(),crew_assessment_operation:r.repair.as_deref().and_then(|p|p.shift).map(|x|x.operation),project:r.opening.project,component:r.opening.component,
+    commissioned_at:s.clock_origin().value()as u64,commission_operation:s.source_snapshot(),condition_bps:s.condition_bps(r.opening.component).expect("validated component"),at:r.last_at,strategy_version:r.opening.version,due:if r.is_live(){Some(r.is_due().expect("validated maintenance"))}else{None},suspended:r.is_suspended()})})}

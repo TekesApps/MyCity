@@ -1,0 +1,93 @@
+[
+  {
+    "label": "wrong-roster",
+    "actor": 0,
+    "operation": 79164001,
+    "payload_sha256": "0259c82adf56c37efd6d103c5f4e2f09562b09f46c2ed1e316434aefd885f8a5",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "failed-assessment",
+    "actor": 0,
+    "operation": 79164002,
+    "payload_sha256": "0d31a073d80999264fd5db33d2baf167e6842720026b30572f02189561673281",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "incomplete-assessment",
+    "actor": 0,
+    "operation": 79164003,
+    "payload_sha256": "01fb2982ca7ab63ed68061073e768e72c99555d8728f2be9255f224808a479aa",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "employer-cannot-issue",
+    "actor": 7,
+    "operation": 79164004,
+    "payload_sha256": "47fa03d3dc7d374e70884bd9f78f0f66d400fea1a41e9dcc7d97a71e8f7c95a1",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "committed-21080002",
+    "actor": 0,
+    "operation": 21080002,
+    "payload_sha256": "b0208093903572113df3f0cfbd7197b75aa03e90739b8030376f7e67ae451cfa",
+    "outcome": "ok"
+  },
+  {
+    "label": "supplier-cannot-order",
+    "actor": 4,
+    "operation": 79164006,
+    "payload_sha256": "59af30caf8d6093f91ed73c7fc1b66e3116e1813b78697fe8c53ae3c7bfd4e78",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "changed-price",
+    "actor": 7,
+    "operation": 79164007,
+    "payload_sha256": "585a446d76c72bcb599dbea1019b24b1b17f200afec40b17d00f919c336fd1ba",
+    "outcome": "invalid_operation"
+  },
+  {
+    "label": "committed-21080005",
+    "actor": 7,
+    "operation": 21080005,
+    "payload_sha256": "acd739f4ac0b8dcbf955b83550a3c614fe9f15e67973dde0d07c6df2842745c4",
+    "outcome": "ok"
+  },
+  {
+    "label": "buyer-cannot-fulfil",
+    "actor": 7,
+    "operation": 79164009,
+    "payload_sha256": "a592cd5913340fcedc00b1556f282ea7587a5097f14b030f7847590909e0d9ad",
+    "outcome": "unauthorized"
+  },
+  {
+    "label": "unrelated-order",
+    "actor": 4,
+    "operation": 79164010,
+    "payload_sha256": "2b8a472e206c7e89e037b388a4590f27651e39b4920685502c0bbd6a66127073",
+    "outcome": "invalid_operation"
+  },
+  {
+    "label": "spent-quote-new-operation",
+    "actor": 7,
+    "operation": 79164011,
+    "payload_sha256": "e153c5404c77ed1e763fdb9baa6f1b1103cbc347742799e927c0687492ade9f5",
+    "outcome": "invalid_operation"
+  },
+  {
+    "label": "committed-21080006",
+    "actor": 4,
+    "operation": 21080006,
+    "payload_sha256": "a6b346d9307f713c7aa8c72b4db18ef7df875dcedbbca3275fa071a858bbd55a",
+    "outcome": "ok"
+  },
+  {
+    "label": "duplicate-fulfilment-new-operation",
+    "actor": 4,
+    "operation": 79164013,
+    "payload_sha256": "4e857a1399620681f3796090563b824400350f2b2f079aaffe2f9c33311382ad",
+    "outcome": "invalid_operation"
+  }
+]

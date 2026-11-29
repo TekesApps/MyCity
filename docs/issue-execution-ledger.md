@@ -1,5 +1,7 @@
 # MyCity Issue 执行与验收台账
 
+v0.5.238 已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。 [验收与复跑](evidence/finite-city-second-service-20261129/STATUS.md)。
+
 v0.5.237 已验收 #163 的续聘、补产与第 37 日日结。从同一首轮准时存档续办，两条路径新增销售 581 和 468，实付工资 480 和 400 分。 [验收与复跑](evidence/finite-city-renewal-20261129/STATUS.md)。
 
 v0.5.236 已验收 #21 的可操作同城场景。准时或迟到补产均可接续实际电气保养、原票读档与第 31 日日结。[操作方法](finite-city-scenario.md) · [两条路径的实测结果](evidence/finite-city-scenario-20261128/STATUS.md)。完整父任务继续开放。 本阶段交付 1 个有限场景，Issue 关闭 0 项，18 个既有完整源码包继续待集成。

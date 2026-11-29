@@ -10,12 +10,12 @@ fn non_venue_ids(runtime: &Runtime, resources: &[Resource]) -> ([u32; MAX_RESOUR
     }
     (ids, n)
 }
-fn snapshot<'a>(world: &World, runtime: &'a Runtime, timeline: Option<&crate::timeline::Timeline>,
+fn snapshot<'a>(world: &World, runtime: &'a Runtime, offers: &'a [v::UseOffer], timeline: Option<&crate::timeline::Timeline>,
     states: &'a [v::UseState], resources: &'a [Resource], leases: &'a [Option<Lease>], ids: &'a [u32]) -> v::Snapshot<'a> {
     let completed_clock = timeline.filter(|t| t.progress.phase.is_none() && t.progress.target.is_none())
         .map(|t| v::VerifiedCompletedClock::after_root_completed_timeline(world.scope, world.revision, t.progress.last_complete));
     v::Snapshot { scope: world.scope, revision: world.revision, completed_clock,
-        registry: v::VenueRegistry { venues: &runtime.opening.venues }, offers: &runtime.opening.offers,
+        registry: v::VenueRegistry { venues: &runtime.opening.venues }, offers,
         policies: &runtime.policies, use_states: states, resources, leases, non_venue_resource_ids: ids }
 }
 
@@ -32,12 +32,17 @@ struct LegacyPoolView {
 }
 pub(super) const READ_SCRATCH_BYTES: usize = 8 * 1024;
 const _: () = assert!(2 * std::mem::size_of::<LegacyPoolView>() + 2 * MAX_RESOURCES * std::mem::size_of::<u32>() <= READ_SCRATCH_BYTES);
+pub(crate) fn shift_offers_fit(total:usize) -> bool {
+    let fixed = 2 * std::mem::size_of::<LegacyPoolView>() + 2 * MAX_RESOURCES * std::mem::size_of::<u32>();
+    total <= v::MAX_USE_OFFERS && total <= (READ_SCRATCH_BYTES - fixed) / std::mem::size_of::<v::UseOffer>()
+}
+
 impl LegacyPoolView {
-    fn new(world: &World, runtime: &Runtime, resources: &[Resource], leases: &[Option<Lease>], timed: Option<&crate::time_capacity::Runtime>) -> Result<Self, TxError> {
+    fn new(world: &World, runtime: &Runtime, offers: &[v::UseOffer], resources: &[Resource], leases: &[Option<Lease>], timed: Option<&crate::time_capacity::Runtime>) -> Result<Self, TxError> {
         if resources.len() > MAX_RESOURCES || leases.len() > MAX_LEASES { return Err(TxError::WorkingLimit); }
         // Keep the complete original identity/domain gate before any quantity filtering.
         let (ids, count) = non_venue_ids(runtime, resources);
-        v::validate_opening(v::OpeningView { scope: world.scope, registry: v::VenueRegistry { venues: &runtime.opening.venues }, offers: &runtime.opening.offers, resources, non_venue_resource_ids: &ids[..count] }).map_err(|_| TxError::Resource)?;
+        v::validate_opening(v::OpeningView { scope: world.scope, registry: v::VenueRegistry { venues: &runtime.opening.venues }, offers, resources, non_venue_resource_ids: &ids[..count] }).map_err(|_| TxError::Resource)?;
         time_capacity_driver::validate(world, timed, resources, leases)?;
         let mut view = Self { resources: [Resource { id: 0, capacity: 0, reserved: 0, occupied: 0 }; MAX_RESOURCES], resource_len: 0, leases: [None; MAX_LEASES], lease_len: leases.len(), non_venue: [0; MAX_RESOURCES], non_venue_len: 0 };
         for resource in resources {
@@ -51,8 +56,8 @@ impl LegacyPoolView {
         }
         Ok(view)
     }
-    fn snapshot<'a>(&'a self, world: &World, runtime: &'a Runtime, timeline: Option<&crate::timeline::Timeline>, states: &'a [v::UseState]) -> v::Snapshot<'a> {
-        snapshot(world, runtime, timeline, states, &self.resources[..self.resource_len], &self.leases[..self.lease_len], &self.non_venue[..self.non_venue_len])
+    fn snapshot<'a>(&'a self, world: &World, runtime: &'a Runtime, offers: &'a [v::UseOffer], timeline: Option<&crate::timeline::Timeline>, states: &'a [v::UseState]) -> v::Snapshot<'a> {
+        snapshot(world, runtime, offers, timeline, states, &self.resources[..self.resource_len], &self.leases[..self.lease_len], &self.non_venue[..self.non_venue_len])
     }
 }
 
@@ -90,14 +95,15 @@ pub(super) fn validate(world: &World, resources: &[Resource], leases: &[Option<L
     }
     let states = candidate.map_or(&runtime.states[..], |c| &c.states[..]);
     let facts = candidate.map_or(&runtime.facts[..], |c| &c.facts[..]);
-    runtime.validate_fact_tables(states, facts).map_err(|_| TxError::InvalidOperation)?;
+    runtime.validate_fact_tables(world, states, facts).map_err(|_| TxError::InvalidOperation)?;
     if world.town.as_ref().and_then(|market| market.state.exit).is_some_and(|exit|
         exit.phase == crate::town_runtime::ExitPhase::Closed && states.iter().any(|state|
             state.accepted_operator == exit.company_account && matches!(state.status, v::UseStatus::Reserved | v::UseStatus::Actual))) {
         return Err(TxError::InvalidOperation);
     }
-    let view = LegacyPoolView::new(world, runtime, resources, leases, timed)?;
-    v::validate_recovery(view.snapshot(world, runtime, timeline, states))
+    let offers = runtime.offers(world)?;
+    let view = LegacyPoolView::new(world, runtime, &offers, resources, leases, timed)?;
+    v::validate_recovery(view.snapshot(world, runtime, &offers, timeline, states))
         .map_err(map_error)?;
     Ok(())
 }
@@ -135,7 +141,8 @@ pub(super) fn prepare(engine: &Engine, caller: Caller, env: &Envelope, use_id: u
     let timeline = engine.timeline.as_ref().ok_or(TxError::InvalidOperation)?;
     if timeline.progress.phase.is_some() || timeline.progress.target.is_some() { return Err(TxError::InvalidOperation); }
     let tick = timeline.progress.last_complete;
-    let offer = *runtime.opening.offers.iter().find(|offer| offer.use_id == use_id).ok_or(TxError::InvalidOperation)?;
+    let offers = runtime.offers(world)?;
+    let offer = *offers.iter().find(|offer| offer.use_id == use_id).ok_or(TxError::InvalidOperation)?;
     let venue = *runtime.opening.venues.iter().find(|venue| venue.venue_id == offer.venue_id).ok_or(TxError::Resource)?;
     let (kind, permission, occurred_at, activity) = match command {
         Command::Accept => (v::RequestKind::Accept, v::EffectivePermission::ReserveOffer, None, None),
@@ -157,8 +164,8 @@ pub(super) fn prepare(engine: &Engine, caller: Caller, env: &Envelope, use_id: u
     let actor = match caller { Caller::System => v::RootActor::System, Caller::Account(id) => v::RootActor::Account(id) };
     let request = v::Request { use_id, operation_id: env.operation_id, kind, occurred_at };
     if engine.owned_capacity_bytes().checked_add(UseCandidate::payload_bytes() + READ_SCRATCH_BYTES).is_none_or(|n| n > ENGINE_BYTE_BUDGET) { return Err(TxError::WorkingLimit); }
-    let before_view = LegacyPoolView::new(world, runtime, &engine.resources, &engine.leases, engine.time_capacity.as_deref())?;
-    let before = before_view.snapshot(world, runtime, Some(timeline), &runtime.states);
+    let before_view = LegacyPoolView::new(world, runtime, &offers, &engine.resources, &engine.leases, engine.time_capacity.as_deref())?;
+    let before = before_view.snapshot(world, runtime, &offers, Some(timeline), &runtime.states);
     if matches!(command, Command::CancelReserved) {
         let state = runtime.states.iter().find(|state| state.use_id == use_id).ok_or(TxError::Lease)?;
         if !matches!(caller, Caller::System) && caller.key() != state.actor { return Err(TxError::Unauthorized); }
@@ -187,8 +194,8 @@ pub(super) fn prepare(engine: &Engine, caller: Caller, env: &Envelope, use_id: u
             if token == 0 { return Err(TxError::Overflow); }
             *slot = Some(Lease { token, actor, resource: resource_id, units, occupied: false });
             resource.reserved = reserved;
-            let after_view = LegacyPoolView::new(world, runtime, resources, leases, engine.time_capacity.as_deref())?;
-            let after = after_view.snapshot(world, runtime, Some(timeline), &runtime.states);
+            let after_view = LegacyPoolView::new(world, runtime, &offers, resources, leases, engine.time_capacity.as_deref())?;
+            let after = after_view.snapshot(world, runtime, &offers, Some(timeline), &runtime.states);
             let bound = v::bind_reserved_offer(before, after, request, &event).map_err(map_error)?;
             let v::UseStateDelta::Insert(state) = bound.metadata else { return Err(TxError::InvalidOperation); };
             out.states.try_push(state).map_err(|_| TxError::WorkingLimit)?;
@@ -230,6 +237,7 @@ pub(super) fn prepare(engine: &Engine, caller: Caller, env: &Envelope, use_id: u
             _ => return Err(TxError::InvalidOperation),
         }
     }
+    drop(offers);
     validate(world, resources, leases, Some(timeline), Some(&out), engine.time_capacity.as_deref())?;
     Ok((out, created_token))
 }
