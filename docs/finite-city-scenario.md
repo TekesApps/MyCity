@@ -79,3 +79,23 @@ MYCITY_FINITE_SCENARIO_ROOT="$PWD/work/finite-city-acceptance" \
 ```
 
 `second-start` 停在本次已工作 2161 秒的现场，期间巡检完成，服务仍在进行。下次冷开后 `second-finish` 完成余下 1799 秒，安全退出、支付本期实薪、恢复设备，并实际预订、占用、释放两单位容量。`close-cycle` 办理第 61 日日结。两期累计工时工资见 `labor`；在 `maintenance` 核对两次巡检与保养计数，在 `material_purchase` 核对本期采购原票、两批原料与余量。
+
+### 从开局连续运行两个周期，或在中途退出后继续
+
+选两个新目录，用固定版本的 `mycity-headless` 各启动一个进程。每个进程持有自己的 Store，从开局运行至第 61 日日结。
+
+```sh
+"$bin" finite-city work/two-cycles-early run-on-time
+"$bin" finite-city work/two-cycles-late run-late
+```
+
+`run-on-time` 两次均选择准时，`run-late` 两次均选择迟到。它们调用上文相同的补产、用工、场地、采购、维修及市场命令。手动在第一与第二周期分别选择不同策略时，可继续使用逐步命令。
+
+中途结束进程后，先用 `status` 检查原目录，再重跑同一条 `run-on-time` 或 `run-late`。已选定的分支、已成交的原票和在制责任都从现有存档恢复。结清后再次运行返回同一终态。
+
+按下面的命令复验中断恢复，在一个新的证据目录中保留连续和中断城市、每次中断位置、原票比较结果及完整两期存档。脚本只终止它自己启动的 CLI 子进程。
+
+```sh
+python3 docs/evidence/finite-city-two-cycles-20261129/check_recovery.py \
+  "$bin" work/two-cycles-verification
+```

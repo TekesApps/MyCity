@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.238`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.239`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.239 已完成 #21 两个经营周期的复跑。两条路径各 6 次实际中断，恢复后各 1588 张原票、61 份日结道路凭证和完整引擎均与连续运行一致。 [验收与复跑](docs/evidence/finite-city-two-cycles-20261129/STATUS.md)。
 
 v0.5.238 已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。 [验收与复跑](docs/evidence/finite-city-second-service-20261129/STATUS.md)。
 

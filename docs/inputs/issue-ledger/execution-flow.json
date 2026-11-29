@@ -1,9 +1,9 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-29T03:33:51Z",
-  "source_head": "v0.5.238",
-  "candidate": "已验收 #164 的第二次到期停机、当期人员复核、实物补足、维修工资与设备恢复。四种经营路径均结至第 61 日。",
+  "last_snapshot_at": "2026-11-29T03:44:55Z",
+  "source_head": "v0.5.239",
+  "candidate": "已完成 #21 两个经营周期的复跑。两条路径各 6 次实际中断，恢复后各 1588 张原票、61 份日结道路凭证和完整引擎均与连续运行一致。",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
@@ -838,6 +838,15 @@
       "release": "v0.5.238",
       "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
       "next": "#21 两周期写入中断与逐票对照"
+    },
+    {
+      "at": "2026-11-29T03:44:55Z",
+      "event": "finite-city-accepted",
+      "issue": 21,
+      "parent": 21,
+      "release": "v0.5.239",
+      "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
+      "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
     }
   ],
   "current_backlog": {
@@ -893,7 +902,7 @@
     "business_issues_closed_before_publication": 0,
     "historical_backfill": 0,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/finite-city-second-service-20261129/STATUS.md"
+    "proof": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md"
   },
   "queued_next_102": {
     "owner": "root",
@@ -902,29 +911,29 @@
     "note": "inspect exact current provider before choosing next seam; no batch module dispatch, no new grant or inferred cost from observations"
   },
   "latest_finite_increment": {
-    "issue": 164,
+    "issue": 21,
     "parent": 21,
-    "release": "v0.5.238",
-    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
-    "next": "#21 两周期写入中断与逐票对照"
+    "release": "v0.5.239",
+    "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
+    "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
   },
-  "near_term_objective": "#21 两周期写入中断与逐票对照",
+  "near_term_objective": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收",
   "next_acceptance_preparation": {
     "state": "not dispatched",
     "write_authority": []
   },
   "latest_completed_batch": {
     "milestone_for_open_issue": 21,
-    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
+    "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0
   },
   "next_finite_city": {
-    "issue": 164,
+    "issue": 21,
     "parent": 21,
-    "release": "v0.5.238",
-    "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
-    "next": "#21 两周期写入中断与逐票对照"
+    "release": "v0.5.239",
+    "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
+    "next": "#21 原剩余合同；#115 全产品非 UI 输入装配与跨系统验收"
   },
   "publication_pending": [],
   "prior_execution_snapshots": [

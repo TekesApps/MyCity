@@ -1,4 +1,4 @@
-//! Local operator scenario for the first refill, maintenance and day 31 in one city.
+//! Operate the same city through two production and maintenance cycles.
 mod opening;
 mod renewal;
 mod second_service;
@@ -515,7 +515,7 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late".into());
     };
     let cmd = command.as_str();
     if !matches!(
@@ -537,11 +537,14 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
             | "second-start"
             | "second-finish"
             | "close-cycle"
+            | "run-on-time"
+            | "run-late"
     ) {
         return Err(format!("unknown command {cmd}"));
     }
     let path = Path::new(path);
-    let mut s = if cmd == "init" {
+    let continuous = matches!(cmd, "run-on-time" | "run-late");
+    let mut s = if cmd == "init" || continuous {
         opening::create(path, RULES)?
     } else {
         Store::open(path, RULES).map_err(err)?
@@ -549,10 +552,37 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
     if s.engine().map_err(err)?.maintenance_summary().is_none() {
         return Err("initialization incomplete; repeat init".into());
     }
+    if continuous {
+        let late = cmd == "run-late";
+        let selection = if late { "late" } else { "on-time" };
+        loop {
+            let p = Progress::read(&mut s)?;
+            if [p.choice, p.renewal]
+                .into_iter()
+                .flatten()
+                .any(|c| c != selection)
+            {
+                return Err(format!("saved choices conflict with {cmd}"));
+            }
+            let action = match p.phase {
+                Phase::CycleClosed => return status(&mut s, &p),
+                Phase::Commissioned if late => "refill-late",
+                Phase::Settled if late => "renew-late",
+                _ => p.next()[0],
+            };
+            execute_step(&mut s, &p, action)?;
+        }
+    }
     let p = Progress::read(&mut s)?;
-    if cmd == "init" || cmd == "status" {
+    if matches!(cmd, "init" | "status") {
         return status(&mut s, &p);
     }
+    execute_step(&mut s, &p, cmd)?;
+    let p = Progress::read(&mut s)?;
+    status(&mut s, &p)
+}
+
+fn execute_step(s: &mut Store, p: &Progress, cmd: &str) -> Result<(), String> {
     if (cmd == "refill-late" && p.choice == Some("on-time"))
         || (cmd == "refill-on-time" && p.choice == Some("late"))
     {
@@ -583,7 +613,7 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         _ => false,
     };
     if done {
-        return status(&mut s, &p);
+        return Ok(());
     }
     if !p.next().contains(&cmd) {
         return Err(format!(
@@ -592,22 +622,21 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         ));
     }
     match cmd {
-        "refill-on-time" | "refill-late" => refill(&mut s, cmd == "refill-late")?,
-        "service-start" => service_start(&mut s)?,
-        "service-resume" => service_resume(&mut s)?,
-        "renew-on-time" | "renew-late" => renewal::start(&mut s, cmd == "renew-late")?,
-        "operate" => renewal::finish(&mut s, p.renewal == Some("late"))?,
-        "second-outage" => second_service::outage(&mut s)?,
-        "second-crew" => second_service::crew(&mut s)?,
-        "second-order" => second_service::order(&mut s)?,
-        "second-receive" => second_service::receive(&mut s)?,
-        "second-start" => second_service::start(&mut s, &p)?,
-        "second-finish" => second_service::finish(&mut s)?,
-        "close-cycle" => close_day(&mut s, 61, MARKET_BASE + 61)?,
-        "settle" => close_day(&mut s, 31, MARKET_BASE + 31)?,
+        "refill-on-time" | "refill-late" => refill(s, cmd == "refill-late")?,
+        "service-start" => service_start(s)?,
+        "service-resume" => service_resume(s)?,
+        "renew-on-time" | "renew-late" => renewal::start(s, cmd == "renew-late")?,
+        "operate" => renewal::finish(s, p.renewal == Some("late"))?,
+        "second-outage" => second_service::outage(s)?,
+        "second-crew" => second_service::crew(s)?,
+        "second-order" => second_service::order(s)?,
+        "second-receive" => second_service::receive(s)?,
+        "second-start" => second_service::start(s, p)?,
+        "second-finish" => second_service::finish(s)?,
+        "close-cycle" => close_day(s, 61, MARKET_BASE + 61)?,
+        "settle" => close_day(s, 31, MARKET_BASE + 31)?,
         _ => unreachable!(),
     }
     s.checkpoint().map_err(err)?;
-    let p = Progress::read(&mut s)?;
-    status(&mut s, &p)
+    Ok(())
 }

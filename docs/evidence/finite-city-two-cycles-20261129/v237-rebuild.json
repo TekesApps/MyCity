@@ -1,0 +1,12 @@
+{
+  "tag": "v0.5.237",
+  "commit": "2f41bfc63ef523294c692d031eab438927e26577",
+  "source": "git archive v0.5.237",
+  "program_sha256": "1023ed06d096e99dee5ef6183f59b126e1e13ce8e836e76c38a75f0b43307a39",
+  "comparisons_sha256": {
+    "on-time": "d704a50b8207c128dfc42d6e146882bb43f52e56fc78cc750af0cd79c1fab5a6",
+    "late": "70c924ea8ce2bfe1fc7a6523c567ba44bf37daa75e54218efd27ff0e5bf80332"
+  },
+  "matched_all_four_original_results": true,
+  "retained": "work/finite-city-21-cycles/v237-remote-check"
+}

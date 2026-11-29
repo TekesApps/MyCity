@@ -1,0 +1,165 @@
+{
+  "program_sha256": "792d5569959f756e5ae549128674a32ebb9ebc79b65bec2572a3d1dfc1fb3fa8",
+  "branches": [
+    {
+      "choice": "on-time",
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "day": 61,
+      "hash": "48d5de18590c21050d1a8c32bc763501a02173aeaea1b1d2f185a3d85a7cb7a4",
+      "sequence": 1588,
+      "identical_original_receipts": 1588,
+      "all_receipts_sha256": "48f36131ec2688b8de02a1ee01c9908708d51a4b9a5729882197a0902c50b81a",
+      "identical_daily_road_proofs": 61,
+      "road_proofs_sha256": "5afbfba0ddbb26a4bbefdf82720d7efb3dce068224ec4fb15976480d5392d033",
+      "identical_engine_sha256": "8104826c18fa57b837f9b1c704dcca159444a308b1cf4ba4bb71e21430d66220",
+      "compared_fields_sha256": {
+        "payroll_and_timeline_claims": "c8dbd438846b7ef6eb74271bbcf0608eb7bcccd9873ca9a3724be23116f61315",
+        "facility_work_and_wages": "cd7da14a796966f2e353df807428877195509247fb31f1e9ea241e8b705135c2",
+        "members_and_qualifications": "3cd5d7bec71cddf2d0282c54f175846ee3b210a8f7f8a60786e0640d725a2acd",
+        "inventories_and_lot_costs": "e2b28e5144fa31955dc6f943c33b4059c42c04d0e1aad979ca44d78da06ebe1b",
+        "accounts_and_protected_funds": "12aacc760f982361114f6e00b3026dbf9fd9d5bead1c1c4997c3e5a212d262f9",
+        "boot_and_fees": "66967df3354b4d3927686a2f466cad50040bbfb35305a3fe42b80124c0dc70d4",
+        "capital_costs_and_depreciation": "205e0827128cc58bed08ea4afc826c4a46b14c23c8e94d340b8b37e4e9cf5ec7",
+        "town_sales_transport_and_tax": "d9be38e60f070eaa8a2b58154e9da48a93ddb3eb3bad18e09deb9ccd9b7e04c1",
+        "equipment_and_orders": "d473d163b9cef1b27e7ebcb9eeefd277a73c460791fa17fd783fcce317b4ce1d",
+        "venue_capacity_and_leases": "e42e5010c39f9dd469254becedf9ef2aa0af018d3288b6f7d277a1c2c2b9c25d"
+      },
+      "interruptions": [
+        {
+          "cut": "cycle-1-refill",
+          "pid": 78363,
+          "exit": -9,
+          "observed_sequence": 75,
+          "recovered_sequence": 75,
+          "clock": 172800,
+          "state_hash": "1b46c8d6437b89a60e3dc9c6381993033ab27d27adf833ec29520a5082706cf0"
+        },
+        {
+          "cut": "cycle-1-repair",
+          "pid": 78368,
+          "exit": -9,
+          "observed_sequence": 798,
+          "recovered_sequence": 798,
+          "clock": 2653560,
+          "state_hash": "a07293f5dc3bdfdd55984d37fb2160ba1bbbb2d1bd9503db0df5324d159205ae"
+        },
+        {
+          "cut": "cycle-1-settlement",
+          "pid": 78389,
+          "exit": -9,
+          "observed_sequence": 815,
+          "recovered_sequence": 815,
+          "clock": 2664001,
+          "state_hash": "9117d1ba491e06e60a0800ba5156e9ea4239ab9682bd7e4f69319fb171c21c7a"
+        },
+        {
+          "cut": "cycle-2-refill",
+          "pid": 78391,
+          "exit": -9,
+          "observed_sequence": 822,
+          "recovered_sequence": 822,
+          "clock": 2678400,
+          "state_hash": "ea48cf13045a886b084b7495532c3cdeb9cc6d01df975a055dbbde3fbb1916b5"
+        },
+        {
+          "cut": "cycle-2-repair",
+          "pid": 78394,
+          "exit": -9,
+          "observed_sequence": 1573,
+          "recovered_sequence": 1573,
+          "clock": 5245560,
+          "state_hash": "250547b649a3734e2d2a9d1d4f3075de590b7126a801a6fee171f0c573ee1fda"
+        },
+        {
+          "cut": "cycle-2-settlement",
+          "pid": 78404,
+          "exit": -9,
+          "observed_sequence": 1583,
+          "recovered_sequence": 1583,
+          "clock": 5256360,
+          "state_hash": "8ac57770f9aa8fe3ce2946bc42e8b2601fa62cff96768052dd0b7a80f63e5be3"
+        }
+      ]
+    },
+    {
+      "choice": "late",
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "day": 61,
+      "hash": "18eff97a37310158a4527b9077bafdd32014404e21b903ed73fddc778a38c5fe",
+      "sequence": 1588,
+      "identical_original_receipts": 1588,
+      "all_receipts_sha256": "646da69e0385129c234206eab3fd0396d846696079da56b4972cba3057df2877",
+      "identical_daily_road_proofs": 61,
+      "road_proofs_sha256": "5afbfba0ddbb26a4bbefdf82720d7efb3dce068224ec4fb15976480d5392d033",
+      "identical_engine_sha256": "8919263a10ed5749919ceaf053dc9632bb69e058bc02090e92f8fa1111343fd5",
+      "compared_fields_sha256": {
+        "payroll_and_timeline_claims": "34e9675c445ab3328a4cf660dc380eacf17f6a0aa6b89b55f8655196f62054d7",
+        "facility_work_and_wages": "bfcece360ab8e482e2414ff6468d9d0b8a3bf57015885c0c0990c389406a92c9",
+        "members_and_qualifications": "828caccb61140a5a0ddde77c853e6f6e7732bc7db0b58ba6545de088104574e8",
+        "inventories_and_lot_costs": "07ba8aad5d214d8b31e803201491bf6c218d117fc516f90296d5e0ee5929a692",
+        "accounts_and_protected_funds": "31f38c68cc0ec3ba569a0bdd152937ac1193fe8c14e465a4ba99eebb00fcff22",
+        "boot_and_fees": "28ac5bc72ca1fb7a74b2c037cb3f71416dfa393131079710b13570331b978537",
+        "capital_costs_and_depreciation": "8dd8b00d99e71e5db0647b913508fb6d2048b1869963cdf89d9317ddd2ebda47",
+        "town_sales_transport_and_tax": "d01b0cbd74d742a0e4763ce00c0073c4685c074a57be2f8fbbff651bdf2756fb",
+        "equipment_and_orders": "780f7f76ad95da50f30ccf40b456e8e06a64e8efe226c3c3c68691577679a434",
+        "venue_capacity_and_leases": "39927562b094f46af858a8e219e58a4769a9030ff5086fb03a0380921429deb8"
+      },
+      "interruptions": [
+        {
+          "cut": "cycle-1-refill",
+          "pid": 78444,
+          "exit": -9,
+          "observed_sequence": 99,
+          "recovered_sequence": 99,
+          "clock": 259170,
+          "state_hash": "9452107d6d920570d0829d02414ddc16782dfd5bccb5a34f08796b953285c12d"
+        },
+        {
+          "cut": "cycle-1-repair",
+          "pid": 78449,
+          "exit": -9,
+          "observed_sequence": 799,
+          "recovered_sequence": 799,
+          "clock": 2653560,
+          "state_hash": "5290df22ea3d3d029c793138d4c9740b317e6d239f67ec3ebb8f949a7182c0eb"
+        },
+        {
+          "cut": "cycle-1-settlement",
+          "pid": 78674,
+          "exit": -9,
+          "observed_sequence": 816,
+          "recovered_sequence": 816,
+          "clock": 2664001,
+          "state_hash": "f2b7726f608d36f37159130f1fe6aedcbd6a354df7934ac57761a184f5c70f13"
+        },
+        {
+          "cut": "cycle-2-refill",
+          "pid": 78694,
+          "exit": -9,
+          "observed_sequence": 947,
+          "recovered_sequence": 947,
+          "clock": 3110370,
+          "state_hash": "d254eea7b63a61eb5d3987696a0e112ffc22336ce849fafcb48c6c2e360e5d51"
+        },
+        {
+          "cut": "cycle-2-repair",
+          "pid": 78759,
+          "exit": -9,
+          "observed_sequence": 1573,
+          "recovered_sequence": 1573,
+          "clock": 5245560,
+          "state_hash": "d79ddff2db5a64287098b44d5df4c9c4ae0050e7260176ce68cfbed423864854"
+        },
+        {
+          "cut": "cycle-2-settlement",
+          "pid": 78964,
+          "exit": -9,
+          "observed_sequence": 1583,
+          "recovered_sequence": 1583,
+          "clock": 5256360,
+          "state_hash": "0fd3ace8d0478cf9c29634d609d594c85970829cac2271f4747d4d017052ce8e"
+        }
+      ]
+    }
+  ]
+}
