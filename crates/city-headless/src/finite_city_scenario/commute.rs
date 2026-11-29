@@ -21,12 +21,12 @@ const LATE: u64 = 115_051_005;
 const ENTER: u64 = 115_051_006;
 const WORK: u64 = 115_051_007;
 const EXIT: u64 = 115_051_008;
-const PAY: u64 = 115_051_009;
+pub(super) const PAY: u64 = 115_051_009;
 const ENTER_NOW: u64 = 115_051_010;
 const MISSED: u64 = 115_051_011;
 const CANCEL: u64 = 115_051_012;
 
-fn clock(s: &Store) -> Result<u64, String> {
+pub(super) fn clock(s: &Store) -> Result<u64, String> {
     Ok(s.engine()
         .map_err(err)?
         .timeline()
@@ -243,11 +243,7 @@ fn run_step(s: &mut Store, cmd: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub(super) fn run(path: &Path, args: &[String]) -> Result<Value, String> {
-    let mut s = Store::open(path, RULES).map_err(err)?;
-    if !committed(&mut s, MARKET_BASE + 61)? {
-        return Err("settle day 61 first".into());
-    }
+pub(super) fn verify_graph(s: &Store, path: &Path) -> Result<(), String> {
     let engine = s.engine().map_err(err)?;
     let view = engine.world().view();
     let town = view.town.ok_or("missing Town")?;
@@ -259,6 +255,15 @@ pub(super) fn run(path: &Path, args: &[String]) -> Result<Value, String> {
         town.profile.id,
     )
     .map_err(err)?;
+    Ok(())
+}
+
+pub(super) fn run(path: &Path, args: &[String]) -> Result<Value, String> {
+    let mut s = Store::open(path, RULES).map_err(err)?;
+    if !committed(&mut s, MARKET_BASE + 61)? {
+        return Err("settle day 61 first".into());
+    }
+    verify_graph(&s, path)?;
     match args {
         [cmd] if cmd == "status" => {}
         [cmd, role, account, door, op] if cmd == "register" => {

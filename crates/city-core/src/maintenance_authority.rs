@@ -93,12 +93,15 @@ impl Runtime {
         let (_, _, _, _, issued) = snap
             .maintenance_progress(self.opening.component)
             .ok_or(TxError::InvalidOperation)?;
-        if self.repair.as_deref().is_some_and(|repair| repair.inspection_shift.is_some()) {
-            // This shift authorizes only the third inspection, which consumes no stock.
-            return Ok(repair::next_order(snap)?.is_some_and(|order|
-                order.kind == m::DueKind::Inspection && order.ordinal == 3));
+        let repair = self.repair.as_deref();
+        if repair.is_some_and(|r| r.inspection_shift.is_some()) {
+            let Some(order) = repair::next_order(snap)? else { return Ok(false); };
+            if order.ordinal != 3 { return Ok(false); }
+            if order.kind == m::DueKind::Inspection { return Ok(true); }
+            if repair.is_none_or(|r| r.followup_shift.is_none()) { return Ok(false); }
         }
-        if let Some(reserved)=material::view(self)? {
+        let ordinal = if repair.is_some_and(|r| r.followup_shift.is_some()) { 3 } else { 2 };
+        if let Some(reserved)=material::view(self)?.filter(|v| v.purchase.quote.ordinal == ordinal) {
             let available=reserved.existing_remaining.checked_add(reserved.incoming_remaining).map_err(|_|TxError::Overflow)?;
             return Ok(available.value() >= snap.profile().service_material.value() - issued.value());
         }

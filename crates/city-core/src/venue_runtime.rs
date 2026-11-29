@@ -75,15 +75,15 @@ pub(crate) struct Runtime {
     pub facts: Rows<ActivityFacts, {v::MAX_USE_STATES}>,
 }
 impl Runtime {
-    fn service_offers(&self, world: &crate::assembly::World) -> Option<[Option<v::UseOffer>; 2]> {
+    fn service_offers(&self, world: &crate::assembly::World) -> Option<[Option<v::UseOffer>; 3]> {
         let facility = world.facility_work.as_deref()?;
         let maintenance = facility.maintenance.as_deref()?;
         let repair = maintenance.repair.as_deref()?;
         let terms = facility.state.opening().contracts.iter().flatten()
             .find(|c| c.id == maintenance.opening.contract_id)?;
         let original = *self.opening.offers.iter().find(|o| o.use_id == terms.venue_use_id)?;
-        let mut offers = [None; 2];
-        for (i, shift) in [repair.shift, repair.inspection_shift].into_iter().enumerate() {
+        let mut offers = [None; 3];
+        for (i, shift) in [repair.shift, repair.inspection_shift, repair.followup_shift].into_iter().enumerate() {
             if let Some(shift) = shift {
                 let mut offer = original;
                 offer.use_id = shift.operation;
@@ -100,7 +100,7 @@ impl Runtime {
     }
 
     pub(crate) fn offers(&self, world: &crate::assembly::World) -> Result<std::borrow::Cow<'_, [v::UseOffer]>, crate::transaction::TxError> {
-        let shifts = self.service_offers(world).unwrap_or([None; 2]);
+        let shifts = self.service_offers(world).unwrap_or([None; 3]);
         let count = shifts.iter().flatten().count();
         if count == 0 { return Ok(std::borrow::Cow::Borrowed(&self.opening.offers)); }
         let len = self.opening.offers.len() + count;

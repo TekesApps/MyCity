@@ -1386,7 +1386,8 @@ impl Engine {
         crate::maintenance_authority::material::view(m)
     }
     pub fn maintenance_summary(&self)->Option<crate::maintenance_authority::View>{self.world.facility_work.as_deref().and_then(|r|r.maintenance.as_deref()).and_then(crate::maintenance_authority::view)}
-    pub fn inspection_commute_plan(&self,op:u64)->Result<(u64,u64),TxError>{crate::commute::plan(&self.world,op)}
+    pub fn inspection_commute_plan(&self,op:u64)->Result<(u64,u64),TxError>{crate::commute::plan(&self.world,None,op)}
+    pub fn commute_plan(&self,shift:u64,op:u64)->Result<(u64,u64),TxError>{crate::commute::plan(&self.world,Some(shift),op)}
     pub fn commute(&self)->Option<&crate::commute::State>{self.world.facility_work.as_deref()?.commute.as_deref()}
     pub fn facility_work_is_authenticated(&self)->bool{self.world.facility_work.as_deref().is_none_or(|r|r.is_ready())}
     pub fn facility_work_registration(&self)->Option<[u8;32]>{self.world.facility_work.as_deref().map(|r|r.registration().expect("validated facility registration"))}
@@ -4332,7 +4333,7 @@ impl Engine {
                     created_tokens[action_index] = token;
                 }
                 Action::Venue { use_id, command } => {
-                    if crate::facility_authority::commute_inspection_use(&self.world)==Some(use_id) {
+                    if crate::commute::requires_arrival(&self.world,use_id) {
                         if let crate::venue_runtime::Command::Enter{occurred_at,..}=command {
                             let at=crate::education_authority::completed(timeline.as_ref())?;
                             if occurred_at!=at{return Err(TxError::InvalidOperation);}
@@ -4549,8 +4550,7 @@ impl Engine {
             .actions
             .iter()
             .any(|a| matches!(a, Action::Timeline { .. } | Action::ContinuousSupply { .. } | Action::FacilityWork{..} | Action::Commute{..}) || (self.world.facility_work.is_some()&&matches!(a,Action::Venue{command:crate::venue_runtime::Command::SafeExit{..},..}|Action::SettleExit{..})))
-            || facility_work.as_deref().and_then(|f| f.commute.as_deref()).and_then(|s| s.trip)
-                .and_then(|t| t.arrival).is_some_and(|a| a.operation == env.operation_id)
+            || facility_work.as_deref().and_then(|f| f.commute.as_deref()).is_some_and(|s| s.arrived_by(env.operation_id))
             // A real V2 product move also advances the original source's
             // recorded operation. Keep its existing game clock in the receipt
             // so an immediate checkpoint can reopen that same saved state.
@@ -5898,11 +5898,12 @@ fn prepare_service_material(
                 let i=stage_stock(world,stocks,world.stock_ref(old.stock).map_err(|_|TxError::InvalidHandle)?)?;
                 consume_stock(&mut stocks[i].1,old.quantity,old.basis)?;
             }
-            repair.purchase=Some(Purchase{quote,ordered:ticket,received:None});
+            let slot=if quote.ordinal==3 {&mut repair.third_purchase} else {&mut repair.purchase};
+            *slot=Some(Purchase{quote,ordered:ticket,received:None});
         }
         Command::ReceiveServiceMaterial{contract_id,order_operation}=>{
             if !matches!(caller,Caller::Account(id) if id==project.contractor){return Err(TxError::Unauthorized);}
-            let purchase=repair.purchase.as_mut().ok_or(TxError::InvalidOperation)?;
+            let purchase=repair.third_purchase.as_mut().or(repair.purchase.as_mut()).ok_or(TxError::InvalidOperation)?;
             let quote=purchase.quote;
             if quote.contract!=contract_id || purchase.ordered.operation!=order_operation || purchase.received.is_some(){
                 return Err(TxError::InvalidOperation);

@@ -23,6 +23,10 @@ pub(crate) struct Repair {
     pub purchase: Option<super::material::Purchase>,
     #[serde(default, skip_serializing_if="Option::is_none")]
     pub inspection_shift: Option<super::ServiceShift>,
+    #[serde(default, skip_serializing_if="Option::is_none")]
+    pub third_purchase: Option<super::material::Purchase>,
+    #[serde(default, skip_serializing_if="Option::is_none")]
+    pub followup_shift: Option<super::ServiceShift>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -139,7 +143,7 @@ pub(crate) fn next_order(s: &m::Snapshot) -> Result<Option<Order>, TxError> {
 
 impl Repair {
     pub(crate) fn current_shift(&self) -> Option<super::ServiceShift> {
-        self.inspection_shift.or(self.shift)
+        self.followup_shift.or(self.inspection_shift).or(self.shift)
     }
 
     pub(crate) fn begin(&mut self, activity: u64, use_id: u64) -> Result<(), TxError> {

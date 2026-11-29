@@ -1,4 +1,4 @@
-//! The registered household's trip to its dated electrical inspection on the finite WALK graph.
+//! The registered household's trip to its dated electrical maintenance shifts on the finite WALK graph.
 mod assets;
 mod route;
 
@@ -72,6 +72,8 @@ pub struct State {
     pub permit_version: u64,
     pub signatures: [Option<Stamp>; 3],
     pub trip: Option<Trip>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub followup_trip: Option<Trip>,
 }
 
 impl Authority {
@@ -136,10 +138,27 @@ fn binding(world: &World, op: u64) -> Result<(State, [u32; 3], WalkRoute), TxErr
             permit_version: venue.permit_version,
             signatures: [None; 3],
             trip: None,
+            followup_trip: None,
         },
         [route.origin_owner, unit.owner_account, venue.owner],
         route,
     ))
+}
+
+fn duties(f: &facility::Runtime) -> [Option<crate::maintenance_authority::ServiceShift>; 2] {
+    f.maintenance
+        .as_deref()
+        .and_then(|m| m.repair.as_deref())
+        .map_or([None; 2], |r| [r.inspection_shift, r.followup_shift])
+}
+
+pub(crate) fn requires_arrival(world: &World, shift: u64) -> bool {
+    world.facility_work.as_deref().is_some_and(|f| {
+        duties(f)
+            .into_iter()
+            .flatten()
+            .any(|d| d.operation == shift)
+    })
 }
 
 pub(crate) fn prepare(
@@ -162,11 +181,7 @@ pub(crate) fn prepare(
     let (current, owners, route) = binding(world, op)?;
     let source = facility::member_source(f, ledger, op, at)?;
     let c = terms(world)?;
-    let inspection = f
-        .maintenance
-        .as_deref()
-        .and_then(|m| m.repair.as_deref())
-        .and_then(|r| r.inspection_shift);
+    let duties = duties(f);
     let s = f.commute.get_or_insert_with(|| Box::new(current.clone()));
     if (s.lease, s.permit_version, s.profile_sha256)
         != (
@@ -191,8 +206,10 @@ pub(crate) fn prepare(
             s.signatures[i] = Some(stamp);
         }
         Command::Depart { shift } => {
-            let duty = inspection
-                .filter(|d| d.operation == shift)
+            let (index, duty) = duties
+                .into_iter()
+                .enumerate()
+                .find_map(|(index, duty)| duty.filter(|d| d.operation == shift).map(|d| (index, d)))
                 .ok_or(TxError::InvalidOperation)?;
             if actor != c.employee_account || s.signatures.iter().any(Option::is_none) {
                 return Err(TxError::Unauthorized);
@@ -205,7 +222,12 @@ pub(crate) fn prepare(
             if !reserved {
                 return Err(TxError::Lease);
             }
-            if s.trip.is_some() {
+            let slot = if index == 0 {
+                &mut s.trip
+            } else {
+                &mut s.followup_trip
+            };
+            if slot.is_some() {
                 return Err(TxError::InvalidOperation);
             }
             let earliest = at.checked_add(route.seconds).ok_or(TxError::Overflow)?;
@@ -224,7 +246,7 @@ pub(crate) fn prepare(
             *ledger = begin
                 .into_next(ledger)
                 .map_err(|_| TxError::InvalidOperation)?;
-            s.trip = Some(Trip {
+            *slot = Some(Trip {
                 shift,
                 starts: duty.starts,
                 ends: duty.ends,
@@ -237,8 +259,8 @@ pub(crate) fn prepare(
             });
         }
         Command::EndMissedTrip { shift } => {
-            let t = s.trip.as_mut().ok_or(TxError::InvalidOperation)?;
-            if actor != c.employee_account || t.shift != shift || at < t.ends {
+            let t = s.trip_mut(shift).ok_or(TxError::InvalidOperation)?;
+            if actor != c.employee_account || at < t.ends {
                 return Err(TxError::Unauthorized);
             }
             finish(ledger, source, t)?;
@@ -279,9 +301,9 @@ pub(crate) fn arrive(
     let t = f
         .commute
         .as_deref_mut()
-        .and_then(|s| s.trip.as_mut())
+        .and_then(|s| s.trip_mut(shift))
         .ok_or(TxError::Unauthorized)?;
-    if t.shift != shift || at < t.earliest_arrival || at < t.starts || at >= t.ends {
+    if at < t.earliest_arrival || at < t.starts || at >= t.ends {
         return Err(TxError::Unauthorized);
     }
     finish(l, source, t)?;
@@ -298,10 +320,12 @@ pub(crate) fn validate_members(s: Option<&State>, ledger: &members::Ledger) -> R
         .active()
         .iter()
         .filter(|a| a.kind == members::Kind::Commute);
-    let trip = s
-        .and_then(|s| s.trip)
+    let trips = s
+        .into_iter()
+        .flat_map(|s| [s.trip, s.followup_trip])
+        .flatten()
         .filter(|t| t.arrival.is_none() && t.missed.is_none());
-    if let Some(t) = trip {
+    for t in trips {
         let a = rows.next().ok_or(TxError::InvalidOperation)?;
         if a.id != t.activity
             || a.owner != t.shift
@@ -319,7 +343,21 @@ pub(crate) fn validate_members(s: Option<&State>, ledger: &members::Ledger) -> R
 }
 
 impl State {
-    pub(crate) fn stamps(&self) -> [Option<Stamp>; 6] {
+    fn trip_mut(&mut self, shift: u64) -> Option<&mut Trip> {
+        [&mut self.trip, &mut self.followup_trip]
+            .into_iter()
+            .filter_map(Option::as_mut)
+            .find(|t| t.shift == shift)
+    }
+
+    pub(crate) fn arrived_by(&self, op: u64) -> bool {
+        [self.trip, self.followup_trip]
+            .into_iter()
+            .flatten()
+            .any(|t| t.arrival.is_some_and(|a| a.operation == op))
+    }
+
+    pub(crate) fn stamps(&self) -> [Option<Stamp>; 9] {
         let t = self.trip;
         [
             self.signatures[0],
@@ -328,6 +366,9 @@ impl State {
             t.map(|v| v.departure),
             t.and_then(|v| v.arrival),
             t.and_then(|v| v.missed),
+            self.followup_trip.map(|v| v.departure),
+            self.followup_trip.and_then(|v| v.arrival),
+            self.followup_trip.and_then(|v| v.missed),
         ]
     }
 
@@ -338,13 +379,15 @@ impl State {
         r: &JournalRecord,
     ) -> Result<(), TxError> {
         let stamp = self.stamps()[i].ok_or(TxError::InvalidOperation)?;
+        let trip = if i < 6 { self.trip } else { self.followup_trip };
         let (base, owners, path) = binding(
             world,
-            self.trip.map_or(stamp.operation, |t| t.departure.operation),
+            trip.map_or(stamp.operation, |t| t.departure.operation),
         )?;
         let mut expected = base;
         expected.signatures = self.signatures;
         expected.trip = self.trip;
+        expected.followup_trip = self.followup_trip;
         if *self != expected || stamp.actor != r.actor {
             return Err(TxError::InvalidOperation);
         }
@@ -356,14 +399,12 @@ impl State {
                         command: authority(i).registration(),
                     })
         } else {
-            let t = self.trip.ok_or(TxError::InvalidOperation)?;
-            let duty = world
+            let t = trip.ok_or(TxError::InvalidOperation)?;
+            let f = world
                 .facility_work
                 .as_deref()
-                .and_then(|f| f.maintenance.as_deref())
-                .and_then(|m| m.repair.as_deref())
-                .and_then(|r| r.inspection_shift)
                 .ok_or(TxError::InvalidOperation)?;
+            let duty = duties(f)[usize::from(i >= 6)].ok_or(TxError::InvalidOperation)?;
             if t.route != path
                 || self.signatures.iter().any(Option::is_none)
                 || (t.shift, t.starts, t.ends) != (duty.operation, duty.starts, duty.ends)
@@ -372,15 +413,15 @@ impl State {
             {
                 return Err(TxError::InvalidOperation);
             }
-            match i {
-                3 => {
+            match (i - 3) % 3 {
+                0 => {
                     r.actor == terms(world)?.employee_account
                         && action
                             == Some(Action::Commute {
                                 command: Command::Depart { shift: t.shift },
                             })
                 }
-                4 => {
+                1 => {
                     stamp.at >= t.earliest_arrival
                         && stamp.at >= t.starts
                         && stamp.at < t.ends
@@ -388,7 +429,8 @@ impl State {
                         && matches!(action,Some(Action::Venue{use_id,command:Venue::Enter{occurred_at,..}})if use_id==t.shift && occurred_at==stamp.at)
                 }
                 _ => {
-                    stamp.at >= t.ends
+                    r.actor == terms(world)?.employee_account
+                        && stamp.at >= t.ends
                         && t.arrival.is_none()
                         && action
                             == Some(Action::Commute {
@@ -405,7 +447,7 @@ impl State {
     }
 }
 
-pub(crate) fn plan(world: &World, op: u64) -> Result<(u64, u64), TxError> {
+pub(crate) fn plan(world: &World, shift: Option<u64>, op: u64) -> Result<(u64, u64), TxError> {
     let f = world
         .facility_work
         .as_deref()
@@ -417,12 +459,12 @@ pub(crate) fn plan(world: &World, op: u64) -> Result<(u64, u64), TxError> {
     {
         return Err(TxError::Unauthorized);
     }
-    let shift = f
-        .maintenance
-        .as_deref()
-        .and_then(|m| m.repair.as_deref())
-        .and_then(|r| r.inspection_shift)
-        .ok_or(TxError::InvalidOperation)?;
+    let shifts = duties(f);
+    let shift = match shift {
+        Some(id) => shifts.into_iter().flatten().find(|s| s.operation == id),
+        None => shifts[0],
+    }
+    .ok_or(TxError::InvalidOperation)?;
     let (_, _, route) = binding(world, op)?;
     Ok((shift.starts, route.seconds))
 }

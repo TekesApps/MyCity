@@ -50,7 +50,12 @@ pub struct MaterialQuote {
 
 impl MaterialQuote {
     pub fn sha256(self)->Result<[u8;32],TxError>{
-        Ok(Sha256::digest(serde_json::to_vec(&("second-service-material-v1",self))
+        let domain=match self.ordinal {
+            2=>"second-service-material-v1",
+            3=>"third-service-material-v1",
+            _=>return Err(TxError::InvalidOperation),
+        };
+        Ok(Sha256::digest(serde_json::to_vec(&(domain,self))
             .map_err(|_|TxError::InvalidOperation)?).into())
     }
 
@@ -98,7 +103,7 @@ pub struct MaterialView {
 }
 
 pub(crate) fn view(runtime:&super::Runtime)->Result<Option<MaterialView>,TxError>{
-    let Some(purchase)=runtime.repair.as_ref().and_then(|r|r.purchase) else {return Ok(None);};
+    let Some(purchase)=runtime.repair.as_ref().and_then(|r|r.third_purchase.or(r.purchase)) else {return Ok(None);};
     let snap=runtime.snapshot.as_ref().ok_or(TxError::InvalidOperation)?;
     let (_,_,done,_,partial)=snap.maintenance_progress(runtime.opening.component).ok_or(TxError::InvalidOperation)?;
     let issued=if done>=purchase.quote.ordinal {snap.profile().service_material}else{partial};
@@ -119,18 +124,25 @@ pub(crate) fn quote(world:&World,contract:u64,source:u32)->Result<MaterialQuote,
     let m=f.maintenance.as_deref().ok_or(TxError::InvalidOperation)?;
     let snap=m.snapshot.as_ref().ok_or(TxError::InvalidOperation)?;
     let project=world.construction.as_ref().ok_or(TxError::InvalidOperation)?;
-    if m.opening.version!=super::REPAIR_VERSION || m.opening.contract_id!=contract || !m.is_suspended()
-        || m.repair.as_ref().is_none_or(|r|r.purchase.is_some())
-        || f.state.records().iter().flatten().find(|r|r.contract_id==contract)
-            .is_none_or(|r|r.phase!=crate::facility_work::Phase::Stopped) {return Err(TxError::InvalidOperation);}
+    let repair=m.repair.as_deref().ok_or(TxError::InvalidOperation)?;
+    let row=f.state.records().iter().flatten().find(|r|r.contract_id==contract).ok_or(TxError::InvalidOperation)?;
+    if m.opening.version!=super::REPAIR_VERSION || m.opening.contract_id!=contract || !m.is_suspended() {
+        return Err(TxError::InvalidOperation);
+    }
     let due=repair::next_order(snap)?.ok_or(TxError::InvalidOperation)?;
-    if due.ordinal!=2{return Err(TxError::InvalidOperation);}
     let (_,_,done,_,issued)=snap.maintenance_progress(m.opening.component).ok_or(TxError::InvalidOperation)?;
+    use crate::facility_work::Phase;
+    match (done,due.ordinal,row.phase) {
+        (1,2,Phase::Stopped) if repair.purchase.is_none()=>{},
+        (2,3,Phase::Stopped|Phase::Active) if due.kind==crate::asset_maintenance::DueKind::MinimumService
+            && repair.third_purchase.is_none()=>{},
+        _=>return Err(TxError::InvalidOperation),
+    }
     let need=snap.profile().service_material.checked_sub(issued).map_err(|_|TxError::Stock)?;
     let get=|id:u32|world.stock_handle(id).ok().and_then(|h|world.stocks.get(h).ok()).copied().ok_or(TxError::Stock);
     let buyer=get(m.opening.material_stock)?;
     let seller=get(source)?;
-    if done!=1 || buyer.quantity>=need || source==buyer.id || project.owner==project.contractor
+    if buyer.quantity>=need || source==buyer.id || project.owner==project.contractor
         || buyer.owner!=world.account_handle(project.owner).map_err(|_|TxError::InvalidHandle)?
         || seller.owner!=world.account_handle(project.contractor).map_err(|_|TxError::InvalidHandle)?
         || world.boot.as_ref().is_some_and(|b|b.governs(source))

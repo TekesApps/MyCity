@@ -4,6 +4,7 @@ mod market;
 mod opening;
 mod renewal;
 mod second_service;
+mod third_service;
 mod shared_equipment;
 mod water;
 use mycity_core::{
@@ -518,13 +519,16 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 }
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
+    if let [_, _, path, group, cmd] = args {
+        if group == "third-service" { return third_service::run(Path::new(path),cmd); }
+    }
     if let [_, _, path, group, steps @ ..] = args {
         if group == "commute" {
             return commute::run(Path::new(path), steps);
         }
     }
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status|commute STEP (see docs/jprod-day61-integration.md)".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status|commute STEP|third-service STEP (see docs/jprod-day61-integration.md)".into());
     };
     let cmd = command.as_str();
     let path = Path::new(path);

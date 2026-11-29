@@ -1,0 +1,194 @@
+{
+  "exe_sha256": "01a07d651e924cceb561ce842a3791ad296b0c30b2deab2993e546c744fe711d",
+  "runs": [
+    {
+      "origin": "on-time",
+      "original_engine_sha256": "d19d1cc5cb9b5dce87d06060dd8d231b6c26c4bafc5fa9b06742602f23f0a591",
+      "original_receipts_sha256": "aa8554b5be4f87857e9482692f7e870b57f8e6669a7de04f0536253c9c327ddb",
+      "sequence": 2364,
+      "receipts_sha256": "5e803a525dd4fde2536bde6269a9f415ba3f5c22e7c76fa22bdaff478a2693e4",
+      "engine_sha256": "2d8d8ddca689ce8f4371ca0630ca221bdccdc21caa6a7e8406ceb72ff8060214",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 26400,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 26400,
+        "phase": "stopped",
+        "settled": 7842360,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 11880
+      },
+      "maintenance": {
+        "at": 7842360,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9700,
+        "crew_assessment_operation": 115052001,
+        "delivery_serial": 10,
+        "due": false,
+        "inspection_work": 0,
+        "inspections_completed": 3,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 3,
+        "strategy_version": 3,
+        "suspended": false
+      },
+      "equipment": {
+        "capacity": 2,
+        "id": 81,
+        "occupied": 0,
+        "reserved": 0
+      },
+      "supplier_stock": 599950,
+      "owner_stock": 0,
+      "accounts": {
+        "1": 1011809,
+        "2": 210640,
+        "3": 598391,
+        "4": 1229920,
+        "7": 49240
+      },
+      "capital": {
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "basis": 28916,
+        "stopped_at": null,
+        "charged_at": 7776000,
+        "charged": 1200,
+        "charge_operation": 21030090,
+        "stop_operation": 0,
+        "last_change_operation": 22002357,
+        "subsequent_expense": 26445,
+        "charged_subsequent_expense": 17635,
+        "retirement_operation": 0,
+        "retired_at": null,
+        "retirement_cost": 0,
+        "charged_retirement_cost": 0
+      },
+      "original_operations": [
+        115052001,
+        115052002,
+        115052003,
+        115052004,
+        115052006,
+        115052007,
+        115052008,
+        115052009,
+        115052010,
+        115052011,
+        115052012,
+        115052013,
+        115052014
+      ],
+      "recovered_after_material_refusal": true,
+      "checkpoints": [
+        "road",
+        "ordered",
+        "received",
+        "servicing"
+      ]
+    },
+    {
+      "origin": "late",
+      "original_engine_sha256": "6a63417e2de217d0c5b01fc8c478e5b79c3df2c3b5b1d4dbf214cb110f4d4543",
+      "original_receipts_sha256": "5fdf2ce92110b2b1fa8c8c4ef02f75c6a6113be4d9a2b956751a102e5a8890ad",
+      "sequence": 2363,
+      "receipts_sha256": "200e4eebd00fc52492e17caaf761f39465ebf4446cb20b3e0f07f2e545310770",
+      "engine_sha256": "cfe81decd4f8359fe1966f3770c233cea3c8e3c1b2d12283536793d640d3c9cd",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 26400,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 26400,
+        "phase": "stopped",
+        "settled": 7842480,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 11880
+      },
+      "maintenance": {
+        "at": 7842480,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9700,
+        "crew_assessment_operation": 115052001,
+        "delivery_serial": 11,
+        "due": false,
+        "inspection_work": 0,
+        "inspections_completed": 3,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 3,
+        "strategy_version": 3,
+        "suspended": false
+      },
+      "equipment": {
+        "capacity": 2,
+        "id": 81,
+        "occupied": 0,
+        "reserved": 0
+      },
+      "supplier_stock": 600000,
+      "owner_stock": 63,
+      "accounts": {
+        "1": 1010606,
+        "2": 212481,
+        "3": 598278,
+        "4": 1229900,
+        "7": 48735
+      },
+      "capital": {
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "basis": 28916,
+        "stopped_at": null,
+        "charged_at": 7776000,
+        "charged": 1200,
+        "charge_operation": 21030090,
+        "stop_operation": 0,
+        "last_change_operation": 22002356,
+        "subsequent_expense": 26475,
+        "charged_subsequent_expense": 17650,
+        "retirement_operation": 0,
+        "retired_at": null,
+        "retirement_cost": 0,
+        "charged_retirement_cost": 0
+      },
+      "original_operations": [
+        115052001,
+        115052002,
+        115052003,
+        115052004,
+        115052005,
+        115052009,
+        115052010,
+        115052011,
+        115052012,
+        115052013,
+        115052014
+      ],
+      "recovered_after_material_refusal": false,
+      "checkpoints": [
+        "road",
+        "inspection-complete",
+        "servicing"
+      ]
+    }
+  ]
+}
