@@ -29,6 +29,8 @@ pub(crate) struct Runtime { version:u32, pub(crate) state:w::Runtime, begin_revi
     pub(crate) maintenance:Option<Box<crate::maintenance_authority::Runtime>>,
     #[serde(default,skip_serializing_if="Option::is_none")]
     pub(crate) commute:Option<Box<crate::commute::State>>,
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub(crate) production_supply:Option<Box<crate::transaction::production_supply::Purchase>>,
     #[serde(skip)] ready:bool }
 #[derive(Clone,Copy,Debug,Serialize,Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -46,7 +48,7 @@ fn root_encoded_bound()->Result<usize,TxError>{
 }
 impl Runtime {
     pub(crate) const fn owned_bytes()->usize{std::mem::size_of::<Self>()}
-    pub(crate) fn total_owned_bytes(&self)->usize{Self::owned_bytes()+self.commute.as_deref().map_or(0,std::mem::size_of_val)+self.maintenance.as_deref().map_or(0,|m|m.owned_bytes())}
+    pub(crate) fn total_owned_bytes(&self)->usize{Self::owned_bytes()+self.production_supply.as_deref().map_or(0,std::mem::size_of_val)+self.commute.as_deref().map_or(0,std::mem::size_of_val)+self.maintenance.as_deref().map_or(0,|m|m.owned_bytes())}
     pub(crate) fn is_ready(&self)->bool{self.ready}
     pub(crate) fn registration(&self)->Result<[u8;32],TxError>{if self.version==AUTHORITY_VERSION{digest(&("facility-work-authority-v2",self.version,self.state.opening()))}
         else{digest(&("facility-work-authority-v3",self.version,self.state.opening(),self.maintenance.as_ref().map(|m|m.opening)))}}
@@ -317,7 +319,7 @@ pub(crate) fn initialize(input:Opening,world:&World)->Result<Box<Runtime>,String
     let state=w::Runtime::new(opening).map_err(|_|"facility_opening_state")?;
     if Runtime::owned_bytes()>MAX_OWNED_BYTES{return Err("facility_owned_budget".into());}
     let maintenance=input.maintenance.map(|m|Box::new(crate::maintenance_authority::Runtime::new(m)));
-    let result=Box::new(Runtime{version:expected_version,state,begin_revisions:[None;4],runs:[None;4],income_window_anchor:None,maintenance,commute:None,ready:true});
+    let result=Box::new(Runtime{version:expected_version,state,begin_revisions:[None;4],runs:[None;4],income_window_anchor:None,maintenance,commute:None,production_supply:None,ready:true});
     if result.total_owned_bytes()>MAX_OWNED_BYTES{return Err("maintenance_owned_budget".into());}Ok(result)
 }
 pub(crate) fn check_peak(base:usize,limit:usize)->Result<(),TxError>{
@@ -760,7 +762,9 @@ pub(crate) fn settle_repair(
 fn maintenance_hash(m:&crate::maintenance_authority::Runtime)->Result<[u8;32],TxError>{digest(&("actual-maintenance-state-v1",m))}
 const COMMUTE_ANCHOR:usize=26;
 const FOLLOWUP_COMMUTE_ANCHOR:usize=35;
-pub const MAX_ANCHORS:usize=FOLLOWUP_COMMUTE_ANCHOR+3;
+const SUPPLY_ORDER:usize=FOLLOWUP_COMMUTE_ANCHOR+3;
+const SUPPLY_DELIVERY:usize=SUPPLY_ORDER+1;
+pub const MAX_ANCHORS:usize=SUPPLY_DELIVERY+1;
 const INSPECTION_SHIFT_ANCHOR: usize = 25;
 const FOLLOWUP_SHIFT_ANCHOR: usize = 32;
 // The maintenance opening excludes continuous production. Its original receipts use
@@ -779,6 +783,10 @@ const THIRD_MATERIAL_DELIVERY:usize=34;
 pub struct RestoreCheck {fingerprint:[u8;32],checked:[bool;MAX_ANCHORS]}
 fn anchors(r:&Runtime)->[Option<w::EventRef>;MAX_ANCHORS]{
     let mut out=[None;MAX_ANCHORS];
+    if let Some(p)=r.production_supply.as_deref(){
+        let stamp=|t:crate::maintenance_authority::material::Ticket|w::EventRef{ordinal:0,operation_id:t.operation,occurred_at:t.at};
+        out[SUPPLY_ORDER]=Some(stamp(p.ordered)); out[SUPPLY_DELIVERY]=p.received.map(stamp);
+    }
     if let Some(s)=r.commute.as_deref(){
         for (i,stamp) in s.stamps().into_iter().enumerate(){
             let slot=if i<6{COMMUTE_ANCHOR+i}else{FOLLOWUP_COMMUTE_ANCHOR+i-6};
@@ -847,6 +855,12 @@ pub(crate) fn check_restore(world:&World,c:&mut RestoreCheck,index:usize,record:
     if (COMMUTE_ANCHOR..COMMUTE_ANCHOR+6).contains(&index)||(FOLLOWUP_COMMUTE_ANCHOR..FOLLOWUP_COMMUTE_ANCHOR+3).contains(&index) {
         let slot=if index<FOLLOWUP_COMMUTE_ANCHOR{index-COMMUTE_ANCHOR}else{index-FOLLOWUP_COMMUTE_ANCHOR+6};
         r.commute.as_deref().ok_or(TxError::InvalidOperation)?.check_receipt(world,slot,record)?;
+    } else if index==SUPPLY_ORDER || index==SUPPLY_DELIVERY {
+        use crate::transaction::production_supply::Command as Supply;
+        let p=r.production_supply.as_deref().ok_or(TxError::InvalidOperation)?;
+        let (actor,cmd)=if index==SUPPLY_ORDER {(p.quote.buyer,Supply::Order{recipe:p.quote.recipe,source:p.quote.lot.stock,quote_sha256:p.quote.sha256()?})}
+            else {(p.quote.seller,Supply::Deliver{order:p.ordered.operation})};
+        if record.actor!=actor || record.actions[0]!=Some(Action::ProductionSupply{command:cmd}){return Err(TxError::InvalidOperation);}
     } else if index==16 {
         if !(r.maintenance.as_deref().is_some_and(|m|m.repair.is_some()) && anchors(r)[RESUME_ANCHOR]==Some(a)) && !anchors(r)[..16].iter().flatten().any(|v|*v==a){return Err(TxError::InvalidOperation);}
         // The matching concrete event anchor is also mandatory and checked.

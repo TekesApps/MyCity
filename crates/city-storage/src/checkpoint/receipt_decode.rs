@@ -95,6 +95,7 @@ fn action_raw(
         ServiceDelivery,
         FacilityWork,
         Commute,
+        ProductionSupply,
         ContinuousSupply,
         Qualification,
         Education,
@@ -139,6 +140,10 @@ fn action_raw(
         Kind::FacilityWork => {
             let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;
             Ok(Output::FacilityWork{command:reader::decode(fields.raw(1)?,scratch)?})
+        }
+        Kind::ProductionSupply => {
+            let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;
+            Ok(Output::ProductionSupply{command:reader::decode(fields.raw(1)?,scratch)?})
         }
         Kind::Commute => {
             let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;
@@ -490,6 +495,7 @@ fn timeline(
         Lend,
         AddPayroll,
         RenewPayroll,
+        RenewEquippedPayroll,
         StopWork,
         ChangeCycle,
         Terminate,
@@ -554,6 +560,15 @@ fn timeline(
                 position: fields.get(1, scratch)?,
                 id: fields.get(2, scratch)?,
                 ends_at: fields.get(3, scratch)?,
+            })
+        }
+        Kind::RenewEquippedPayroll => {
+            let fields = Fields::parse(raw, &["kind", "position", "id", "ends_at", "token"], false, scratch)?;
+            Ok(Output::RenewEquippedPayroll {
+                position: fields.get(1, scratch)?,
+                id: fields.get(2, scratch)?,
+                ends_at: fields.get(3, scratch)?,
+                token: fields.get(4, scratch)?,
             })
         }
         Kind::StopWork => {

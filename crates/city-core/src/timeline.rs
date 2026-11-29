@@ -413,6 +413,12 @@ pub enum Command {
         id: u32,
         ends_at: u64,
     },
+    RenewEquippedPayroll {
+        position: u32,
+        id: u32,
+        ends_at: u64,
+        token: crate::transaction::CapacityToken,
+    },
     StopWork {
         id: u32,
     },

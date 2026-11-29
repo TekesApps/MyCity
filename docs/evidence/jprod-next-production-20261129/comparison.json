@@ -1,0 +1,482 @@
+{
+  "on-time": {
+    "daily": {
+      "91": {
+        "day": 91,
+        "sold": 0,
+        "wages": 0,
+        "shift_work_seconds": 0,
+        "goods": 0,
+        "freight": 0,
+        "power_cost": 0,
+        "raw_basis": 0,
+        "service_cost": 8810,
+        "tax": 0,
+        "paid_tax": 0,
+        "retained": -24044,
+        "accounts": {
+          "1": 1011809,
+          "2": 210640,
+          "3": 598391,
+          "4": 1229920,
+          "7": 49240
+        },
+        "stocks": {
+          "1": [
+            599950,
+            239980
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            187000,
+            342
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      },
+      "92": {
+        "day": 92,
+        "sold": 100,
+        "wages": 80,
+        "shift_work_seconds": 28800,
+        "goods": 1000,
+        "freight": 700,
+        "power_cost": 100,
+        "raw_basis": 40,
+        "service_cost": 0,
+        "tax": 390,
+        "paid_tax": 0,
+        "retained": -23654,
+        "accounts": {
+          "1": 1012509,
+          "2": 209020,
+          "3": 598491,
+          "4": 1229960,
+          "7": 50020
+        },
+        "stocks": {
+          "1": [
+            599850,
+            239940
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            87000,
+            159
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      },
+      "93": {
+        "day": 93,
+        "sold": 0,
+        "wages": 0,
+        "shift_work_seconds": 0,
+        "goods": 0,
+        "freight": 0,
+        "power_cost": 0,
+        "raw_basis": 0,
+        "service_cost": 0,
+        "tax": 0,
+        "paid_tax": 390,
+        "retained": -23654,
+        "accounts": {
+          "1": 1012899,
+          "2": 209020,
+          "3": 598491,
+          "4": 1229960,
+          "7": 49630
+        },
+        "stocks": {
+          "1": [
+            599850,
+            239940
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            87000,
+            159
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      }
+    },
+    "source_sequence": 2364,
+    "sequence": 2436,
+    "engine_sha256": "5db97f6161c8abd06dfedcfcbbfa04abfb6e1b8fa02dd0c81fc5c2dc0a8887e1",
+    "receipts_sha256": "4b3a4306aaf9784b50cf6351ae2f71100f224c8589b12bb98a098e03a195f0c2",
+    "original_operations": [
+      115053001,
+      115053002,
+      115053003,
+      115053004,
+      115053005,
+      115053006,
+      115053007,
+      21030091,
+      21030092,
+      21030093
+    ],
+    "road_proofs": {
+      "91": "506b0b75532a6665b14c2347ee9d02b584ebe2b67cbba3b70534fc7354f84ae2",
+      "92": "3c36e2ddb0169cb7cbff1eb3facf8b73cddb0f9a564da58956f385b2947f02a6",
+      "93": "92b63d50c8aafb1423520fe811ff14f446fd4a6946afba07f7eb559dcab6fb14"
+    },
+    "reopened": [
+      "work-midpoint",
+      "close-midpoint"
+    ],
+    "mid_shift": {
+      "accrued": 40,
+      "billed": 0,
+      "last_accrual": 7909200,
+      "next_due": 7948800,
+      "occurrences": 0,
+      "paid": 0,
+      "pending_cycle": null,
+      "remainder": 0,
+      "spec": {
+        "cycle": {
+          "kind": "daily"
+        },
+        "ends_at": 7948800,
+        "home_city": 0,
+        "hourly_cents": 10,
+        "id": 25,
+        "payee": 2,
+        "payer": 7
+      },
+      "started": 7862400,
+      "work_seconds": 14400,
+      "working": true
+    },
+    "partial_close": {
+      "at": 7948800,
+      "cursor": 2,
+      "lane": 0,
+      "last_complete": 7948799,
+      "page_paid": 0,
+      "page_sources": 0,
+      "phase": "P0",
+      "serial": 2235,
+      "target": 7948800
+    }
+  },
+  "late": {
+    "daily": {
+      "91": {
+        "day": 91,
+        "sold": 0,
+        "wages": 0,
+        "shift_work_seconds": 0,
+        "goods": 0,
+        "freight": 0,
+        "power_cost": 0,
+        "raw_basis": 0,
+        "service_cost": 8825,
+        "tax": 0,
+        "paid_tax": 0,
+        "retained": -24486,
+        "accounts": {
+          "1": 1010606,
+          "2": 212481,
+          "3": 598278,
+          "4": 1229900,
+          "7": 48735
+        },
+        "stocks": {
+          "1": [
+            600000,
+            240000
+          ],
+          "15": [
+            63,
+            63
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            300000,
+            548
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      },
+      "92": {
+        "day": 92,
+        "sold": 63,
+        "wages": 80,
+        "shift_work_seconds": 28800,
+        "goods": 630,
+        "freight": 441,
+        "power_cost": 63,
+        "raw_basis": 63,
+        "service_cost": 0,
+        "tax": 212,
+        "paid_tax": 0,
+        "retained": -24274,
+        "accounts": {
+          "1": 1011047,
+          "2": 211490,
+          "3": 598341,
+          "4": 1229900,
+          "7": 49222
+        },
+        "stocks": {
+          "1": [
+            600000,
+            240000
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            237000,
+            433
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      },
+      "93": {
+        "day": 93,
+        "sold": 0,
+        "wages": 0,
+        "shift_work_seconds": 0,
+        "goods": 0,
+        "freight": 0,
+        "power_cost": 0,
+        "raw_basis": 0,
+        "service_cost": 0,
+        "tax": 0,
+        "paid_tax": 212,
+        "retained": -24274,
+        "accounts": {
+          "1": 1011259,
+          "2": 211490,
+          "3": 598341,
+          "4": 1229900,
+          "7": 49010
+        },
+        "stocks": {
+          "1": [
+            600000,
+            240000
+          ],
+          "15": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            0
+          ],
+          "3001": [
+            2000,
+            800
+          ],
+          "3002": [
+            237000,
+            433
+          ],
+          "3003": [
+            402000,
+            201
+          ],
+          "3004": [
+            5400000,
+            0
+          ],
+          "3005": [
+            180000,
+            0
+          ],
+          "3006": [
+            1900000,
+            0
+          ]
+        }
+      }
+    },
+    "source_sequence": 2363,
+    "sequence": 2433,
+    "engine_sha256": "7f9c740bd6903193c8d5790ae5f1587a4031ad8cf77fc32ab40724f0fc9ec5c6",
+    "receipts_sha256": "e2e988f46ecf86e9ae20dbb6d7312d5da9383a7851e40c800112d0d64d1557d3",
+    "original_operations": [
+      115053003,
+      115053004,
+      115053005,
+      115053006,
+      115053007,
+      21030091,
+      21030092,
+      21030093
+    ],
+    "road_proofs": {
+      "91": "506b0b75532a6665b14c2347ee9d02b584ebe2b67cbba3b70534fc7354f84ae2",
+      "92": "3c36e2ddb0169cb7cbff1eb3facf8b73cddb0f9a564da58956f385b2947f02a6",
+      "93": "92b63d50c8aafb1423520fe811ff14f446fd4a6946afba07f7eb559dcab6fb14"
+    },
+    "reopened": [
+      "work-midpoint",
+      "close-midpoint"
+    ],
+    "mid_shift": {
+      "accrued": 40,
+      "billed": 0,
+      "last_accrual": 7909200,
+      "next_due": 7948800,
+      "occurrences": 0,
+      "paid": 0,
+      "pending_cycle": null,
+      "remainder": 0,
+      "spec": {
+        "cycle": {
+          "kind": "daily"
+        },
+        "ends_at": 7948800,
+        "home_city": 0,
+        "hourly_cents": 10,
+        "id": 25,
+        "payee": 2,
+        "payer": 7
+      },
+      "started": 7862400,
+      "work_seconds": 14400,
+      "working": true
+    },
+    "partial_close": {
+      "at": 7948800,
+      "cursor": 2,
+      "lane": 0,
+      "last_complete": 7948799,
+      "page_paid": 0,
+      "page_sources": 0,
+      "phase": "P0",
+      "serial": 2238,
+      "target": 7948800
+    }
+  }
+}

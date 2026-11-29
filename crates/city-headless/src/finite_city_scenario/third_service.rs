@@ -25,7 +25,7 @@ const PAY: u64 = SHIFT + 9;
 const RESTORE: u64 = SHIFT + 10;
 const RESERVE: u64 = SHIFT + 11;
 const OCCUPY: u64 = SHIFT + 12;
-const RELEASE: u64 = SHIFT + 13;
+pub(super) const RELEASE: u64 = SHIFT + 13;
 const NO_MATERIAL: u64 = SHIFT + 14;
 const EARLY_RESTORE: u64 = SHIFT + 15;
 const DOWN: u64 = SHIFT + 16;
@@ -37,7 +37,7 @@ fn trip(s: &Store) -> Result<Trip, String> {
         .and_then(|r| r.followup_trip)
         .ok_or("depart for this shift first".into())
 }
-fn token(s: &mut Store, op: u64) -> Result<CapacityToken, String> {
+pub(super) fn token(s: &mut Store, op: u64) -> Result<CapacityToken, String> {
     s.receipt(op)
         .map_err(err)?
         .ok_or("missing reservation")?

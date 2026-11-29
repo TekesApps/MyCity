@@ -2,7 +2,7 @@
 //! Payroll owns money/rounding; this owns only identity, activity and coverage.
 use crate::{arena::Scope, assembly::World, member_activity as m,
     member_qualification::MemberRange, model_rows::{Record, Rows},
-    timeline::{self as t, PayrollSpec, Timeline}, transaction::{Action, JournalRecord, TxError}};
+    timeline::{self as t, PayrollSpec, Timeline}, transaction::{Action, CapacityToken, JournalRecord, Lease, TxError}};
 use serde::{Serialize, Deserialize};
 use sha2::{Digest, Sha256};
 
@@ -38,7 +38,12 @@ enum Activity {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Renewal { position: u32, ends_at: u64 }
+struct Renewal {
+    position: u32,
+    ends_at: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    equipment: Option<CapacityToken>,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -123,11 +128,35 @@ impl Runtime {
         self.index(spec.id).and_then(|i|self.binding(i)).is_ok_and(|b|
             b.spec.payer==spec.payer && b.spec.payee==spec.payee)
     }
+    // After the third service, subsequent production terms use the project's
+    // operating equipment. Earlier admissions keep their original contract.
+    fn equipped_position(world: &World, employer: u32) -> bool {
+        let Some(project) = world.construction.as_ref().filter(|p| p.owner == employer) else {
+            return false;
+        };
+        let Some(maintenance) = world.facility_work.as_deref().and_then(|f| f.maintenance.as_deref())
+            .filter(|m| m.opening.project == project.id) else { return false; };
+        world.town.as_ref().is_some_and(|t| t.profile.recipes.as_slice().iter().any(|r| r.employer == employer))
+            && maintenance.snapshot.as_ref().and_then(|s| s.maintenance_progress(maintenance.opening.component))
+                .is_some_and(|(_, _, services, _, _)| services >= 3)
+    }
+
     pub(crate) fn renew(&mut self, timeline: &Timeline, position: u32, id: u32, ends_at: u64,
-                        operation: u64, revision: u64) -> Result<t::Payroll, TxError> {
+                        operation: u64, revision: u64, world: &World,
+                        equipment: Option<CapacityToken>) -> Result<t::Payroll, TxError> {
         let at = timeline.progress.last_complete;
         let opening = self.opening.bindings.iter().find(|b| b.spec.id == position)
             .ok_or(TxError::InvalidOperation)?;
+        if Self::equipped_position(world, opening.spec.payer) != equipment.is_some() {
+            return Err(TxError::Lease);
+        }
+        if equipment.is_some() {
+            let maintenance = world.facility_work.as_deref().and_then(|f| f.maintenance.as_deref())
+                .ok_or(TxError::InvalidOperation)?;
+            if maintenance.is_suspended() || maintenance.is_due()? {
+                return Err(TxError::Lease);
+            }
+        }
         let previous = self.states.iter().rev().find(|s|
             s.renewal.map_or(s.payroll, |term| term.position) == position)
             .and_then(|s| timeline.payroll.iter().find(|p| p.spec.id == s.payroll))
@@ -140,7 +169,7 @@ impl Runtime {
         }
         let payroll = t::Payroll::start_term(PayrollSpec { id, ends_at, ..opening.spec }, at)?;
         self.states.try_push(State {
-            renewal: Some(Renewal { position, ends_at }), payroll: id,
+            renewal: Some(Renewal { position, ends_at, equipment }), payroll: id,
             admitted: Some(Event { operation, revision, at }), activity: Activity::Idle,
             ..State::inactive()
         }).map_err(|_| TxError::WorkingLimit)?;
@@ -212,11 +241,12 @@ impl Runtime {
         }
         self.states[i].coordinated_at=Some(at);self.states[i].last_event=Some(e);Ok(Step::Progress{member_event:event})
     }
-    pub(crate) fn validate(&self,world:&World,timeline:Option<&Timeline>,ledger:&m::Ledger,max_revision:u64)->Result<(),TxError>{
+    pub(crate) fn validate(&self,world:&World,timeline:Option<&Timeline>,ledger:&m::Ledger,max_revision:u64,leases:&[Option<Lease>])->Result<(),TxError>{
         self.opening.validate(world)?;if self.states.len()<self.opening.bindings.len(){return Err(TxError::InvalidOperation);}
         let at=timeline.map_or(0,|t|if t.progress.phase==Some(crate::schedule::Phase::P0){t.progress.last_complete}else if t.progress.phase.is_some(){t.progress.at}else{t.progress.last_complete});
         let people=world.housing.as_deref().ok_or(TxError::InvalidOperation)?.opening.households.iter().map(|h|u64::from(h.people)).sum();
         ledger.validate_binding(world.scope,self.opening.population_origin,people,crate::member_authority::EPOCH,at).map_err(member_error)?;
+        let mut held_equipment = [0; LIMIT];
         for(i,s)in self.states.iter().enumerate(){let b=self.binding(i)?;
             if self.opening.bindings.get(i).is_some() == s.renewal.is_some()
                 || (i>0 && self.states[i-1].payroll>=s.payroll)
@@ -224,6 +254,24 @@ impl Runtime {
             let p=timeline.and_then(|t|t.payroll.iter().find(|p|p.spec.id==s.payroll));
             if let Some(admit)=s.admitted {
                 let p=p.ok_or(TxError::InvalidOperation)?;
+                if let Some(token) = s.renewal.and_then(|term| term.equipment) {
+                    // The same live lease must back every interval, including a
+                    // saved partial workday. A premature release rolls back here.
+                    let project = world.construction.as_ref().ok_or(TxError::Lease)?;
+                    if token.world != world.scope.world() || token.branch != world.scope.branch()
+                        || token.number == 0 || project.owner != p.spec.payer {
+                        return Err(TxError::Lease);
+                    }
+                    if timeline.is_some_and(|t| t.progress.last_complete < p.spec.ends_at) {
+                        if !project.operating_published || held_equipment[..i].contains(&token.number)
+                            || !leases.iter().flatten().any(|l| l.token == token.number && l.occupied
+                                && l.actor == p.spec.payer && l.resource == project.operating_resource
+                                && l.units == project.operating_units) {
+                            return Err(TxError::Lease);
+                        }
+                        held_equipment[i] = token.number;
+                    }
+                }
                 if p.started!=admit.at||p.spec.payer!=b.spec.payer||p.spec.payee!=b.spec.payee||p.spec.home_city!=b.spec.home_city||p.spec.hourly_cents!=b.spec.hourly_cents||p.spec.ends_at>b.spec.ends_at
                     ||matches!(s.activity,Activity::Unadmitted){return Err(TxError::InvalidOperation);}
                 for e in [Some(admit),s.last_event]{let e=e.ok_or(TxError::InvalidOperation)?;if e.operation==0||e.revision==0||e.revision>max_revision||e.at>at{return Err(TxError::InvalidOperation);}}
@@ -252,13 +300,16 @@ impl Runtime {
         if r.operation_id!=e.operation||r.actor!=0||receipt.revision!=e.revision||r.actions.iter().skip(1).any(Option::is_some){return Err(TxError::InvalidOperation);}
         let Some(Action::Timeline{command})=r.actions[0]else{return Err(TxError::InvalidOperation);};
         let admission=match s.renewal {
-            Some(term)=>t::Command::RenewPayroll{position:term.position,id:s.payroll,ends_at:term.ends_at},
+            Some(term)=>match term.equipment {
+                Some(token)=>t::Command::RenewEquippedPayroll{position:term.position,id:s.payroll,ends_at:term.ends_at,token},
+                None=>t::Command::RenewPayroll{position:term.position,id:s.payroll,ends_at:term.ends_at},
+            },
             None=>t::Command::AddPayroll{spec:b.spec},
         };
         let allowed=if index%3==0 {
             command==admission && receipt.timeline.is_some_and(|p|p.last_complete==e.at)
         }else{match command{
-            t::Command::AddPayroll{..}|t::Command::RenewPayroll{..}=>command==admission,
+            t::Command::AddPayroll{..}|t::Command::RenewPayroll{..}|t::Command::RenewEquippedPayroll{..}=>command==admission,
             t::Command::Advance{target,..}=>target>=e.at,
             t::Command::StopWork{id}|t::Command::Terminate{id}|t::Command::EndForExit{id}|t::Command::SettlePayroll{id}|t::Command::ChangeCycle{id,..}=>id==s.payroll,
             _=>false,
@@ -336,7 +387,7 @@ mod tests {
         let spec=PayrollSpec{id:u32::MAX,payer:u32::MAX,payee:u32::MAX,home_city:u32::MAX,hourly_cents:crate::units::Money::new(i64::MAX).unwrap(),cycle:t::Cycle::Monthly{anchor:u8::MAX},ends_at:u64::MAX};
         let mut bindings=Rows::new().unwrap();let mut states=Rows::new().unwrap();
         let e=Event{operation:u64::MAX,revision:u64::MAX,at:u64::MAX};
-        for _ in 0..LIMIT{bindings.try_push(Binding{spec,members:MemberRange{start:u64::MAX,end:u64::MAX},source:Source{id:u64::MAX,version:u32::MAX}}).unwrap();states.try_push(State{renewal:Some(Renewal{position:u32::MAX,ends_at:u64::MAX}),payroll:u32::MAX,admitted:Some(e),coordinated_at:Some(u64::MAX),activity:Activity::Holding{activity:u64::MAX,begin:e},last_event:Some(e)}).unwrap();}
+        for _ in 0..LIMIT{bindings.try_push(Binding{spec,members:MemberRange{start:u64::MAX,end:u64::MAX},source:Source{id:u64::MAX,version:u32::MAX}}).unwrap();states.try_push(State{renewal:Some(Renewal{position:u32::MAX,ends_at:u64::MAX,equipment:Some(CapacityToken{world:u64::MAX,branch:u64::MAX,number:u64::MAX})}),payroll:u32::MAX,admitted:Some(e),coordinated_at:Some(u64::MAX),activity:Activity::Holding{activity:u64::MAX,begin:e},last_event:Some(e)}).unwrap();}
         // Encoding upper bound deliberately includes values wider than any admitted
         // city permits. It is not a source of game facts or a valid population.
         let r=Runtime{opening:Box::new(Opening{version:u32::MAX,profile:Profile::LocalDevelopmentActualJobGroupV1,scope:Scope::new(u64::MAX,u64::MAX).unwrap(),population_origin:[255;32],member_version:u32::MAX,bindings}),states,ready:false};

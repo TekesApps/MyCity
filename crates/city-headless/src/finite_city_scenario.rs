@@ -1,6 +1,7 @@
 //! Operate the same city through two production and maintenance cycles.
 mod commute;
 mod market;
+mod next_production;
 mod opening;
 mod renewal;
 mod second_service;
@@ -96,6 +97,8 @@ fn advance(s: &mut Store, target: u64) -> Result<(), String> {
         let (_, revision) = engine.world().scope_revision();
         let op = CLOCK_BASE + s.committed_sequence();
         let next = p.target.unwrap_or(target);
+        // Store funds a partial boundary at its original page width.
+        let limit = s.continuation_status().map_err(err)?.map_or(256, |page| page.page_limit);
         submit(
             s,
             op,
@@ -104,7 +107,7 @@ fn advance(s: &mut Store, target: u64) -> Result<(), String> {
             Action::Timeline {
                 command: Timeline::Advance {
                     target: next,
-                    limit: 256,
+                    limit,
                 },
             },
         )?;
@@ -520,6 +523,7 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
     if let [_, _, path, group, cmd] = args {
+        if group == "next-production" { return next_production::run(Path::new(path),cmd); }
         if group == "third-service" { return third_service::run(Path::new(path),cmd); }
     }
     if let [_, _, path, group, steps @ ..] = args {
@@ -528,7 +532,7 @@ pub(super) fn run(args: &[String]) -> Result<Value, String> {
         }
     }
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status|commute STEP|third-service STEP (see docs/jprod-day61-integration.md)".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status|commute STEP|third-service STEP|next-production STEP (see docs/jprod-day61-integration.md)".into());
     };
     let cmd = command.as_str();
     let path = Path::new(path);

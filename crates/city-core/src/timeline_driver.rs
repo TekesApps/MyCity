@@ -342,11 +342,15 @@ impl Frame<'_, '_> {
                 if let Some(r)=self.payroll_members.as_deref_mut(){r.admit(spec,self.operation_id,self.world.revision.checked_add(1).ok_or(TxError::Overflow)?,t.progress.last_complete)?;}
                 self.coordinate_payroll_command(t)?;
             }
-            C::RenewPayroll { position, id, ends_at } => {
+            C::RenewPayroll { position, id, ends_at } | C::RenewEquippedPayroll { position, id, ends_at, .. } => {
+                let equipment = match command {
+                    C::RenewEquippedPayroll { token, .. } => Some(token),
+                    _ => None,
+                };
                 check_time(ends_at)?;
                 let members = self.payroll_members.as_deref_mut().ok_or(err(E::Input))?;
                 let revision = self.world.revision.checked_add(1).ok_or(TxError::Overflow)?;
-                let payroll = members.renew(t, position, id, ends_at, self.operation_id, revision)?;
+                let payroll = members.renew(t, position, id, ends_at, self.operation_id, revision, self.world, equipment)?;
                 let payer = payroll.spec.payer;
                 if crate::transaction::market_is_suspended(self.town.as_ref(), payer)
                     || crate::transaction::market_is_exiting(self.town.as_ref(), payer)

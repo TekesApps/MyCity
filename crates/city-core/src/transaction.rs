@@ -14,6 +14,7 @@ pub use bundle::{EngineWorkspace, EngineWorkspaceIdentity};
 mod timeline_driver;
 mod workspace;
 pub(crate) mod venue_driver;
+pub mod production_supply;
 mod time_capacity_driver;
 pub use slots::{EngineSlot, SlotIdentity};
 
@@ -89,6 +90,7 @@ impl Caller {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Action {
+    ProductionSupply {command:production_supply::Command},
     Commute {command:crate::commute::Command},
     ServiceDelivery { command: crate::service_delivery_authority::Command },
     FacilityWork { command: crate::facility_authority::Command },
@@ -722,7 +724,7 @@ impl Engine {
         check_service_boot_exports(engine.world.boot.as_ref(),engine.world.service_needs.as_deref())?;
         crate::continuous_supply::validate(&engine.world,engine.world.continuous_supply.as_deref(),engine.timeline.as_ref(),&engine.resources,&engine.leases)?;
         crate::facility_authority::validate(&engine.world,engine.world.facility_work.as_deref(),engine.world.member_activity.as_deref(),engine.timeline.as_ref(),engine.world.continuous_supply.as_deref(),None,engine.world.asset_capital.as_deref().and_then(|r|r.state))?;
-        validate_payroll_members(&engine.world,engine.world.payroll_members.as_deref(),engine.timeline.as_ref(),engine.world.member_activity.as_deref(),engine.world.revision)?;
+        validate_payroll_members(&engine.world,engine.world.payroll_members.as_deref(),engine.timeline.as_ref(),engine.world.member_activity.as_deref(),engine.world.revision,&engine.leases)?;
         if let Some(q)=engine.world.qualification.as_deref(){q.validate(&engine.world)?;}
         validate_construction_binding(
             engine.world.construction,
@@ -1147,7 +1149,7 @@ impl Engine {
         Ok(())
     }
     fn validate_checkpoint_runtime(&self) -> Result<(), TxError> {
-        validate_payroll_members(&self.world,self.world.payroll_members.as_deref(),self.timeline.as_ref(),self.world.member_activity.as_deref(),self.world.revision)?;
+        validate_payroll_members(&self.world,self.world.payroll_members.as_deref(),self.timeline.as_ref(),self.world.member_activity.as_deref(),self.world.revision,&self.leases)?;
         if self.world.payroll_members.is_some()&&self.owned_capacity_bytes().checked_add(crate::payroll_members::Runtime::workspace_bytes()).is_none_or(|n|n>ENGINE_BYTE_BUDGET){return Err(TxError::WorkingLimit);}
         if self.world.venue.is_some() && self.owned_capacity_bytes().checked_add(venue_driver::READ_SCRATCH_BYTES).is_none_or(|n| n > ENGINE_BYTE_BUDGET) { return Err(TxError::WorkingLimit); }
         time_capacity_driver::validate(&self.world, self.time_capacity.as_deref(), &self.resources, &self.leases)?;
@@ -1378,6 +1380,8 @@ impl Engine {
         Ok(())
     }
     /// A narrow actual commissioning fact; no work or service completion is implied.
+    pub fn production_supply_quote(&self,recipe:u32,source:u32)->Result<production_supply::Quote,TxError>{production_supply::quote(&self.world,recipe,source)}
+    pub fn production_supply_purchase(&self)->Option<&production_supply::Purchase>{self.world.facility_work.as_deref()?.production_supply.as_deref()}
     pub fn maintenance_material_quote(&self,contract:u64,source_stock:u32)->Result<crate::maintenance_authority::material::MaterialQuote,TxError>{
         crate::maintenance_authority::material::quote(&self.world,contract,source_stock)
     }
@@ -2381,6 +2385,11 @@ impl Engine {
                     let ledger=BootLedger{base:EconomicLedger{world:&self.world,accounts:&mut accounts,stocks:&mut stocks},resources:&mut resources,leases:&mut leases,next_token:&mut next_token};
                     apply_service_delivery(&self.world,&mut service_needs,&mut facility_member,ledger,&mut boot,at,env.operation_id,caller,Some(command),&mut housing_wage_window)?;
                 },
+                Action::ProductionSupply{command}=>{
+                    if env.actions.len()!=1 {return Err(TxError::InvalidOperation);}
+                    let at=crate::education_authority::completed(timeline.as_ref())?;
+                    production_supply::prepare(&self.world,facility_work.as_deref_mut().ok_or(TxError::InvalidOperation)?,&mut accounts,&mut stocks,command,caller,crate::maintenance_authority::material::Ticket{operation:env.operation_id,at})?;
+                }
                 Action::Commute{command}=>{
                     if self.spatial_permissions.is_some() || env.actions.len()!=1 {return Err(TxError::InvalidOperation);}
                     let at=crate::education_authority::completed(timeline.as_ref())?;
@@ -4549,7 +4558,7 @@ impl Engine {
         let timeline_progress = if env
             .actions
             .iter()
-            .any(|a| matches!(a, Action::Timeline { .. } | Action::ContinuousSupply { .. } | Action::FacilityWork{..} | Action::Commute{..}) || (self.world.facility_work.is_some()&&matches!(a,Action::Venue{command:crate::venue_runtime::Command::SafeExit{..},..}|Action::SettleExit{..})))
+            .any(|a| matches!(a, Action::Timeline { .. } | Action::ContinuousSupply { .. } | Action::FacilityWork{..} | Action::Commute{..} | Action::ProductionSupply{..}) || (self.world.facility_work.is_some()&&matches!(a,Action::Venue{command:crate::venue_runtime::Command::SafeExit{..},..}|Action::SettleExit{..})))
             || facility_work.as_deref().and_then(|f| f.commute.as_deref()).is_some_and(|s| s.arrived_by(env.operation_id))
             // A real V2 product move also advances the original source's
             // recorded operation. Keep its existing game clock in the receipt
@@ -4703,7 +4712,7 @@ impl Engine {
         }
         if env.actions.iter().any(|a|!matches!(a,Action::Timeline{..})){if let Some(d)=service_needs.as_deref_mut().and_then(|n|n.delivery.as_deref_mut()){d.wake_after_input_change();}}
         crate::education_authority::validate_candidate(&self.world,timeline.as_ref(),education.as_ref(),venue.as_ref(),facility_member.as_deref(),facility_work.as_deref(),service_needs.as_deref().and_then(|n|n.delivery.as_deref()))?;
-        validate_payroll_members(&self.world,payroll_members.as_deref(),timeline.as_ref(),facility_member.as_deref().or(education.as_ref().map(|e|&*e.ledger)).or(self.world.member_activity.as_deref()),next_revision)?;
+        validate_payroll_members(&self.world,payroll_members.as_deref(),timeline.as_ref(),facility_member.as_deref().or(education.as_ref().map(|e|&*e.ledger)).or(self.world.member_activity.as_deref()),next_revision,&leases)?;
         crate::facility_authority::validate(&self.world,facility_work.as_deref(),facility_member.as_deref().or(education.as_ref().map(|e|&*e.ledger)).or(self.world.member_activity.as_deref()),timeline.as_ref(),continuous_supply.as_deref(),venue.as_ref(),asset_capital.as_deref().and_then(|r|r.state))?;
         check_facility_protection(&self.world,facility_work.as_deref(),economy.as_ref(),&accounts)?;
         crate::service_needs_authority::validate(&self.world,service_needs.as_deref(),timeline.as_ref(),region.as_ref())?;
@@ -7508,6 +7517,7 @@ impl Action {
                     | crate::timeline::Command::Lend { .. }
                     | crate::timeline::Command::AddPayroll { .. }
                     | crate::timeline::Command::RenewPayroll { .. }
+                    | crate::timeline::Command::RenewEquippedPayroll { .. }
             } | Self::Exchange {
                 command: crate::exchange::Command::Dispatch { .. }
             } | Self::Boot {
@@ -11593,7 +11603,7 @@ fn record_service_paid(world:&World,before:&[Option<crate::housing_income::PaidW
     }Ok(())
 }
 
-fn validate_payroll_members(world:&World,r:Option<&crate::payroll_members::Runtime>,timeline:Option<&crate::timeline::Timeline>,ledger:Option<&crate::member_activity::Ledger>,revision:u64)->Result<(),TxError>{
-    if let Some(r)=r{r.validate(world,timeline,ledger.ok_or(TxError::InvalidOperation)?,revision)}
+fn validate_payroll_members(world:&World,r:Option<&crate::payroll_members::Runtime>,timeline:Option<&crate::timeline::Timeline>,ledger:Option<&crate::member_activity::Ledger>,revision:u64,leases:&[Option<Lease>])->Result<(),TxError>{
+    if let Some(r)=r{r.validate(world,timeline,ledger.ok_or(TxError::InvalidOperation)?,revision,leases)}
     else if ledger.is_some_and(|l|l.active().iter().any(|a|a.kind==crate::member_activity::Kind::PayrollWork)){Err(TxError::InvalidOperation)}else{Ok(())}
 }
