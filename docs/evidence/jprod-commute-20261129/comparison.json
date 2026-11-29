@@ -1,0 +1,1197 @@
+{
+  "exe_sha256": "469b91f889be16bd7d3612f43d388cab2bd52ddb963e6ad107be5fa68e4a5b85",
+  "runs": [
+    {
+      "origin": "on-time",
+      "departure": "on-time",
+      "sequence": 2346,
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "original_engine_sha256": "8104826c18fa57b837f9b1c704dcca159444a308b1cf4ba4bb71e21430d66220",
+      "original_receipts_sha256": "48f36131ec2688b8de02a1ee01c9908708d51a4b9a5729882197a0902c50b81a",
+      "receipts_sha256": "aa8554b5be4f87857e9482692f7e870b57f8e6669a7de04f0536253c9c327ddb",
+      "engine_sha256": "d19d1cc5cb9b5dce87d06060dd8d231b6c26c4bafc5fa9b06742602f23f0a591",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "daily_road_proofs": 90,
+      "clock": 7838160,
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 18400,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 18400,
+        "phase": "stopped",
+        "settled": 7838160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 8280
+      },
+      "maintenance": {
+        "at": 7838160,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9500,
+        "crew_assessment_operation": 115051002,
+        "delivery_serial": 8,
+        "due": true,
+        "inspection_work": 0,
+        "inspections_completed": 3,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 2,
+        "strategy_version": 3,
+        "suspended": true
+      },
+      "state": {
+        "home_entrance": 11,
+        "household": 7,
+        "lease": 901,
+        "permit_version": 1,
+        "profile_sha256": [
+          128,
+          144,
+          208,
+          89,
+          50,
+          49,
+          75,
+          173,
+          157,
+          76,
+          85,
+          84,
+          248,
+          102,
+          130,
+          218,
+          169,
+          236,
+          151,
+          209,
+          151,
+          48,
+          50,
+          173,
+          12,
+          79,
+          184,
+          120,
+          152,
+          104,
+          182,
+          23
+        ],
+        "signatures": [
+          {
+            "actor": 2,
+            "at": 5270400,
+            "operation": 115050001
+          },
+          {
+            "actor": 1,
+            "at": 5270400,
+            "operation": 115050002
+          },
+          {
+            "actor": 7,
+            "at": 5270400,
+            "operation": 115050003
+          }
+        ],
+        "trip": {
+          "activity": 105,
+          "arrival": {
+            "actor": 0,
+            "at": 7837800,
+            "operation": 115051006
+          },
+          "departure": {
+            "actor": 2,
+            "at": 7837719,
+            "operation": 115051004
+          },
+          "earliest_arrival": 7837800,
+          "ends": 7838160,
+          "missed": null,
+          "route": {
+            "capacity_people": 4,
+            "destination": 12,
+            "destination_owner": 7,
+            "edges": [
+              21,
+              24
+            ],
+            "input_fingerprint": [
+              239,
+              9,
+              137,
+              170,
+              75,
+              204,
+              232,
+              107,
+              201,
+              188,
+              235,
+              74,
+              233,
+              52,
+              47,
+              72,
+              13,
+              251,
+              205,
+              165,
+              27,
+              157,
+              55,
+              230,
+              128,
+              195,
+              75,
+              79,
+              124,
+              76,
+              141,
+              245
+            ],
+            "members": {
+              "end": 4,
+              "start": 0
+            },
+            "origin": 11,
+            "origin_owner": 2,
+            "profile_sha256": [
+              128,
+              144,
+              208,
+              89,
+              50,
+              49,
+              75,
+              173,
+              157,
+              76,
+              85,
+              84,
+              248,
+              102,
+              130,
+              218,
+              169,
+              236,
+              151,
+              209,
+              151,
+              48,
+              50,
+              173,
+              12,
+              79,
+              184,
+              120,
+              152,
+              104,
+              182,
+              23
+            ],
+            "seconds": 81
+          },
+          "shift": 115051002,
+          "starts": 7837800
+        },
+        "unit": 71,
+        "venue": 1591,
+        "work_entrance": 12
+      },
+      "starting_labor": {
+        "device_id": 7,
+        "earned_cents": 17600,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 17600,
+        "phase": "stopped",
+        "settled": 5249160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 7920
+      },
+      "starting_accounts": {
+        "1": {
+          "cash": 1011809,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 201840,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598391,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229910,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 58050,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "final_accounts": {
+        "1": {
+          "cash": 1011809,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 202640,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598391,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229910,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 57250,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "checked_paths": [
+        "same-store",
+        "relocated"
+      ],
+      "checkpoints": [
+        "road +40s",
+        "work +120s"
+      ],
+      "missed_shift_tested": true
+    },
+    {
+      "origin": "on-time",
+      "departure": "late",
+      "sequence": 2346,
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "original_engine_sha256": "8104826c18fa57b837f9b1c704dcca159444a308b1cf4ba4bb71e21430d66220",
+      "original_receipts_sha256": "48f36131ec2688b8de02a1ee01c9908708d51a4b9a5729882197a0902c50b81a",
+      "receipts_sha256": "5fd6326d1be03168856cf84528263845bb0c3d6f3f186c0269a0a0ae1eaf4ac1",
+      "engine_sha256": "a4e14f7b908a269a9b4473125d4e529514a7ff6af587cba3f3a081ac9a0d8bcd",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "daily_road_proofs": 90,
+      "clock": 7838160,
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 18133,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 18133,
+        "phase": "stopped",
+        "settled": 7838160,
+        "started": 2653200,
+        "wage_remainder": 1200,
+        "work_seconds": 8160
+      },
+      "maintenance": {
+        "at": 7838160,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9500,
+        "crew_assessment_operation": 115051002,
+        "delivery_serial": 8,
+        "due": true,
+        "inspection_work": 960,
+        "inspections_completed": 2,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 2,
+        "strategy_version": 3,
+        "suspended": true
+      },
+      "state": {
+        "home_entrance": 11,
+        "household": 7,
+        "lease": 901,
+        "permit_version": 1,
+        "profile_sha256": [
+          128,
+          144,
+          208,
+          89,
+          50,
+          49,
+          75,
+          173,
+          157,
+          76,
+          85,
+          84,
+          248,
+          102,
+          130,
+          218,
+          169,
+          236,
+          151,
+          209,
+          151,
+          48,
+          50,
+          173,
+          12,
+          79,
+          184,
+          120,
+          152,
+          104,
+          182,
+          23
+        ],
+        "signatures": [
+          {
+            "actor": 2,
+            "at": 5270400,
+            "operation": 115050001
+          },
+          {
+            "actor": 1,
+            "at": 5270400,
+            "operation": 115050002
+          },
+          {
+            "actor": 7,
+            "at": 5270400,
+            "operation": 115050003
+          }
+        ],
+        "trip": {
+          "activity": 105,
+          "arrival": {
+            "actor": 0,
+            "at": 7837920,
+            "operation": 115051006
+          },
+          "departure": {
+            "actor": 2,
+            "at": 7837839,
+            "operation": 115051005
+          },
+          "earliest_arrival": 7837920,
+          "ends": 7838160,
+          "missed": null,
+          "route": {
+            "capacity_people": 4,
+            "destination": 12,
+            "destination_owner": 7,
+            "edges": [
+              21,
+              24
+            ],
+            "input_fingerprint": [
+              157,
+              77,
+              127,
+              18,
+              60,
+              178,
+              82,
+              126,
+              84,
+              35,
+              13,
+              181,
+              113,
+              34,
+              75,
+              26,
+              187,
+              250,
+              95,
+              196,
+              82,
+              193,
+              135,
+              26,
+              193,
+              211,
+              171,
+              43,
+              194,
+              166,
+              189,
+              41
+            ],
+            "members": {
+              "end": 4,
+              "start": 0
+            },
+            "origin": 11,
+            "origin_owner": 2,
+            "profile_sha256": [
+              128,
+              144,
+              208,
+              89,
+              50,
+              49,
+              75,
+              173,
+              157,
+              76,
+              85,
+              84,
+              248,
+              102,
+              130,
+              218,
+              169,
+              236,
+              151,
+              209,
+              151,
+              48,
+              50,
+              173,
+              12,
+              79,
+              184,
+              120,
+              152,
+              104,
+              182,
+              23
+            ],
+            "seconds": 81
+          },
+          "shift": 115051002,
+          "starts": 7837800
+        },
+        "unit": 71,
+        "venue": 1591,
+        "work_entrance": 12
+      },
+      "starting_labor": {
+        "device_id": 7,
+        "earned_cents": 17600,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 17600,
+        "phase": "stopped",
+        "settled": 5249160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 7920
+      },
+      "starting_accounts": {
+        "1": {
+          "cash": 1011809,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 201840,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598391,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229910,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 58050,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "final_accounts": {
+        "1": {
+          "cash": 1011809,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 202373,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598391,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229910,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 57517,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "checked_paths": [
+        "same-store",
+        "relocated"
+      ],
+      "checkpoints": [
+        "road +40s",
+        "work +120s"
+      ],
+      "missed_shift_tested": true
+    },
+    {
+      "origin": "late",
+      "departure": "on-time",
+      "sequence": 2346,
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "original_engine_sha256": "8919263a10ed5749919ceaf053dc9632bb69e058bc02090e92f8fa1111343fd5",
+      "original_receipts_sha256": "646da69e0385129c234206eab3fd0396d846696079da56b4972cba3057df2877",
+      "receipts_sha256": "a7fb355d2413a9116c46fef2a3e5abfad492f93a94e16b12a5c93834ed1e3612",
+      "engine_sha256": "0be54372bac2965c25e14a2c7b82e7dc24b785cfac8697d16ec0cd181a692cac",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "daily_road_proofs": 90,
+      "clock": 7838160,
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 18400,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 18400,
+        "phase": "stopped",
+        "settled": 7838160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 8280
+      },
+      "maintenance": {
+        "at": 7838160,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9500,
+        "crew_assessment_operation": 115051002,
+        "delivery_serial": 8,
+        "due": true,
+        "inspection_work": 0,
+        "inspections_completed": 3,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 2,
+        "strategy_version": 3,
+        "suspended": true
+      },
+      "state": {
+        "home_entrance": 11,
+        "household": 7,
+        "lease": 901,
+        "permit_version": 1,
+        "profile_sha256": [
+          128,
+          144,
+          208,
+          89,
+          50,
+          49,
+          75,
+          173,
+          157,
+          76,
+          85,
+          84,
+          248,
+          102,
+          130,
+          218,
+          169,
+          236,
+          151,
+          209,
+          151,
+          48,
+          50,
+          173,
+          12,
+          79,
+          184,
+          120,
+          152,
+          104,
+          182,
+          23
+        ],
+        "signatures": [
+          {
+            "actor": 2,
+            "at": 5270400,
+            "operation": 115050001
+          },
+          {
+            "actor": 1,
+            "at": 5270400,
+            "operation": 115050002
+          },
+          {
+            "actor": 7,
+            "at": 5270400,
+            "operation": 115050003
+          }
+        ],
+        "trip": {
+          "activity": 96,
+          "arrival": {
+            "actor": 0,
+            "at": 7837800,
+            "operation": 115051006
+          },
+          "departure": {
+            "actor": 2,
+            "at": 7837719,
+            "operation": 115051004
+          },
+          "earliest_arrival": 7837800,
+          "ends": 7838160,
+          "missed": null,
+          "route": {
+            "capacity_people": 4,
+            "destination": 12,
+            "destination_owner": 7,
+            "edges": [
+              21,
+              24
+            ],
+            "input_fingerprint": [
+              239,
+              9,
+              137,
+              170,
+              75,
+              204,
+              232,
+              107,
+              201,
+              188,
+              235,
+              74,
+              233,
+              52,
+              47,
+              72,
+              13,
+              251,
+              205,
+              165,
+              27,
+              157,
+              55,
+              230,
+              128,
+              195,
+              75,
+              79,
+              124,
+              76,
+              141,
+              245
+            ],
+            "members": {
+              "end": 4,
+              "start": 0
+            },
+            "origin": 11,
+            "origin_owner": 2,
+            "profile_sha256": [
+              128,
+              144,
+              208,
+              89,
+              50,
+              49,
+              75,
+              173,
+              157,
+              76,
+              85,
+              84,
+              248,
+              102,
+              130,
+              218,
+              169,
+              236,
+              151,
+              209,
+              151,
+              48,
+              50,
+              173,
+              12,
+              79,
+              184,
+              120,
+              152,
+              104,
+              182,
+              23
+            ],
+            "seconds": 81
+          },
+          "shift": 115051002,
+          "starts": 7837800
+        },
+        "unit": 71,
+        "venue": 1591,
+        "work_entrance": 12
+      },
+      "starting_labor": {
+        "device_id": 7,
+        "earned_cents": 17600,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 17600,
+        "phase": "stopped",
+        "settled": 5249160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 7920
+      },
+      "starting_accounts": {
+        "1": {
+          "cash": 1010606,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 203681,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598278,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229900,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 57535,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "final_accounts": {
+        "1": {
+          "cash": 1010606,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 204481,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598278,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229900,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 56735,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "checked_paths": [
+        "same-store",
+        "relocated"
+      ],
+      "checkpoints": [
+        "road +40s",
+        "work +120s"
+      ],
+      "missed_shift_tested": true
+    },
+    {
+      "origin": "late",
+      "departure": "late",
+      "sequence": 2346,
+      "genesis": "340604c56bf8c75ada118868f6719d06098726593ef007ebb94720f3f8aee4f2",
+      "original_engine_sha256": "8919263a10ed5749919ceaf053dc9632bb69e058bc02090e92f8fa1111343fd5",
+      "original_receipts_sha256": "646da69e0385129c234206eab3fd0396d846696079da56b4972cba3057df2877",
+      "receipts_sha256": "5fdf2ce92110b2b1fa8c8c4ef02f75c6a6113be4d9a2b956751a102e5a8890ad",
+      "engine_sha256": "6a63417e2de217d0c5b01fc8c478e5b79c3df2c3b5b1d4dbf214cb110f4d4543",
+      "daily_road_proofs_sha256": "e997672f91f49c7556fc32fc000182025bdbbae990358ac1dde4c5d078f78c34",
+      "daily_road_proofs": 90,
+      "clock": 7838160,
+      "labor": {
+        "device_id": 7,
+        "earned_cents": 18133,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 18133,
+        "phase": "stopped",
+        "settled": 7838160,
+        "started": 2653200,
+        "wage_remainder": 1200,
+        "work_seconds": 8160
+      },
+      "maintenance": {
+        "at": 7838160,
+        "commission_operation": 13835058085346934788,
+        "commissioned_at": 61200,
+        "component": 1,
+        "condition_bps": 9500,
+        "crew_assessment_operation": 115051002,
+        "delivery_serial": 8,
+        "due": true,
+        "inspection_work": 960,
+        "inspections_completed": 2,
+        "project": 7,
+        "service_material": 0,
+        "service_work": 0,
+        "services_completed": 2,
+        "strategy_version": 3,
+        "suspended": true
+      },
+      "state": {
+        "home_entrance": 11,
+        "household": 7,
+        "lease": 901,
+        "permit_version": 1,
+        "profile_sha256": [
+          128,
+          144,
+          208,
+          89,
+          50,
+          49,
+          75,
+          173,
+          157,
+          76,
+          85,
+          84,
+          248,
+          102,
+          130,
+          218,
+          169,
+          236,
+          151,
+          209,
+          151,
+          48,
+          50,
+          173,
+          12,
+          79,
+          184,
+          120,
+          152,
+          104,
+          182,
+          23
+        ],
+        "signatures": [
+          {
+            "actor": 2,
+            "at": 5270400,
+            "operation": 115050001
+          },
+          {
+            "actor": 1,
+            "at": 5270400,
+            "operation": 115050002
+          },
+          {
+            "actor": 7,
+            "at": 5270400,
+            "operation": 115050003
+          }
+        ],
+        "trip": {
+          "activity": 96,
+          "arrival": {
+            "actor": 0,
+            "at": 7837920,
+            "operation": 115051006
+          },
+          "departure": {
+            "actor": 2,
+            "at": 7837839,
+            "operation": 115051005
+          },
+          "earliest_arrival": 7837920,
+          "ends": 7838160,
+          "missed": null,
+          "route": {
+            "capacity_people": 4,
+            "destination": 12,
+            "destination_owner": 7,
+            "edges": [
+              21,
+              24
+            ],
+            "input_fingerprint": [
+              157,
+              77,
+              127,
+              18,
+              60,
+              178,
+              82,
+              126,
+              84,
+              35,
+              13,
+              181,
+              113,
+              34,
+              75,
+              26,
+              187,
+              250,
+              95,
+              196,
+              82,
+              193,
+              135,
+              26,
+              193,
+              211,
+              171,
+              43,
+              194,
+              166,
+              189,
+              41
+            ],
+            "members": {
+              "end": 4,
+              "start": 0
+            },
+            "origin": 11,
+            "origin_owner": 2,
+            "profile_sha256": [
+              128,
+              144,
+              208,
+              89,
+              50,
+              49,
+              75,
+              173,
+              157,
+              76,
+              85,
+              84,
+              248,
+              102,
+              130,
+              218,
+              169,
+              236,
+              151,
+              209,
+              151,
+              48,
+              50,
+              173,
+              12,
+              79,
+              184,
+              120,
+              152,
+              104,
+              182,
+              23
+            ],
+            "seconds": 81
+          },
+          "shift": 115051002,
+          "starts": 7837800
+        },
+        "unit": 71,
+        "venue": 1591,
+        "work_entrance": 12
+      },
+      "starting_labor": {
+        "device_id": 7,
+        "earned_cents": 17600,
+        "id": 22,
+        "members": {
+          "end": 4,
+          "start": 0
+        },
+        "paid_cents": 17600,
+        "phase": "stopped",
+        "settled": 5249160,
+        "started": 2653200,
+        "wage_remainder": 0,
+        "work_seconds": 7920
+      },
+      "starting_accounts": {
+        "1": {
+          "cash": 1010606,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 203681,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598278,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229900,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 57535,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "final_accounts": {
+        "1": {
+          "cash": 1010606,
+          "id": 1,
+          "protected": 0,
+          "role": "treasury"
+        },
+        "2": {
+          "cash": 204214,
+          "id": 2,
+          "protected": 0,
+          "role": "household"
+        },
+        "3": {
+          "cash": 598278,
+          "id": 3,
+          "protected": 0,
+          "role": "company"
+        },
+        "4": {
+          "cash": 1229900,
+          "id": 4,
+          "protected": 0,
+          "role": "supplier"
+        },
+        "7": {
+          "cash": 57002,
+          "id": 7,
+          "opening_source_id": 21001,
+          "protected": 0,
+          "role": "company"
+        }
+      },
+      "checked_paths": [
+        "same-store",
+        "relocated"
+      ],
+      "checkpoints": [
+        "road +40s",
+        "work +120s"
+      ],
+      "missed_shift_tested": true
+    }
+  ]
+}

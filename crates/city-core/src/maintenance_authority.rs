@@ -9,6 +9,7 @@ pub(crate) mod repair;
 pub mod material;
 pub const REPAIR_VERSION:u32=3;
 pub const PURPOSE:u16=159;
+pub(crate) const INSPECTION_NOTICE_SECONDS: u64 = 600;
 
 /// The host's current, job-specific electrical clearance. The operation selects
 /// the fresh venue use. Personnel, rates and room come from the original contract.
@@ -92,6 +93,11 @@ impl Runtime {
         let (_, _, _, _, issued) = snap
             .maintenance_progress(self.opening.component)
             .ok_or(TxError::InvalidOperation)?;
+        if self.repair.as_deref().is_some_and(|repair| repair.inspection_shift.is_some()) {
+            // This shift authorizes only the third inspection, which consumes no stock.
+            return Ok(repair::next_order(snap)?.is_some_and(|order|
+                order.kind == m::DueKind::Inspection && order.ordinal == 3));
+        }
         if let Some(reserved)=material::view(self)? {
             let available=reserved.existing_remaining.checked_add(reserved.incoming_remaining).map_err(|_|TxError::Overflow)?;
             return Ok(available.value() >= snap.profile().service_material.value() - issued.value());
@@ -238,5 +244,5 @@ pub struct View {
 pub(crate) fn view(r:&Runtime)->Option<View>{r.snapshot.as_ref().and_then(|s|{
     let (inspections_completed,inspection_work,services_completed,service_work,service_material)=s.maintenance_progress(r.opening.component)?;
     Some(View{inspections_completed,services_completed,inspection_work,service_work,service_material,
-        delivery_serial:s.last_receipt(),crew_assessment_operation:r.repair.as_deref().and_then(|p|p.shift).map(|x|x.operation),project:r.opening.project,component:r.opening.component,
+        delivery_serial:s.last_receipt(),crew_assessment_operation:r.repair.as_deref().and_then(|p|p.current_shift()).map(|x|x.operation),project:r.opening.project,component:r.opening.component,
     commissioned_at:s.clock_origin().value()as u64,commission_operation:s.source_snapshot(),condition_bps:s.condition_bps(r.opening.component).expect("validated component"),at:r.last_at,strategy_version:r.opening.version,due:if r.is_live(){Some(r.is_due().expect("validated maintenance"))}else{None},suspended:r.is_suspended()})})}

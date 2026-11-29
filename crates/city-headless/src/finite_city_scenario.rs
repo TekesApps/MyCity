@@ -1,4 +1,5 @@
 //! Operate the same city through two production and maintenance cycles.
+mod commute;
 mod market;
 mod opening;
 mod renewal;
@@ -517,8 +518,13 @@ fn status(s: &mut Store, p: &Progress) -> Result<Value, String> {
 }
 
 pub(super) fn run(args: &[String]) -> Result<Value, String> {
+    if let [_, _, path, group, steps @ ..] = args {
+        if group == "commute" {
+            return commute::run(Path::new(path), steps);
+        }
+    }
     let [_, _, path, command] = args else {
-        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status (see docs/jprod-day61-integration.md)".into());
+        return Err("usage: finite-city WORLD init|status|refill-on-time|refill-late|service-start|service-resume|settle|renew-on-time|renew-late|operate|second-outage|second-crew|second-order|second-receive|second-start|second-finish|close-cycle|run-on-time|run-late|equipment-status|water-status|market-status|commute STEP (see docs/jprod-day61-integration.md)".into());
     };
     let cmd = command.as_str();
     let path = Path::new(path);

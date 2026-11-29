@@ -94,6 +94,7 @@ fn action_raw(
     enum Kind {
         ServiceDelivery,
         FacilityWork,
+        Commute,
         ContinuousSupply,
         Qualification,
         Education,
@@ -138,6 +139,10 @@ fn action_raw(
         Kind::FacilityWork => {
             let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;
             Ok(Output::FacilityWork{command:reader::decode(fields.raw(1)?,scratch)?})
+        }
+        Kind::Commute => {
+            let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;
+            Ok(Output::Commute{command:reader::decode(fields.raw(1)?,scratch)?})
         }
         Kind::ContinuousSupply => {
             let fields=Fields::parse(raw,&["kind","command"],false,scratch)?;

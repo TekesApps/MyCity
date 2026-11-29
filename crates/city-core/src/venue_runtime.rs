@@ -75,32 +75,39 @@ pub(crate) struct Runtime {
     pub facts: Rows<ActivityFacts, {v::MAX_USE_STATES}>,
 }
 impl Runtime {
-    pub(crate) fn service_offer(&self, world: &crate::assembly::World) -> Option<v::UseOffer> {
+    fn service_offers(&self, world: &crate::assembly::World) -> Option<[Option<v::UseOffer>; 2]> {
         let facility = world.facility_work.as_deref()?;
         let maintenance = facility.maintenance.as_deref()?;
-        let shift = maintenance.repair.as_deref()?.shift?;
+        let repair = maintenance.repair.as_deref()?;
         let terms = facility.state.opening().contracts.iter().flatten()
             .find(|c| c.id == maintenance.opening.contract_id)?;
-        let mut offer = *self.opening.offers.iter().find(|o| o.use_id == terms.venue_use_id)?;
-        offer.use_id = shift.operation;
-        offer.window = v::UseWindow { start: shift.starts, end: shift.ends };
-        Some(offer)
+        let original = *self.opening.offers.iter().find(|o| o.use_id == terms.venue_use_id)?;
+        let mut offers = [None; 2];
+        for (i, shift) in [repair.shift, repair.inspection_shift].into_iter().enumerate() {
+            if let Some(shift) = shift {
+                let mut offer = original;
+                offer.use_id = shift.operation;
+                offer.window = v::UseWindow {start: shift.starts, end: shift.ends};
+                offers[i] = Some(offer);
+            }
+        }
+        Some(offers)
     }
 
     pub(crate) fn offer(&self, world: &crate::assembly::World, id: u64) -> Option<v::UseOffer> {
         self.opening.offers.iter().find(|o| o.use_id == id).copied()
-            .or_else(|| self.service_offer(world).filter(|o| o.use_id == id))
+            .or_else(|| self.service_offers(world)?.into_iter().flatten().find(|o| o.use_id == id))
     }
 
     pub(crate) fn offers(&self, world: &crate::assembly::World) -> Result<std::borrow::Cow<'_, [v::UseOffer]>, crate::transaction::TxError> {
-        let Some(shift) = self.service_offer(world) else {
-            return Ok(std::borrow::Cow::Borrowed(&self.opening.offers));
-        };
-        let len = self.opening.offers.len()+1;
+        let shifts = self.service_offers(world).unwrap_or([None; 2]);
+        let count = shifts.iter().flatten().count();
+        if count == 0 { return Ok(std::borrow::Cow::Borrowed(&self.opening.offers)); }
+        let len = self.opening.offers.len() + count;
         if !crate::transaction::venue_driver::shift_offers_fit(len) {return Err(crate::transaction::TxError::WorkingLimit); }
         let mut rows = Vec::with_capacity(len);
         rows.extend_from_slice(&self.opening.offers);
-        rows.push(shift);
+        rows.extend(shifts.into_iter().flatten());
         Ok(std::borrow::Cow::Owned(rows))
     }
 

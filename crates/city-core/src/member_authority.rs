@@ -38,6 +38,7 @@ pub(crate) fn validate_with_domains(world:&World,timeline:Option<&Timeline>,ledg
     // Every active row needs an actual domain owner, not merely a legal Kind.
     // Until the service runtime is wired there is no ServiceWork consumer.
     if ledger.active().iter().any(|row|row.kind==m::Kind::ServiceWork&&!delivery.is_some_and(|d|d.owns_member(row.id,row.owner))){return Err(TxError::InvalidOperation);}
+    crate::commute::validate_members(facility.and_then(|f|f.commute.as_deref()),ledger)?;
     if let Some(d)=delivery{d.validate_member_rows(ledger)?;}
     crate::facility_authority::validate_rows(world,facility,Some(ledger),timeline.map_or(0,|t|if t.progress.phase==Some(crate::schedule::Phase::P5){t.progress.at}else{t.progress.last_complete}))?;
     Ok(())

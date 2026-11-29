@@ -1,0 +1,37 @@
+{
+  "baseline": "v0.5.242",
+  "origins": "v0.5.239",
+  "source_manifest_sha256": "e2d616f5fb2c265a6b3f73549c48cbb1a86e74fda2824d903f3ff76149107c46",
+  "programs": {
+    "mycity-headless": "469b91f889be16bd7d3612f43d388cab2bd52ddb963e6ad107be5fa68e4a5b85",
+    "finite_city_scenario": "91c468a694480959ec7de631d01f86050ef091dfe51b31b36b9b12c4a87d020e",
+    "construction_utilities": "9796059ca1090da93b6b185085ec419858dd2e0085392ef364131a0701ccf546",
+    "mycity-storage-worker": "adf28ff596041bc9fea8004a9c46370174bded5bbd53a92bbb5cc4b6189166d1",
+    "facility_operation_store": "49412f636739765ca7e3e9f08f21900bd3bf6631933481557ae9a5fd83d2a759",
+    "construction_engine": "71bfcbe3c654a2718f55599a6ed02879ca1843ef372b428e53e1b259930c5055",
+    "facility_operation": "38ddc556e959c4464cd7e7df9430463ef73fd03849f07c959e2c9249847a1c6a",
+    "maintenance_sources": "1d118de44bf8cf97bfff012f2be2159432154a87098b1dc000560b5d6051c2cb"
+  },
+  "regression": {
+    "facility_operation-gate": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s",
+    "construction_engine": "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+    "maintenance_sources": "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+    "facility_operation": "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+    "facility_operation_store": "test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 6.39s",
+    "finite_city_scenario": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.26s"
+  },
+  "old_day61_stdout_sha256": [
+    "on-time 0cd9d4fd6f62f0a4264fc2bef2c11292f84fe29765d7d5e7c7da55520d796968",
+    "late ff5b2ea9d38274ebee199f47b1a2c22a9242db1bdb9b34d4f3f5303984eebdf4"
+  ],
+  "cli_processes": 120,
+  "formal_comparison_sha256": "3c3829806f197cbee10e0e241f7f48bf915b6a0edb131415e76ce61bb569a9fc",
+  "acceptance_runner_sha256": "5584ab5ab86432cde47ec92af525e7a1f74b30b8b537d7fb63cf716781807661",
+  "acceptance_timing": "41.94 real        24.81 user         6.40 sys\n            91193344  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n              511008  page reclaims\n                1620  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n               36471  voluntary context switches\n               52493  involuntary context switches\n         17408219394  instructions retired\n          4946481972  cycles elapsed\n            86835584  peak memory footprint",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "ram_bytes": 34359738368,
+  "work": "/Volumes/HP P900/dev/MyCity/work/jprod-commute",
+  "target": "/Volumes/HP P900/dev/MyCity/target",
+  "work_du": "732M",
+  "disk_free": "690Gi"
+}
