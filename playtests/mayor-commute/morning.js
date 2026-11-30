@@ -112,43 +112,45 @@
     };
   });
 
-  const fifo = [...people].sort(
-    (a, b) => a.stopAt - b.stopAt || a.id.localeCompare(b.id),
-  );
-  for (const bus of buses) {
-    for (const person of fifo) {
-      if (person.busId || person.stopAt > bus.departAt) continue;
-      if (bus.passengerIds.length === bus.capacity) {
-        // 班次已满，保留这一班的站台记录，让同一人在下一班继续排队。
-        bus.leftBehindIds.push(person.id);
-        person.missedBusIds.push(bus.id);
-        continue;
-      }
-      bus.passengerIds.push(person.id);
-      person.busId = bus.id;
-      person.seat = bus.passengerIds.length;
-      person.gateAt = bus.alightAt + person.walkMinutes;
-      person.normalGateAt = person.gateAt - (bus.clearAt - bus.normalClearAt);
-      const firstBus =
-        buses.find((item) => item.id === person.missedBusIds[0]) ?? bus;
-      person.firstBusGateAt = firstBus.alightAt + person.walkMinutes;
-      person.late = person.gateAt > shiftStart;
-      // 两个单因素对照：首班有座；或所乘班次路口正常。其余时耗沿用本人记录。
-      person.cause = "onTime";
-      if (person.late) {
-        if (
-          person.firstBusGateAt <= shiftStart &&
-          person.normalGateAt > shiftStart
-        ) {
-          person.cause = "capacity";
-        } else if (
-          person.normalGateAt <= shiftStart &&
-          !person.missedBusIds.length
-        ) {
-          person.cause = "traffic";
-        } else {
-          throw new Error("试演迟到原因需要复核：" + person.id);
+  function boardPassengers(riders, services) {
+    const fifo = [...riders].sort(
+      (a, b) => a.stopAt - b.stopAt || a.id.localeCompare(b.id),
+    );
+    for (const bus of services) {
+      for (const person of fifo) {
+        if (person.busId || person.stopAt > bus.departAt) continue;
+        if (bus.passengerIds.length === bus.capacity) {
+          // 班次已满，保留这一班的站台记录，让同一人在下一班继续排队。
+          bus.leftBehindIds.push(person.id);
+          person.missedBusIds.push(bus.id);
+          continue;
         }
+        bus.passengerIds.push(person.id);
+        person.busId = bus.id;
+        person.seat = bus.passengerIds.length;
+        person.departAt = bus.departAt;
+        person.waitMinutes = bus.departAt - person.stopAt;
+        person.gateAt = bus.alightAt + person.walkMinutes;
+        person.late = person.gateAt > shiftStart;
+      }
+    }
+  }
+
+  boardPassengers(people, buses);
+  // 开局的两个单因素对照：首班有座；或所乘班次路口正常。
+  for (const person of people) {
+    const bus = buses.find((item) => item.id === person.busId);
+    const firstBus = buses.find((item) => item.id === person.missedBusIds[0]) ?? bus;
+    person.normalGateAt = person.gateAt - (bus.clearAt - bus.normalClearAt);
+    person.firstBusGateAt = firstBus.alightAt + person.walkMinutes;
+    person.cause = "onTime";
+    if (person.late) {
+      if (person.firstBusGateAt <= shiftStart && person.normalGateAt > shiftStart) {
+        person.cause = "capacity";
+      } else if (person.normalGateAt <= shiftStart && !person.missedBusIds.length) {
+        person.cause = "traffic";
+      } else {
+        throw new Error("试演迟到原因需要复核：" + person.id);
       }
     }
   }
@@ -163,6 +165,7 @@
     id: "monday-commute-01",
     label: "周一早班 · 固定试演记录",
     shiftStart,
+    boardPassengers,
     people,
     buses,
     homes,

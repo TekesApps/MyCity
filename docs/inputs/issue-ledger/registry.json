@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-30",
-  "release": "v0.5.249",
+  "release": "v0.5.250",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -1190,11 +1190,11 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "前七分钟独立试演已验收，后续比选、授权与投运复盘、陌生玩家测试待办。",
-      "evidence": "docs/evidence/mayor-commute-opening/STATUS.md",
-      "implementation_tags": "v0.5.249 开场有限原型",
+      "remaining": "局长简报、委托试排与暂缓已验收；正式 AI、持续授权、长期两案投运和陌生玩家试玩待办。",
+      "evidence": "docs/evidence/mayor-commute-delegation/STATUS.md",
+      "implementation_tags": "v0.5.249 街区原票；v0.5.250 局长接办",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "0351354e24244bf8d9fca6ec9a0ba9dca02b671bcecaba1fd28322ac031dbf2c",
+      "issue_body_sha256": "a0b1d8bdf5d090c2b9653555de86ec87aa870f45410cb5437d639ea80b344ab5",
       "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
@@ -3496,9 +3496,9 @@
         "不得把后台日志/候选或截图替代实际UI功能",
         "延期记录保持开放，不表示UI已实现"
       ],
-      "remaining": "#165 范围内的 2D 地图交互已验收，其余窗口、渲染和控件继续延期。",
-      "evidence": "docs/evidence/mayor-commute-opening/STATUS.md",
-      "implementation_tags": "v0.5.249 限定浏览器原型",
+      "remaining": "独立浏览器开场与可选地图已验收；其余窗口、渲染和控件继续延期。",
+      "evidence": "docs/evidence/mayor-commute-delegation/STATUS.md",
+      "implementation_tags": "v0.5.249 同图取证；v0.5.250 交通局长简报",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
       "issue_body_sha256": "5bcc724df24e1cd9347769ba36434118999f84bf1deb91bf1533503f21ba62b4",
       "design_reference": "docs/mayor-commute-playtest.md"

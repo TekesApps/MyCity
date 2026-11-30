@@ -1,6 +1,6 @@
 # 市长试玩前七分钟 · 早班调查
 
-[下载离线试玩](https://github.com/TekesApps/MyCity/releases/download/v0.5.249/MyCity-commute.html)。保存 HTML 文件并用浏览器打开。仓库内可直接双击 [index.html](../../../playtests/mayor-commute/index.html)，与相邻 JS/CSS 保持在同一目录即可。开场按自己的节奏调查，不设强制倒计时。
+[下载离线试玩](https://github.com/TekesApps/MyCity/releases/download/v0.5.249/MyCity-commute.html)。保存 HTML 文件并用浏览器打开。复跑旧流程请使用上述固定版本的下载包，或在 v0.5.249 检出其 [index.html](https://github.com/TekesApps/MyCity/blob/v0.5.249/playtests/mayor-commute/index.html) 及相邻文件。当前试玩见[局长简报](../mayor-commute-delegation/STATUS.md)。开场按自己的节奏调查，不设强制倒计时。
 
 从街区的任意标记开始。厂门签到簿可以在全体、迟到、近站和远站之间筛选；从任一姓名可查个人的到站、留站、上车、经过路口和签到时刻。站台保留每班车的上车名册；路口可查同一班车和送货车的进出时间。住宅街可查两户的居住者及权利人。访问四处后，选择两位不同职工提交归因，可返回地图找证据并重试。
 

@@ -18,20 +18,10 @@
       )
       .join("") +
     "</div>";
-  const seen = new Set();
   const panel = document.querySelector("#panel");
   const notes = document.querySelector("#notes");
-  const submit = document.createElement("button");
-  submit.className = "action conclude";
-  submit.textContent = "整理调查结论";
-  submit.hidden = true;
-  document.querySelector(".notebook").append(submit);
-  let site = "",
-    view = "brief",
-    group = "all",
-    attendance = "late",
-    solved = false;
-  const answers = {};
+  let site = "", decision = "pending", report;
+  let group = "all", attendance = "late";
   const locationTitles = {
     factory: "厂门签到簿",
     home: "沿街住户登记",
@@ -41,32 +31,60 @@
   function show(title, html, focus = true) {
     panel.innerHTML = '<h3 tabindex="-1">' + title + "</h3>" + html;
     panel.scrollTop = 0;
-    notes.hidden = view === "brief";
-    submit.hidden = seen.size < 4 || view === "quiz" || view === "result";
-    submit.textContent = solved ? "查看调查结论" : "整理调查结论";
-    for (const pin of document.querySelectorAll(".pin")) {
+    notes.hidden = !site;
+    document.querySelector("#backmap").hidden = !site;
+    panel.dataset.decision = decision;
+    for (const pin of document.querySelectorAll(".pin"))
       pin.setAttribute("aria-pressed", String(pin.dataset.site === site));
-      pin.dataset.seen = seen.has(pin.dataset.site);
-    }
-    document.querySelector("#count").textContent = seen.size + " / 4";
-    document
-      .querySelectorAll("#segments i")
-      .forEach((el, i) => el.classList.toggle("done", i < seen.size));
     if (focus) panel.querySelector("h3").focus({ preventScroll: true });
     if (focus && matchMedia("(max-width:820px)").matches)
       panel.closest("section").scrollIntoView({ block: "start" });
   }
   function brief(focus) {
     site = "";
-    view = "brief";
+    if (decision !== "pending") return outcome(focus);
+    const leftBehind = late.filter((p) => p.cause === "capacity").length;
+    const onBoard = late.filter((p) => p.cause === "traffic").length;
     show(
-      "谁没赶上早班？",
-      '<blockquote class="letter"><p>“我按时出门，还是赶不上。”</p><cite>榆树街住户 · 给市长的留言</cite></blockquote>' +
-        '<p>从地图上任选一处开始。查出哪些人迟到，沿着他们的行程寻找原因。</p><p class="hint">' +
-        (seen.size
-          ? "已查过的地点可以回访。"
-          : "可以先去厂门看看，也可以先听听街上的人怎么说。") +
-        "</p>",
+      "市长，建议先调早班车",
+      `<p>今天 ${people.length} 名职工中有 <strong>${late.length} 人迟到</strong>。${leftBehind} 人在站台没挤上车，另 ${onBoard} 人上了车，却堵在路口。</p>
+       <p>让我用今天的客流试调一次发车时间。不加车，两户人家都能留下。</p>
+       <button class="action" id="delegate">交给局长试调</button>
+       <button class="secondary" id="hold">今天照旧</button>`,
+      focus,
+    );
+  }
+  function outcome(focus) {
+    const baseline = report?.baseline;
+    const trial = report?.proposal;
+    const after = trial?.lateCount ?? late.length;
+    const counts = `<div class="stats"><div><strong data-late-before>${late.length}</strong><small>原班迟到人数</small></div><div><strong data-late-after>${after}</strong><small>${decision === "hold" ? "照旧" : "试排"}迟到人数</small></div></div>`;
+    const restart = '<button class="secondary" id="restart">重开同一早班</button>';
+    if (decision === "hold") {
+      show("今天按原班发车", counts + `<p>沿街两户照常居住。站台和路口的延误都还在。</p>` + restart, focus);
+      return;
+    }
+    if (!trial) {
+      show("局长回报 · 保留原班", counts + "<p>在现有三班车内，没有找到能减少迟到且让原来准时的人仍准时的排法。</p>" + restart, focus);
+      return;
+    }
+    const shifts = trial.buses.flatMap((trip, i) =>
+      trip.departAt === buses[i].departAt ? [] :
+        [`${trip.label}从 ${time(buses[i].departAt)} 调到 ${time(trip.departAt)}`]);
+    const waitExtra = trial.people.flatMap((r, i) =>
+      r.waitMinutes > baseline.people[i].waitMinutes ? [r.waitMinutes - baseline.people[i].waitMinutes] : []);
+    const waitCost = waitExtra.every(m => m === waitExtra[0])
+      ? `各多等 ${waitExtra[0]} 分钟` : `最多多等 ${Math.max(...waitExtra)} 分钟`;
+    const rows = trial.people.map((r, i) => {
+      const before = baseline.people[i];
+      return `<tr data-worker="${r.id}"><th scope="row">${r.name}</th><td data-before>${time(before.gateAt)}</td><td data-after>${time(r.gateAt)}</td></tr>`;
+    }).join("");
+    show(
+      "局长回报 · 试排结果",
+      counts + `<p>${shifts.join("、")}。${trial.rescuedIds.map(id => person(id).name).join("、")}赶上了早班。</p>
+        <p>${waitExtra.length ? `${waitExtra.length} 人${waitCost}` : "没有人多等车"}，原先准时的人仍然准时。沿街两户都能留下。</p>
+        <details id="comparison"><summary>查看 ${people.length} 人的签到对照</summary>
+        <table><thead><tr><th>职工</th><th>原班签到</th><th>试排签到</th></tr></thead><tbody>${rows}</tbody></table></details>` + restart,
       focus,
     );
   }
@@ -101,9 +119,7 @@
     );
   }
   function inspect(id) {
-    view = "site";
     site = id;
-    seen.add(id);
     let body;
     if (id === "factory") {
       body =
@@ -121,7 +137,7 @@
         "</div>";
     } else if (id === "station") {
       body =
-        '<p class="sub">按到站先后上车。查发车时的座位和留在站台的人，再与签到簿比对。</p>' +
+        '<p class="sub">周一原班按到站先后上车。每班记录了上车和留站的人。</p>' +
         buses
           .map(
             (b) =>
@@ -149,7 +165,7 @@
           .join("");
     } else if (id === "junction") {
       body =
-        '<p class="sub">公交和送货车共用这个路口。观察车辆进入、驶离的时间；正常通过需 1 分钟。</p>' +
+        '<p class="sub">周一公交和送货车共用这个路口。正常通过需要 1 分钟。</p>' +
         [...buses, truck]
           .sort((a, b) => a.junctionAt - b.junctionAt)
           .map(
@@ -201,7 +217,6 @@
   function journey(id) {
     const p = person(id),
       b = bus(p.busId);
-    view = "person";
     const missed = p.missedBusIds.map((k) => [
       time(bus(k).departAt),
       k + " 满载，仍在站台",
@@ -251,55 +266,6 @@
           .join(""),
     );
   }
-  function quiz() {
-    site = "";
-    view = "quiz";
-    const select = (key, label) =>
-      '<label class="question">' +
-      label +
-      '<select name="' +
-      key +
-      '" required><option value="">选择职工</option>' +
-      late
-        .map((p) => '<option value="' + p.id + '">' + p.name + "</option>")
-        .join("") +
-      "</select></label>";
-    show(
-      "写下你的判断",
-      '<p class="sub">用两位不同职工的记录说明原因。随时可以回地图查证。</p><form id="diagnosis">' +
-        select("capacity", "谁因为满载，留在站台等了下一班？") +
-        select("traffic", "谁第一班就上了车，却因路口排队迟到？") +
-        '<button type="submit" class="action">提交判断</button><p role="status" id="feedback"></p></form>',
-    );
-    for (const key of ["capacity", "traffic"])
-      panel.querySelector('[name="' + key + '"]').value = answers[key] || "";
-  }
-  function result() {
-    view = "result";
-    site = "";
-    const a = person(answers.capacity),
-      b = person(answers.traffic);
-    show(
-      "调查完成",
-      '<p>同一个迟到名单里，有两种不同的延误。</p><div class="entry"><strong>' +
-        a.name +
-        " · 没挤上车</strong>" +
-        bus(a.missedBusIds[0]).id +
-        " 满载留站。若首班有座，预计 " +
-        time(a.firstBusGateAt) +
-        " 到岗；实际 " +
-        time(a.gateAt) +
-        "。</div>" +
-        '<div class="entry"><strong>' +
-        b.name +
-        " · 上车后遇堵</strong>首班即上车。若路口正常通过，预计 " +
-        time(b.normalGateAt) +
-        " 到岗；实际 " +
-        time(b.gateAt) +
-        "。</div>" +
-        '<p class="hint">本次开场调查到此结束。你仍可回到地图核对其他人。</p><button class="secondary" id="restart">重新调查</button>',
-    );
-  }
   document
     .querySelectorAll(".pin")
     .forEach((el) =>
@@ -313,17 +279,18 @@
     document.querySelector(".atlas").scrollIntoView({ block: "center" });
   });
   notes.addEventListener("click", () => brief(true));
-  submit.addEventListener("click", () => (solved ? result() : quiz()));
   panel.addEventListener("click", (e) => {
     const el = e.target.closest("button");
     if (!el) return;
     if (el.dataset.person) journey(el.dataset.person);
     else if (el.dataset.inspect) inspect(el.dataset.inspect);
-    else if (el.id === "restart") {
-      seen.clear();
-      solved = false;
-      delete answers.capacity;
-      delete answers.traffic;
+    else if (el.id === "delegate" || el.id === "hold") {
+      decision = el.id === "delegate" ? "trial" : "hold";
+      if (decision === "trial") report = window.Dispatch.search();
+      brief(true);
+    } else if (el.id === "restart") {
+      decision = "pending";
+      report = undefined;
       group = "all";
       attendance = "late";
       brief(true);
@@ -334,23 +301,7 @@
       group = panel.querySelector("#group").value;
       attendance = panel.querySelector("#attendance").value;
       panel.querySelector("#roster").innerHTML = roster();
-    } else if (view === "quiz") {
-      answers[e.target.name] = e.target.value;
-      document.querySelector("#feedback").textContent = "";
     }
-  });
-  panel.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const a = person(answers.capacity),
-      b = person(answers.traffic);
-    if (a?.cause === "capacity" && b?.cause === "traffic") {
-      solved = true;
-      result();
-    } else
-      panel.querySelector("#feedback").textContent =
-        a?.cause !== "capacity"
-          ? "再核对第一位职工的留站记录。"
-          : "再查第二位职工上车前是否留站，以及车辆在路口停了多久。";
   });
   const canvas = document.querySelector("#drawing");
   const redraw = () => window.StreetMap.draw(canvas);
