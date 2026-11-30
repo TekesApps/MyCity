@@ -1,0 +1,102 @@
+{
+  "sourceDesktop": {
+    "mode": "desktop",
+    "viewport": [
+      1360,
+      880
+    ],
+    "chrome": "Chrome/157.0.8103.52",
+    "late": 9,
+    "near": 6,
+    "far": 3,
+    "checks": [
+      "opening",
+      "keyboard",
+      "four site hit targets",
+      "roster filters",
+      "W32 full bus",
+      "W37 junction",
+      "revisit",
+      "incorrect and correct diagnosis",
+      "restart",
+      "no external requests or exceptions"
+    ]
+  },
+  "downloadDesktop": {
+    "mode": "desktop",
+    "viewport": [
+      1360,
+      880
+    ],
+    "chrome": "Chrome/157.0.8103.52",
+    "late": 9,
+    "near": 6,
+    "far": 3,
+    "checks": [
+      "opening",
+      "keyboard",
+      "four site hit targets",
+      "roster filters",
+      "W32 full bus",
+      "W37 junction",
+      "revisit",
+      "incorrect and correct diagnosis",
+      "restart",
+      "no external requests or exceptions"
+    ]
+  },
+  "downloadNarrow": {
+    "mode": "mobile",
+    "viewport": [
+      390,
+      844
+    ],
+    "chrome": "Chrome/157.0.8103.52",
+    "late": 9,
+    "near": 6,
+    "far": 3,
+    "checks": [
+      "opening",
+      "keyboard",
+      "four site hit targets",
+      "roster filters",
+      "W32 full bus",
+      "W37 junction",
+      "revisit",
+      "incorrect and correct diagnosis",
+      "restart",
+      "no external requests or exceptions"
+    ]
+  },
+  "records": {
+    "workers": 40,
+    "late": [
+      "何小满",
+      "石松",
+      "孔悦",
+      "卫红",
+      "陶然",
+      "赵蕊",
+      "高云",
+      "顾安",
+      "邓乐"
+    ],
+    "nearLate": 6,
+    "farLate": 3,
+    "leftBehind": 5,
+    "onboardDelay": 4,
+    "homes": 2
+  },
+  "source": {
+    "index.html": "431daf4aee2acc7c09fa18420f733849d3fab077f0986a797b2b5a8d58b45fc9",
+    "investigate.js": "0b6938dc467b65971246895d39b990087fb1157739bc25522c1df84c9a2eabfc",
+    "map.js": "fb3d72a635bfdea1e11dd68663dc7d54f453983f5fec75afed1f78127db253cc",
+    "morning.js": "1a025c96c390365dbf099ed85206bbd1315261ebd8d2307b2b447459edcfe767",
+    "package.py": "ff6719bbdde1d8edbc05b15834ee970e07e2d6b5d8cb82df37f0c4214a3bcfdc",
+    "style.css": "5f87f6dd67fd9d991bcc08cfc36dce489630a64fc07295b1cf4e0d7d00c59bb9"
+  },
+  "asset": "MyCity-commute.html",
+  "bytes": 40920,
+  "sha256": "9d362d984b1949da3bdd6136bd5594a3fb3c155224f827045f5df7ee7a97ede3",
+  "screenshot_sha256": "a35b91c5393d3657650a0a2ddd7cacf2b03447c0805126ba1c430091c0a742e5"
+}

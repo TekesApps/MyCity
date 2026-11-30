@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-30",
-  "release": "v0.5.248",
+  "release": "v0.5.249",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -51,7 +51,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "e8caf0723c7413fba182b28d30f4d6aed88815b2dac3bf1dad7d93dcd6df1b43"
+      "issue_body_sha256": "016615d6fa019c15c0e2ec730ef40b2c87a9dffac5b7a56610da623a4dd81206"
     },
     {
       "issue": 3,
@@ -1178,10 +1178,10 @@
       "title": "[非UI/game-modes] 场景模式、成长目标、年度多维报告与安全退出规则",
       "url": "https://github.com/TekesApps/MyCity/issues/51",
       "parent": 2,
-      "stage": "待开发",
+      "stage": "开发中",
       "owner": "当前root协调/集成/验收；独立实施只沿原owner或明确新派工",
       "write_authority": [
-        "见对应Issue当前执行卡和原handoff/patch文件manifest；未授予新增写入，共享核心仅root"
+        "后续实施按具体 Issue 登记"
       ],
       "scope": "保留原Issue完整合同；本轮执行卡不缩减其范围",
       "required_capabilities": [
@@ -1190,11 +1190,11 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "以原Issue实际回填为准；源码候选不当真实provider/业务完成",
-      "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
-      "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
+      "remaining": "前七分钟独立试演已验收，后续比选、授权与投运复盘、陌生玩家测试待办。",
+      "evidence": "docs/evidence/mayor-commute-opening/STATUS.md",
+      "implementation_tags": "v0.5.249 开场有限原型",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "d8216cd786a8d13cae0b5e20b745227b233c49109b4dafd1671d97204c7ee69d",
+      "issue_body_sha256": "0351354e24244bf8d9fca6ec9a0ba9dca02b671bcecaba1fd28322ac031dbf2c",
       "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
@@ -3496,11 +3496,11 @@
         "不得把后台日志/候选或截图替代实际UI功能",
         "延期记录保持开放，不表示UI已实现"
       ],
-      "remaining": "政策性延期，无开发/编译/测试授权；本轮仅建立范围归属",
-      "evidence": "",
-      "implementation_tags": "",
+      "remaining": "#165 范围内的 2D 地图交互已验收，其余窗口、渲染和控件继续延期。",
+      "evidence": "docs/evidence/mayor-commute-opening/STATUS.md",
+      "implementation_tags": "v0.5.249 限定浏览器原型",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "0918518208554d7f01cacebfd8ad52cee878b463a48b256271b9e7a29edfd0ce",
+      "issue_body_sha256": "5bcc724df24e1cd9347769ba36434118999f84bf1deb91bf1533503f21ba62b4",
       "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
@@ -4078,6 +4078,27 @@
       "evidence": "docs/evidence/finite-city-second-service-20261129/STATUS.md",
       "implementation_tags": "v0.5.238",
       "closure_receipt": "https://github.com/TekesApps/MyCity/issues/164#issuecomment-7250125987"
+    },
+    {
+      "issue": 165,
+      "parent": 51,
+      "stage": "完成",
+      "owner": "root 集成与验收",
+      "write_authority": [],
+      "scope": "市长试玩 0–7 分钟的固定街区开场调查",
+      "acceptance": [
+        "四处点击、签到和迟到归因、离线包实际浏览器验收"
+      ],
+      "required_capabilities": [
+        "同一试演开局的座位、路口、住宅与签到"
+      ],
+      "implementation_tags": "v0.5.249",
+      "evidence": "docs/evidence/mayor-commute-opening/STATUS.md",
+      "remaining": "陌生玩家计时和完整场景归 #51；原生 UI 归 #143。",
+      "pr": "直接发布，无 PR",
+      "url": "https://github.com/TekesApps/MyCity/issues/165",
+      "issue_body_sha256": "44f88c36ae3f42ec198d5579c6fabd08f4642ee56f9494415b92ff4d9d30c1ac",
+      "title": "[试玩子任务] 市长早高峰前七分钟：同图调查、具名签到与迟到归因"
     }
   ],
   "capability_edges": [

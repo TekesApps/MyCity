@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>检修厂的早班 · MyCity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap bar"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>MyCity</div><span class="department">市长办公室</span><span class="edition">城市调查手册</span></div></header>
+<main class="wrap">
+<section class="brief"><div><div class="date"><span></span>周一 · 早高峰</div><h1>检修厂的早班</h1><p>早班已经开始，厂门口还有人在跑。市长，去街区看看。</p></div><div class="progress"><span>已调查地点 <b id="count">0 / 4</b></span><div id="segments" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></section>
+<div class="desk">
+<section class="atlas card" aria-label="互动街区地图"><div class="cardhead"><h2>街区地图</h2><span>住宅街 — 检修厂</span></div>
+<div class="map" id="map"><canvas id="drawing" width="1000" height="640" aria-hidden="true"></canvas><div class="north" aria-hidden="true">N<br>▲</div>
+<button class="pin home" data-site="home" style="--x:20%;--y:39.06%"><span class="dot"></span>住宅街</button>
+<button class="pin station" data-site="station" style="--x:40.5%;--y:53.91%"><span class="dot"></span>公交站</button>
+<button class="pin junction" data-site="junction" style="--x:60.9%;--y:50%"><span class="dot"></span>路口</button>
+<button class="pin factory" data-site="factory" style="--x:81.2%;--y:32.81%"><span class="dot"></span>厂门</button></div>
+<div class="mapfoot"><span><i></i> 可调查地点</span><span>点选地图查看现场记录</span></div></section>
+<section class="notebook card" aria-label="调查手记"><div class="cardhead"><h2>调查手记</h2><div class="navlinks"><button id="backmap" class="textbtn">返回地图</button><button id="notes" class="textbtn" hidden>回到任务</button></div></div><div id="panel" class="paper"></div></section>
+</div>
+<footer><span>MyCity · 市长试玩</span><span>独立街区场景 · 固定早班记录</span></footer>
+</main>
+<script src="morning.js"></script>
+<script src="map.js"></script>
+<script src="investigate.js"></script>
+</body></html>

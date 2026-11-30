@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.248`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.249`。Rust 模型与 headless CLI 继续沿原合同推进。
+
+**[下载试玩：检修厂的早班](https://github.com/TekesApps/MyCity/releases/download/v0.5.249/MyCity-commute.html)**。离线打开，在同一街区调查四处地点、查签到并判断迟到原因。[开场操作与验收](docs/evidence/mayor-commute-opening/STATUS.md)。
 
 v0.5.248 · [20 分钟市长试玩设计](docs/mayor-commute-playtest.md)和 [Issue 同步审计](docs/issue-execution-ledger.md)。游戏实现基线为 v0.5.247。
 

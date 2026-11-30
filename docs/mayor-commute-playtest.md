@@ -1,6 +1,6 @@
 # 市长试玩 · 下周一，能不能准时上班？
 
-**20 分钟，一位新玩家，一位主持人。** 玩家是市长。本周只能办一件交通事项，目标是减少迟到，并尽量让沿街居民保住现住房。没有预定的正确路线。场景设计与陌生玩家实测归 [#51](https://github.com/TekesApps/MyCity/issues/51)，地图和交互归 [#143](https://github.com/TekesApps/MyCity/issues/143)。现在可以按以下卡片做桌面试玩。卡片里的街区、数字和结果均为策划样例，软件接线后换成同一存档的实际观测。目前尚无本局玩家测试记录。
+**20 分钟，一位新玩家，一位主持人。** 玩家是市长。本周只能办一件交通事项，目标是减少迟到，并尽量让沿街居民保住现住房。没有预定的正确路线。场景设计与陌生玩家实测归 [#51](https://github.com/TekesApps/MyCity/issues/51)，地图和交互归 [#143](https://github.com/TekesApps/MyCity/issues/143)。从 v0.5.249 起，前 7 分钟可直接用[街区调查原型](evidence/mayor-commute-opening/STATUS.md)操作。该原型以独立固定开局生成可核对的个人行程，后续 7–20 分钟继续按以下卡片做桌面试玩。卡片里的街区、数字和结果均为策划样例，软件接线后换成同一存档的实际观测。目前尚无本局玩家测试记录。
 
 需求来源可追到 [REQ03 道路加宽、REQ07 市长授权、REQ20 多方程序、REQ47 公交](product-coverage-and-requirements.md)。方案与实现状态通过 [Issue 台账](issue-execution-ledger.md) 对照。
 

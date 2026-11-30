@@ -1,6 +1,6 @@
 # MyCity collaboration and documentation versions
 
-当前用户已授权从M0-T01按依赖实施Rust模型与headless CLI；本轮不做UI／窗口／渲染，不引入AgentKit内部实现。模型之外的原总体目标保留，延期／未测不算通过。
+当前用户已授权从M0-T01按依赖实施Rust模型与headless CLI，并在 #51/#143 下授权 #165 市长试玩前七分钟的独立 2D 浏览器原型；其他窗口／渲染按对应 Issue 范围排程，不引入AgentKit内部实现。模型之外的原总体目标保留，延期／未测不算通过。
 
 每个阶段验证后独立提交；代码与文档提交都必须有唯一、递增的附注 Git tag，并将提交及对应 tag 推送到 GitHub。
 
