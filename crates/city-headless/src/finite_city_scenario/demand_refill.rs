@@ -10,46 +10,61 @@ use mycity_core::{
 use serde_json::{json, Value};
 use std::path::Path;
 
-const ORDER: u64 = 115_054_001;
-const DELIVERY: u64 = ORDER + 1;
-const RESERVE: u64 = ORDER + 2;
-const OCCUPY: u64 = ORDER + 3;
-const HIRE: u64 = ORDER + 4;
-const RELEASE: u64 = ORDER + 6;
-const SELL: u64 = MARKET_BASE + 94;
-const TAX_DAY: u64 = MARKET_BASE + 95;
-
-pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
+pub(super) fn run(path: &Path, steps: &[String]) -> Result<Value, String> {
+    // The unqualified command remains the published day-93 operation.
+    let (cmd, shift_day, order, payroll_id) = match steps {
+        [cmd] => (cmd.as_str(), 93, 115_054_001, 26),
+        [day, cmd] => match day.as_str() {
+            "93" => (cmd.as_str(), 93, 115_054_001, 26),
+            "95" => (cmd.as_str(), 95, 115_055_001, 27),
+            _ => return Err("choose a refill opening day of 93 or 95".into()),
+        },
+        _ => return Err("usage: finite-city WORLD demand-refill [93|95] STEP".into()),
+    };
+    let signal_day = shift_day - 1;
+    let sale_day = shift_day + 1;
+    let tax_day = sale_day + 1;
+    let delivery = order + 1;
+    let reserve = order + 2;
+    let occupy = order + 3;
+    let hire = order + 4;
+    let release = order + 6;
+    let sell = MARKET_BASE + sale_day;
+    let tax = MARKET_BASE + tax_day;
     let mut s = Store::open(path, RULES).map_err(err)?;
-    if !committed(&mut s, MARKET_BASE + 93)? {
-        return Err("finish day 93 before using the sales feedback".into());
+    if !committed(&mut s, MARKET_BASE + shift_day)? {
+        return Err(format!(
+            "finish day {shift_day} before using the sales feedback"
+        ));
     }
     let signal = s
-        .receipt(MARKET_BASE + 92)
+        .receipt(MARKET_BASE + signal_day)
         .map_err(err)?
-        .ok_or("missing day 92 sales receipt")?;
+        .ok_or("missing prior sales receipt")?;
     let sale = signal
         .outcome
         .map_err(err)?
         .town
         .ok_or("missing market result")?;
-    if sale.day != 92
+    if sale.day != signal_day
         || sale.operation_id != signal.operation_id
         || !matches!(
             signal.actions[0],
             Some(Action::TownTransportSettle {
-                service_day: 92,
+                service_day,
                 ..
-            })
+            }) if service_day == signal_day
         )
     {
-        return Err("the feedback must come from the day 92 market settlement".into());
+        return Err(format!(
+            "the feedback must come from the day {signal_day} market settlement"
+        ));
     }
     let output = sale.unmet_market_demand;
     match cmd {
         "status" => {}
         "order" => {
-            if output != Quantity::ZERO && !committed(&mut s, ORDER)? {
+            if output != Quantity::ZERO && !committed(&mut s, order)? {
                 let q = s
                     .engine()
                     .map_err(err)?
@@ -57,7 +72,7 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
                     .map_err(err)?;
                 apply(
                     &mut s,
-                    ORDER,
+                    order,
                     OWNER,
                     Action::ProductionSupply {
                         command: q.order_command().map_err(err)?,
@@ -66,25 +81,25 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
             }
         }
         "receive" => {
-            if !committed(&mut s, ORDER)? {
+            if !committed(&mut s, order)? {
                 return Err("place the refill order first".into());
             }
             apply(
                 &mut s,
-                DELIVERY,
+                delivery,
                 Caller::Account(4),
                 Action::ProductionSupply {
-                    command: Supply::Deliver { order: ORDER },
+                    command: Supply::Deliver { order },
                 },
             )?;
         }
         "equip" => {
-            if !committed(&mut s, DELIVERY)? {
+            if !committed(&mut s, delivery)? {
                 return Err("receive the production inputs first".into());
             }
             let lease = apply(
                 &mut s,
-                RESERVE,
+                reserve,
                 OWNER,
                 Action::ReserveCapacity {
                     resource: 81,
@@ -95,63 +110,63 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
                 .ok_or("missing equipment reservation")?;
             apply(
                 &mut s,
-                OCCUPY,
+                occupy,
                 OWNER,
                 Action::OccupyCapacity { token: lease },
             )?;
         }
         "hire" => {
-            if !committed(&mut s, OCCUPY)? {
+            if !committed(&mut s, occupy)? {
                 return Err("occupy the production equipment first".into());
             }
-            let lease = token(&mut s, RESERVE)?;
+            let lease = token(&mut s, reserve)?;
             apply(
                 &mut s,
-                HIRE,
+                hire,
                 SYSTEM,
                 Action::Timeline {
                     command: Timeline::RenewEquippedPayroll {
                         position: 21,
-                        id: 26,
-                        ends_at: 94 * DAY,
+                        id: payroll_id,
+                        ends_at: sale_day * DAY,
                         token: lease,
                     },
                 },
             )?;
         }
         "start" | "work-midpoint" => {
-            if !committed(&mut s, HIRE)? {
+            if !committed(&mut s, hire)? {
                 return Err("hire the production worker first".into());
             }
             let hour = if cmd == "start" { 9 } else { 13 };
-            advance(&mut s, 93 * DAY + hour * 3600)?;
+            advance(&mut s, shift_day * DAY + hour * 3600)?;
         }
         "sell" => {
-            if output != Quantity::ZERO && !committed(&mut s, HIRE)? {
+            if output != Quantity::ZERO && !committed(&mut s, hire)? {
                 return Err("staff the refill run before settlement".into());
             }
-            if !committed(&mut s, SELL)? {
-                close_day(&mut s, 94, SELL)?;
+            if !committed(&mut s, sell)? {
+                close_day(&mut s, sale_day, sell)?;
             }
         }
         "release" => {
-            if !committed(&mut s, SELL)? {
+            if !committed(&mut s, sell)? {
                 return Err("settle the production shift first".into());
             }
-            let lease = token(&mut s, RESERVE)?;
+            let lease = token(&mut s, reserve)?;
             apply(
                 &mut s,
-                RELEASE,
+                release,
                 OWNER,
                 Action::ReleaseCapacity { token: lease },
             )?;
         }
-        "close-95" => {
-            if !committed(&mut s, SELL)? {
-                return Err("settle day 94 first".into());
+        step if step == "close" || step == format!("close-{tax_day}") => {
+            if !committed(&mut s, sell)? {
+                return Err(format!("settle day {sale_day} first"));
             }
-            if !committed(&mut s, TAX_DAY)? {
-                close_day(&mut s, 95, TAX_DAY)?;
+            if !committed(&mut s, tax)? {
+                close_day(&mut s, tax_day, tax)?;
             }
         }
         _ => return Err(format!("unknown demand-refill step {cmd}")),
@@ -159,11 +174,9 @@ pub(super) fn run(path: &Path, cmd: &str) -> Result<Value, String> {
     let mut result = shift_status(
         &mut s,
         cmd,
-        &[
-            ORDER, DELIVERY, RESERVE, OCCUPY, HIRE, RELEASE, SELL, TAX_DAY,
-        ],
-        26,
-        93,
+        &[order, delivery, reserve, occupy, hire, release, sell, tax],
+        payroll_id,
+        shift_day,
     )?;
     result["signal"] = json!(signal);
     Ok(result)

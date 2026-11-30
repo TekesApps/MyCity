@@ -1,8 +1,9 @@
-"""Verify demand-refill from the two accepted D93 archives through D95.
+"""Verify demand-refill from the accepted D93 or D95 archives through the next tax day.
 
 Usage: python3 check_demand.py EXECUTABLE NEW_OUTPUT [--cities SOURCE] [--repo REPO]
-Each scenario starts from a fresh clone of the pinned D93 world.
+Each scenario starts from a fresh clone of the pinned source world.
 """
+from dataclasses import dataclass
 import argparse
 import json
 import runpy
@@ -10,11 +11,25 @@ import subprocess
 from pathlib import Path
 
 DAY = 86400
-ORDER = 115054001
-SIGNAL = 21030092
-LATE = ('status', 'order', 'receive', 'equip', 'hire', 'start', 'work-midpoint',
-        'sell', 'release', 'close-95')
-CONTROL = ('status', 'order', 'sell', 'close-95')
+MARKET_BASE = 21030000
+
+@dataclass(frozen=True)
+class Cycle:
+    day: int
+    order: int
+    position: int
+    evidence: str
+    cities: str
+
+    @property
+    def close(self):
+        return f'close-{self.day + 2}'
+
+
+CYCLES = {
+    93: Cycle(93, 115054001, 26, 'jprod-next-production-20261129', 'work/jprod-next/final02'),
+    95: Cycle(95, 115055001, 27, 'jprod-demand-refill-20261130', 'work/jprod-demand/final01'),
+}
 
 
 def equal(label, value, expected):
@@ -36,8 +51,10 @@ def slice_basis(stock, take):
     return (offset + take) * basis // quantity - offset * basis // quantity
 
 
-def business_day(day, q, original, archive, world_path):
+def business_day(day, q, original, archive, world_path, cycle):
     _, rows, roads, engine = archive
+    sale_day = cycle.day + 1
+    tax_day = sale_day + 1
     old = original[3]['world']
     town = engine['world']['town']['state']
     profile = old['town']['profile']
@@ -53,7 +70,7 @@ def business_day(day, q, original, archive, world_path):
     power_basis = slice_basis(stocks[3002], power_slice)
     utilities = electricity * util['tariff_per_utility_unit']
     goods = q * shop['shelf_price_per_q']
-    proof = json.loads((world_path / f'town-proof-{roads[94]}.json').read_bytes())
+    proof = json.loads((world_path / f'town-proof-{roads[sale_day]}.json').read_bytes())
     out, back = proof['assignment']['demand_outcomes']
     trip = proof['partitions'][0]['goods_per_trip']
     fee = (out['mean_travel_seconds'] + back['mean_travel_seconds']) * proof['fee_policy']['cents_per_travel_second']
@@ -62,11 +79,11 @@ def business_day(day, q, original, archive, world_path):
     labor_basis = wage * q // recipe['output_per_worker_day']
     margin = goods - basis - utilities - wage
     tax = margin * rule['rate_basis_points'] // 10000
-    paid = tax if day == 95 else 0
+    paid = tax if day == tax_day else 0
     need = household['households'] * household['need_per_household']
     match('settlement', town, settled_day=day)
     summary = town['last_summary']
-    sale = day == 94
+    sale = day == sale_day
     match('current daily summary', summary, day=day, operation_id=21030000+day,
           reference_need=need, market_demand=need if sale and q else 0,
           unmet_market_demand=need-q if sale and q else 0,
@@ -82,13 +99,13 @@ def business_day(day, q, original, archive, world_path):
           cumulative_assessed=previous['cumulative_assessed']+tax,
           retained_earnings_cents=previous['retained_earnings_cents']+margin-tax)
     sources = [s for s in engine['timeline']['claim_sources'] if s['source']['kind']=='tax'
-               and s['source']['details']['period'] > 93]
+               and s['source']['details']['period'] > cycle.day]
     if q:
         source, = sources
-        match('tax source', source['source']['details'], period=94, policy_id=21, company=7,
-              settlement_operation_id=21030094, taxable_basis=margin, assessed=tax)
+        match('tax source', source['source']['details'], period=sale_day, policy_id=21, company=7,
+              settlement_operation_id=MARKET_BASE+sale_day, taxable_basis=margin, assessed=tax)
         claim, = [c for c in engine['timeline']['claims'] if c['id']==source['claim_id']]
-        match('tax claim', claim, payer=7, payee=1, principal=tax, due=95*DAY, paid=paid, processed=day==95)
+        match('tax claim', claim, payer=7, payee=1, principal=tax, due=tax_day*DAY, paid=paid, processed=day==tax_day)
     else:
         equal('no tax claim', sources, [])
     deltas = {1: freight+paid, 2: wage-goods-freight, 3: utilities, 4: basis, 7: margin-paid}
@@ -108,10 +125,10 @@ def business_day(day, q, original, archive, world_path):
     equal('capital costs and charge cursor', engine['world']['asset_capital']['state'], capital)
     equal('original repair', engine['world']['facility_work']['maintenance']['repair'],
           old['facility_work']['maintenance']['repair'])
-    terms = [p for p in engine['timeline']['payroll'] if p['spec']['id']==26]
+    terms = [p for p in engine['timeline']['payroll'] if p['spec']['id']==cycle.position]
     if q:
         p, = terms
-        match('new term', p['spec'], payer=7, payee=2, hourly_cents=10, ends_at=94*DAY)
+        match('new term', p['spec'], payer=7, payee=2, hourly_cents=10, ends_at=sale_day*DAY)
         match('paid final shift', p, work_seconds=28800, accrued=80, billed=80, paid=80, working=False)
     else:
         equal('no new term', terms, [])
@@ -119,21 +136,21 @@ def business_day(day, q, original, archive, world_path):
                 tax=tax if sale else 0, tax_paid=paid, retained=current['retained_earnings_cents'])
 
 
-def check_steps(stages, q, archive, original):
-    final = stages['close-95']
+def check_steps(stages, q, archive, original, cycle):
+    final = stages[cycle.close]
     purchase = original[3]['world']['facility_work'].get('production_supply')
     equal('opening purchase', stages['status']['purchase'], purchase)
     _, rows, roads, engine = archive
     equal('genesis', archive[0], original[0])
     equal('original receipt prefix', rows[:len(original[1])], original[1])
-    equal('original road proofs', {k:v for k,v in roads.items() if k<=93}, original[2])
-    equal('all road proofs', set(roads), set(range(1,96)))
+    equal('original road proofs', {k:v for k,v in roads.items() if k<=cycle.day}, original[2])
+    equal('all road proofs', set(roads), set(range(1,cycle.day+3)))
     tail = rows[len(original[1]):]
     by_id = {r['operation_id']:r for r in rows}
     equal('distinct operations', len(by_id), len(rows))
-    expected = {21030094,21030095}
+    expected = {MARKET_BASE+cycle.day+1, MARKET_BASE+cycle.day+2}
     if q:
-        expected.update(ORDER+i for i in (0,1,2,3,4,6))
+        expected.update(cycle.order+i for i in (0,1,2,3,4,6))
     new_business = {}
     for row in tail:
         actions = [a for a in row['actions'] if a]
@@ -161,23 +178,32 @@ def check_steps(stages, q, archive, original):
         equal('no prepayment or movement '+key, order[key], start[key])
     for i,owner,kind in ((0,7,'production_supply'),(1,4,'production_supply'),(2,7,'reserve_capacity'),
                          (3,7,'occupy_capacity'),(4,0,'timeline'),(6,7,'release_capacity')):
-        actor, act = new_business[ORDER+i]
+        actor, act = new_business[cycle.order+i]
         equal('receipt actor and kind', (actor,act['kind']), (owner,kind))
-    action = lambda i: new_business[ORDER+i][1]
+    action = lambda i: new_business[cycle.order+i][1]
     match('original order', action(0)['command'], kind='order_quantity', recipe=1, source=1, output=q)
-    match('original delivery', action(1)['command'], kind='deliver', order=ORDER)
+    match('original delivery', action(1)['command'], kind='deliver', order=cycle.order)
     pending = order['purchase']
-    match('pending order', pending['ordered'], operation=ORDER)
+    match('pending order', pending['ordered'], operation=cycle.order)
     equal('receipt pending', pending['received'], None)
     quote = pending['quote']
     match('quoted purchase', quote, recipe=1, buyer=7, seller=4, destination=15, requested_output=q)
     source = start['stocks']['1']
     basis = slice_basis(source, q)
+    if cycle.day == 95:
+        # Use the next slice of the supplier's batch; preserve both earlier signatures.
+        prior = purchase['quote']['lot']
+        match('earlier order', by_id[purchase['ordered']['operation']]['actions'][0]['command'],
+              kind='order_quantity', output=37)
+        match('earlier delivery', by_id[purchase['received']['operation']]['actions'][0]['command'],
+              kind='deliver', order=purchase['ordered']['operation'])
+        match('consecutive lot slices', quote['lot'], lot=prior['lot'],
+              offset=prior['offset']+prior['quantity'], origin_basis=prior['origin_basis'])
     match('lot quote', quote['lot'], stock=1, lot=source['lot_id'], offset=source['offset'], quantity=q,
           basis=basis, origin_quantity=source['origin_quantity'], origin_basis=source['origin_basis'])
     delivered = delivery['purchase']
     match('received purchase', delivered, quote=quote, ordered=pending['ordered'])
-    match('supplier signature', delivered['received'], operation=ORDER+1)
+    match('supplier signature', delivered['received'], operation=cycle.order+1)
     equal('archived purchase', engine['world']['facility_work']['production_supply'], delivered)
     for k, account in delivery['accounts'].items():
         equal('delivery cash '+k, account['cash'], start['accounts'][k]['cash']+{'4':basis,'7':-basis}.get(k,0))
@@ -191,20 +217,20 @@ def check_steps(stages, q, archive, original):
         else:
             equal('unrelated delivery stock '+k, s, old)
     match('reservation',action(2), resource=81, units=2)
-    token, = filter(None, by_id[ORDER+2]['outcome']['Ok']['created_tokens'])
+    token, = filter(None, by_id[cycle.order+2]['outcome']['Ok']['created_tokens'])
     match('occupation', action(3), token=token)
     match('renewed equipped position', action(4)['command'], kind='renew_equipped_payroll',
-          position=21, id=26, ends_at=94*DAY, token=token)
+          position=21, id=cycle.position, ends_at=(cycle.day+1)*DAY, token=token)
     match('release', action(6), token=token)
     for name in ('equip','hire','start','work-midpoint','sell'):
         match('equipment '+name, stages[name]['equipment'], id=81, capacity=2, reserved=0, occupied=2)
-    for name in ('release','close-95'):
+    for name in ('release',cycle.close):
         match('released '+name, stages[name]['equipment'], reserved=0, occupied=0)
     for name,hour in (('start',9),('work-midpoint',13)):
         step = stages[name]
-        match('time '+name,step['clock'],last_complete=93*DAY+hour*3600)
+        match('time '+name,step['clock'],last_complete=cycle.day*DAY+hour*3600)
         match('member '+name,step['members'],active_count=1)
-        equal('batch term '+name, step['batch']['payroll'], 26)
+        equal('batch term '+name, step['batch']['payroll'], cycle.position)
         match('batch lease '+name,step['batch']['equipment_lease'],occupied=True,resource=81,units=2,token=token['number'])
         match('shift '+name,step['payroll'],work_seconds=(hour-9)*3600,accrued=(hour-9)*10,paid=0,working=True)
         equal('working stock '+name,step['stocks'],delivery['stocks'])
@@ -212,12 +238,15 @@ def check_steps(stages, q, archive, original):
     match('work ended',stages['sell']['members'],active_count=0)
 
 
-def run(exe, folder, source, original, signal, checkpoints, helper):
+def run(exe, folder, source, original, signal, checkpoints, helper, cycle):
     q = signal['outcome']['Ok']['town']['unmet_market_demand']
     folder.mkdir()
     world = helper['clone'](source,folder/'world')
     def invoke(label, step):
-        args = [str(exe),'finite-city',str(world),'demand-refill',step]
+        args = [str(exe),'finite-city',str(world),'demand-refill']
+        if cycle.day != 93:
+            args.append(str(cycle.day))
+        args.append(step)
         result = subprocess.run(args,capture_output=True,timeout=600)
         (folder/f'{label}.stdout').write_bytes(result.stdout)
         (folder/f'{label}.stderr').write_bytes(result.stderr)
@@ -225,20 +254,26 @@ def run(exe, folder, source, original, signal, checkpoints, helper):
         equal(label+' exit',(result.returncode,result.stderr[:500]),(0,b''))
         return json.loads(result.stdout)
     stages, days = {}, {}
-    for step in LATE if q else CONTROL:
+    steps = ['status', 'order']
+    if q:
+        steps += ['receive','equip','hire','start','work-midpoint']
+    steps.append('sell')
+    if q:
+        steps.append('release')
+    for step in [*steps,cycle.close]:
         status = invoke(step,step)
         stages[step] = status
-        equal('original D92 signal '+step, status['signal'], signal)
-        if step in ('order','receive','equip','hire','sell','release','close-95'):
+        equal('original sales signal '+step, status['signal'], signal)
+        if step in ('order','receive','equip','hire','sell','release',cycle.close):
             equal(step+' replay',invoke(step+'-replay',step),status)
         if step in checkpoints:
             world = helper['clone'](world,folder/(step+'-world'))
             equal(step+' relocated reopen',invoke(step+'-reopen','status'),status)
-        if step in ('sell','close-95'):
-            day = 94 if step=='sell' else 95
+        if step in ('sell',cycle.close):
+            day = cycle.day + (1 if step=='sell' else 2)
             archive = helper['archive'](world)
-            days[day] = business_day(day,q,original,archive,world)
-    check_steps(stages,q,archive,original)
+            days[day] = business_day(day,q,original,archive,world,cycle)
+    check_steps(stages,q,archive,original,cycle)
     return stages,days,archive
 
 
@@ -248,33 +283,37 @@ def main():
     p.add_argument('output',type=Path)
     p.add_argument('--repo',type=Path,default=Path.cwd())
     p.add_argument('--cities',type=Path)
+    p.add_argument('--opening-day', type=int, choices=CYCLES, default=93)
     args = p.parse_args()
+    cycle = CYCLES[args.opening_day]
+    source_day = cycle.day - 1
     if not __debug__:
         p.error('assertions must be enabled')
     docs = args.repo/'docs/evidence'
     helper = runpy.run_path(str(docs/'jprod-commute-20261129/check_commute.py'))
-    pins = json.loads((docs/'jprod-next-production-20261129/comparison.json').read_bytes())
+    pins = json.loads((docs/cycle.evidence/'comparison.json').read_bytes())
     args.output.mkdir(parents=True,exist_ok=False)
     results = {}
-    cities = args.cities or args.repo/'work/jprod-next/final02'
-    for branch,q in (('on-time',0),('late',37)):
+    cities = args.cities or args.repo/cycle.cities
+    for branch,q in (('on-time',0),('late',37 if cycle.day==93 else 63)):
         source = cities/f'{branch}-same-store/world'
         original = helper['archive'](source)
         pin = pins[branch]
-        equal('v245 engine',helper['fingerprint'](original[3]),pin['engine_sha256'])
-        equal('v245 receipts',helper['fingerprint'](original[1]),pin['receipts_sha256'])
-        equal('v245 sequence',len(original[1]),pin['sequence'])
-        equal('v245 road days',set(original[2]),set(range(1,94)))
+        equal('source engine',helper['fingerprint'](original[3]),pin['engine_sha256'])
+        equal('source receipts',helper['fingerprint'](original[1]),pin['receipts_sha256'])
+        equal('source sequence',len(original[1]),pin['sequence'])
+        equal('source road days',set(original[2]),set(range(1,cycle.day+1)))
         for k,v in pin['road_proofs'].items():
-            equal('v245 road '+k,original[2][int(k)],v)
-        signal, = [r for r in original[1] if r['operation_id']==SIGNAL]
-        match('D92 source',signal['outcome']['Ok']['town'],day=92,market_demand=100,
-              actual_sales=100-q,unmet_market_demand=q)
+            equal('source road '+k,original[2][int(k)],v)
+        signal, = [r for r in original[1] if r['operation_id']==MARKET_BASE+source_day]
+        previous_demand = 0 if cycle.day==95 and branch=='on-time' else 100
+        match('original market source',signal['outcome']['Ok']['town'],day=source_day,
+              market_demand=previous_demand, actual_sales=previous_demand-q, unmet_market_demand=q)
         modes = {'same-store':(), 'relocated-order':('order',)}
         if q:
             modes['relocated-work'] = ('work-midpoint',)
         for mode,checkpoints in modes.items():
-            result = run(args.exe.resolve(),args.output/f'{branch}-{mode}',source,original,signal,checkpoints,helper)
+            result = run(args.exe.resolve(),args.output/f'{branch}-{mode}',source,original,signal,checkpoints,helper,cycle)
             if mode=='same-store':
                 first = result
             else:
@@ -283,8 +322,8 @@ def main():
         stages,days,(_,rows,roads,engine) = first
         results[branch] = dict(source_sequence=len(original[1]),sequence=len(rows),signal=signal['operation_id'],
             historical_unmet=q, daily=days,engine_sha256=helper['fingerprint'](engine),
-            receipts_sha256=helper['fingerprint'](rows),road_proofs={k:roads[k] for k in (94,95)},
-            original_operations=[r['operation_id'] for r in stages['close-95']['operations']],
+            receipts_sha256=helper['fingerprint'](rows),road_proofs={k:roads[k] for k in (cycle.day+1,cycle.day+2)},
+            original_operations=[r['operation_id'] for r in stages[cycle.close]['operations']],
             recovery={m:list(c) for m,c in modes.items()})
         if q:
             results[branch]['pending_order'] = stages['order']['purchase']
@@ -292,7 +331,7 @@ def main():
             results[branch]['mid_shift'] = dict(at=mid['clock']['last_complete'], payroll=mid['payroll'],
                                                  lease=mid['batch']['equipment_lease'],
                                                  member_count=mid['members']['active_count'])
-        equal('immutable D93 archive',helper['archive'](source),original)
+        equal('immutable source archive',helper['archive'](source),original)
         helper['save'](args.output/'comparison.json',results)
 
 

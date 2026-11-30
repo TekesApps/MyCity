@@ -1,9 +1,9 @@
 {
   "schema": "mycity-execution-flow-v1",
   "baseline_at": "2026-10-25T02:39:00Z",
-  "last_snapshot_at": "2026-11-29T15:54:57.179935+00:00",
-  "source_head": "v0.5.246",
-  "candidate": "从两份第 93 日原档按第 92 日实销缺口决策。准时城空班；迟到城实购、实产、实销各 37 单位，实付工资 80 分，第 95 日实缴税款 119 分，待交割和班中两种冷开复跑均通过。",
+  "last_snapshot_at": "2026-11-30T00:51:05.832773+00:00",
+  "source_head": "v0.5.247",
+  "candidate": "从第 95 日两城续办，第 94 日原票决定采购 0／63 单位；迟到城实产实销 63，设备当班占满、实际到岗 8 小时，次日实缴税款 230 分。待交割和班中迁移读档逐票一致。",
   "root_chat": "01a2212d-a58c-7850-867d-66f82aa48e26",
   "limits": {
     "shared_core_lanes": 1,
@@ -910,6 +910,15 @@
       "release": "v0.5.246",
       "evidence": "docs/evidence/jprod-demand-refill-20261130/STATUS.md",
       "next": "依据 #115 跨系统反馈矩阵继续装配有实际输入的联合业务，完整 #21 按原条件验收。"
+    },
+    {
+      "at": "2026-11-30T00:51:05.832773+00:00",
+      "event": "jprod-stage-accepted",
+      "issue": 115,
+      "parent": 21,
+      "release": "v0.5.247",
+      "evidence": "docs/evidence/jprod-demand-day95-20261130/STATUS.md",
+      "next": "依据 #115 跨系统反馈矩阵继续装配有实际输入的联合业务，完整 #21 按原条件验收。"
     }
   ],
   "current_backlog": {
@@ -961,11 +970,11 @@
     }
   ],
   "phase_result": {
-    "accepted_scope": "从两份第 93 日原档按第 92 日实销缺口决策。准时城空班；迟到城实购、实产、实销各 37 单位，实付工资 80 分，第 95 日实缴税款 119 分，待交割和班中两种冷开复跑均通过。",
+    "accepted_scope": "从第 95 日两城续办，第 94 日原票决定采购 0／63 单位；迟到城实产实销 63，设备当班占满、实际到岗 8 小时，次日实缴税款 230 分。待交割和班中迁移读档逐票一致。",
     "business_issues_closed_before_publication": 0,
     "historical_backfill": 0,
     "whole_packages_retired": 0,
-    "proof": "docs/evidence/jprod-demand-refill-20261130/STATUS.md"
+    "proof": "docs/evidence/jprod-demand-day95-20261130/STATUS.md"
   },
   "queued_next_102": {
     "owner": "root",
@@ -987,7 +996,7 @@
   },
   "latest_completed_batch": {
     "milestone_for_open_issue": 115,
-    "evidence": "docs/evidence/jprod-demand-refill-20261130/STATUS.md",
+    "evidence": "docs/evidence/jprod-demand-day95-20261130/STATUS.md",
     "full_source_handoff_backlog": 18,
     "source_handoff_backlog_delta": 0
   },
