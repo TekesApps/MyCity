@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
   "date": "2026-11-30",
-  "release": "v0.5.247",
+  "release": "v0.5.248",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -120,7 +120,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "58c7a3ca0fcdbf134826c62867aac64a40cdbf7a1a037a5094ff833a439878e7"
+      "issue_body_sha256": "77d7ceeedf4fb2d8870b7224ccb0381790db22748c735cb300d0936a9368f9c7"
     },
     {
       "issue": 6,
@@ -189,7 +189,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "6a0e2ff6dc5ca75b41e6c9e17548942cd9686e1489d1179feb13d2a85ab84324"
+      "issue_body_sha256": "9085a766da9a0e14e36995c7593b8e68474319548454bf2a6e699a96b2564563"
     },
     {
       "issue": 9,
@@ -475,7 +475,7 @@
       "stage": "开发中",
       "owner": "当前root唯一共享writer/验收；父范围持续推进，0编码/0活动准备",
       "write_authority": [
-        "v215/216/217有限接线已验收，未另授后续未知文件写权；下一消费151前先固定输入和差项"
+        "按当前执行卡固定文件边界；市长试玩本期仅做设计"
       ],
       "scope": "保留原Issue完整合同；本轮执行卡不缩减其范围",
       "required_capabilities": [
@@ -484,10 +484,11 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "两个周期的本城操作与真实进程中断已验收。其余住房、交通、企业经营反馈及 #115 全产品非 UI 输入装配继续按父合同核对。",
-      "evidence": "docs/evidence/finite-city-two-cycles-20261129/STATUS.md",
-      "implementation_tags": "v215共同输入，v216供给实际消费，v217岗位成员实际劳动与恢复；完整21/115未验收；v0.5.236 同城可操作场景与中断恢复；v0.5.237 至 v0.5.239 续聘、第二次保养、跨周期中断与原票比对",
-      "pr": "本阶段直接发布 main，无 PR"
+      "remaining": "至第 97 日的有限经营链已验收；完整住房、交通、经营与工程后果继续按父合同，试玩两案同档对照待接线。",
+      "evidence": "docs/evidence/jprod-demand-day95-20261130/STATUS.md",
+      "implementation_tags": "v215共同输入，v216供给实际消费，v217岗位成员实际劳动与恢复；完整21/115未验收；v0.5.236 同城可操作场景与中断恢复；v0.5.237 至 v0.5.239 续聘、第二次保养、跨周期中断与原票比对；v0.5.240 至 v0.5.247 联合反馈至第 97 日",
+      "pr": "本阶段直接发布 main，无 PR",
+      "issue_body_sha256": "9635e7aa74714185125ea26c2ed8aab547cabec62882a95e76143d78dabbbd10"
     },
     {
       "issue": 22,
@@ -812,7 +813,8 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "813ba2a5e1721f0a50ec2e25075020a5be87a34b8ee8576ee2dcc0f855db64d2"
+      "issue_body_sha256": "813ba2a5e1721f0a50ec2e25075020a5be87a34b8ee8576ee2dcc0f855db64d2",
+      "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
       "issue": 36,
@@ -838,7 +840,8 @@
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
       "accepted_child_evidence": {
         "159": "docs/evidence/maintenance-repair-20261128/STATUS.md"
-      }
+      },
+      "issue_body_sha256": "86d48538e89392b85b949e3c32d013f48ff81e76b245a5893e39a45eaf5b7bea"
     },
     {
       "issue": 37,
@@ -1191,7 +1194,8 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "d8216cd786a8d13cae0b5e20b745227b233c49109b4dafd1671d97204c7ee69d"
+      "issue_body_sha256": "d8216cd786a8d13cae0b5e20b745227b233c49109b4dafd1671d97204c7ee69d",
+      "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
       "issue": 52,
@@ -1337,7 +1341,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "2dfdf8e5d2ee4dc79bba1747fc429e51429669c1c19c15964843119181ec6cfa"
+      "issue_body_sha256": "780315c86dc1287d0a8f4f46de70af22cc24b67d0155994c936cd37d83f7b49b"
     },
     {
       "issue": 58,
@@ -1853,7 +1857,8 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "d44109f338c480784d61d624374d6367c90f7bd1607e2ac0072c91011c9c566f"
+      "issue_body_sha256": "d44109f338c480784d61d624374d6367c90f7bd1607e2ac0072c91011c9c566f",
+      "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
       "issue": 80,
@@ -2727,7 +2732,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "bf479e22442741d0fc887ef679f2b40f4fe6f2cbc50513cb88c50e8df5d73545",
+      "issue_body_sha256": "08a0d768df7d034ac7e06a6afbb0427823f13ef3ff0e0da00ea7233884b26e8d",
       "accepted_child_evidence": {
         "159": "https://github.com/TekesApps/MyCity/issues/117#issuecomment-7236879501"
       }
@@ -2755,7 +2760,7 @@
       "evidence": "原Issue正文/评论与关联STATUS；原始API正文/185评论已保留于work/issue-structure-20261025",
       "implementation_tags": "原Issue回填，文档发布不替代实现/验收",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "f2d21d3915eb5e2dcb4055b4f4c38b02ae93be8d47ace9ae2ecd4e9f2450eba4"
+      "issue_body_sha256": "e286d4c34d2cf9d5ffb9c6690073ba11111f07f4b4b4cfc67c2b918ee07b52a8"
     },
     {
       "issue": 119,
@@ -3286,7 +3291,7 @@
       "evidence": "docs/evidence/canonical-capacity-20261026/STATUS.md；完整原件见retained-originals.json",
       "implementation_tags": "1ab0578fe26253368bfae0fa308b0672f8c1b8f5 / v0.5.196；v197仅验收关闭证据台账",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "083c8791dd2f82e2b90f82fd6d7775271bf95c31fd60c2ec7c1d516b486952f4",
+      "issue_body_sha256": "0f0a6cd3c656aa701fef5754793e1d8e57880f06cccbfd731986fea2ebfa4a9b",
       "execution_state": "completed:closed",
       "execution_responsible_session": "01a166fc-e444-7602-ad22-3a8551dda487",
       "execution_contract": "docs/inputs/issue-ledger/execution-flow.json"
@@ -3495,7 +3500,8 @@
       "evidence": "",
       "implementation_tags": "",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "0918518208554d7f01cacebfd8ad52cee878b463a48b256271b9e7a29edfd0ce"
+      "issue_body_sha256": "0918518208554d7f01cacebfd8ad52cee878b463a48b256271b9e7a29edfd0ce",
+      "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
       "issue": 144,
@@ -3728,11 +3734,12 @@
       "pr": "No PR, direct root integration",
       "execution_state": "developing",
       "execution_contract": "docs/inputs/issue-ledger/execution-flow.json",
-      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json"
+      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json",
+      "issue_body_sha256": "c4cb2de9623dfa8aed13f1d6c6cc9f5b649c4f533d0ab17a6c23799f0a4f29c9"
     },
     {
       "issue": 152,
-      "title": "原企业留存收益分配默认栈溢出",
+      "title": "[缺陷] 原企业留存收益分配测试默认栈溢出",
       "url": "https://github.com/TekesApps/MyCity/issues/152",
       "parent": null,
       "stage": "完成",
@@ -3751,11 +3758,12 @@
       "evidence": "docs/evidence/asset-capital-runtime-20261028/STATUS.md; external full originals in work/asset-capital-runtime-20261028",
       "implementation_tags": "c886a4461df283e563ad896b71616389725fda4b / v0.5.213",
       "pr": "No PR, direct root integration",
-      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json"
+      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json",
+      "issue_body_sha256": "9b65f13d9a33c67c879a9a6bc74188b80e65cf839470afd9993de88d271b75e2"
     },
     {
       "issue": 153,
-      "title": "可选资产原18单元World容量回归",
+      "title": "[缺陷] 可选资产状态挤破原18单元World容量门",
       "url": "https://github.com/TekesApps/MyCity/issues/153",
       "parent": null,
       "stage": "完成",
@@ -3774,11 +3782,12 @@
       "evidence": "docs/evidence/asset-capital-runtime-20261028/STATUS.md; external full originals in work/asset-capital-runtime-20261028",
       "implementation_tags": "c886a4461df283e563ad896b71616389725fda4b / v0.5.213",
       "pr": "No PR, direct root integration",
-      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json"
+      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json",
+      "issue_body_sha256": "2a6c822d96888b8c8ebb1940e5a86e2a2f4506573cb24a873a1ecb06d2b7c468"
     },
     {
       "issue": 154,
-      "title": "原JournalRecord常驻上下文越过4096B兼容门",
+      "title": "[缺陷] 原JournalRecord常驻上下文越过4096B兼容门",
       "url": "https://github.com/TekesApps/MyCity/issues/154",
       "parent": null,
       "stage": "完成",
@@ -3797,11 +3806,12 @@
       "evidence": "docs/evidence/asset-capital-runtime-20261028/STATUS.md; external full originals in work/asset-capital-runtime-20261028",
       "implementation_tags": "c886a4461df283e563ad896b71616389725fda4b / v0.5.213",
       "pr": "No PR, direct root integration",
-      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json"
+      "closure_evidence": "docs/evidence/asset-capital-runtime-20261028/closure.json",
+      "issue_body_sha256": "be800d52143d91b856bb87ec8e1e497e5bfb692b399be253d97e2681a27fa623"
     },
     {
       "issue": 155,
-      "title": "有限岗位群组实际工时：原Payroll与公服共享成员账及工资恢复",
+      "title": "[业务子任务] 有限岗位群组实际工时：原Payroll与公服共享成员账及工资恢复",
       "url": "https://github.com/TekesApps/MyCity/issues/155",
       "parent": 21,
       "stage": "完成",
@@ -3825,11 +3835,12 @@
       "evidence": "docs/evidence/payroll-members-runtime-20261028/closure.json",
       "pr": "本阶段无PR；main直接集成",
       "implementation_tags": "v0.5.217 bf0a9d40f532410f9315e16adc17ff189e4f9082",
-      "closed_at": "2026-10-28T15:22:30Z"
+      "closed_at": "2026-10-28T15:22:30Z",
+      "issue_body_sha256": "3fabb4e0e37bf5c98b0c5af638066b9f78064303c594d7b03d930153fcb888c6"
     },
     {
       "issue": 156,
-      "title": "无入住但已有收入原票时，公服空状态恢复入口错误拒绝正常存档",
+      "title": "[缺陷] 无入住但已有收入原票时，公服空状态恢复入口错误拒绝正常存档",
       "url": "https://github.com/TekesApps/MyCity/issues/156",
       "parent": null,
       "stage": "完成",
@@ -3851,11 +3862,12 @@
       "evidence": "docs/evidence/payroll-members-runtime-20261028/closure.json",
       "pr": "本阶段无PR；main直接集成",
       "implementation_tags": "v0.5.217 bf0a9d40f532410f9315e16adc17ff189e4f9082",
-      "closed_at": "2026-10-28T15:22:39Z"
+      "closed_at": "2026-10-28T15:22:39Z",
+      "issue_body_sha256": "1869e54915a4cd4fe9bbf5b797eeffa1d05580bfa3f2577b4ff16ac75919786e"
     },
     {
       "issue": 157,
-      "title": "道路proof日结携带资产折旧原票被拒且不能恢复",
+      "title": "[缺陷] 道路proof日结携带资产折旧原票时被拒绝且不能恢复",
       "url": "https://github.com/TekesApps/MyCity/issues/157",
       "parent": 117,
       "stage": "完成",
@@ -3880,11 +3892,12 @@
       "evidence": "docs/evidence/finite-city-road-intake-20261029/closure.json",
       "pr": "本阶段无PR；尚未发布",
       "implementation_tags": "v0.5.221 2454b22f1de4d2b4740edc04677a595d1da4cf13",
-      "closed_at": "2026-10-28T16:27:44Z"
+      "closed_at": "2026-10-28T16:27:44Z",
+      "issue_body_sha256": "1d8b04e9754d28d32a0c692cb40007ea68b57f5a26913d6b83076d5b98b3be2c"
     },
     {
       "issue": 158,
-      "title": "同一Boot消费合法时间分段成本差异：显式新pool策略及旧账兼容",
+      "title": "[缺陷/成本版本] 同一Boot消费因时间分段产生分值差异，提供明确精确pool策略并保留旧账",
       "url": "https://github.com/TekesApps/MyCity/issues/158",
       "parent": 8,
       "stage": "完成",
@@ -3911,11 +3924,12 @@
       "evidence": "docs/evidence/boot-cost-partition-20261029/closure.json",
       "pr": "本阶段无PR；root直接集成",
       "implementation_tags": "v0.5.225 c65fb229654f9f313e8c5394d6472c43ad636c9c",
-      "closed_at": "2026-10-28T18:08:19Z"
+      "closed_at": "2026-10-28T18:08:19Z",
+      "issue_body_sha256": "01f2d4c9f479c44602439a682ca1e592a246887f962ccf2f421211fcf218a29d"
     },
     {
       "issue": 159,
-      "title": "单资产电气保养：临时停机、实际工料费用及恢复",
+      "title": "[业务子任务] 单资产电气保养：临时停机、实际工料费用及恢复",
       "url": "https://github.com/TekesApps/MyCity/issues/159",
       "parent": 36,
       "stage": "完成",
@@ -3939,7 +3953,8 @@
       "evidence": "docs/evidence/maintenance-repair-20261128/STATUS.md",
       "pr": "直接发布，无 PR",
       "implementation_tags": "v0.5.234 e55f44d7610f290bafe617c6536dc1b7af30ef28",
-      "closed_at": "2026-11-28T08:53:18Z"
+      "closed_at": "2026-11-28T08:53:18Z",
+      "issue_body_sha256": "7cc15e7208abef55a2cb75b57a8affbf1d25cbb23fc721e24d3317b08840bf44"
     },
     {
       "issue": 160,
@@ -3969,7 +3984,8 @@
       "evidence": "docs/evidence/maintenance-outage-final11/STATUS.md",
       "implementation_tags": "v0.5.232 5e87a00ffeae861b8d20b987467e5b78fa3b4c52",
       "pr": "直接发布，无 PR",
-      "closed_at": "2026-11-28T08:13:43Z"
+      "closed_at": "2026-11-28T08:13:43Z",
+      "issue_body_sha256": "63decaab0566fcf653fa800658c152299b2b7bdb8c4fa35a90a17904f0f5ea93"
     },
     {
       "issue": 161,
@@ -4027,7 +4043,7 @@
       "owner": "root 集成与验收",
       "write_authority": [],
       "pr": "直接发布",
-      "issue_body_sha256": "c5c26e08dee7e37a683310c9109efcc391afcd5f93f6f832ecb1a5f4d5ad6156",
+      "issue_body_sha256": "39a44d214fe67641a7fcd5a82844385883dbc7d058e055cd55137bb5b95c91c2",
       "required_capabilities": [
         "v0.5.236 同城原档"
       ],
@@ -4049,7 +4065,7 @@
       "owner": "root 集成与验收",
       "write_authority": [],
       "pr": "直接发布",
-      "issue_body_sha256": "d45e89722cea800787acb9a8573782f59b9c96b6b69711f32595fc5990d47c72",
+      "issue_body_sha256": "42bf531c7a3fcdc864bd200b2dbed8932217db7beff6708b1699fa2410b1e4b4",
       "required_capabilities": [
         "v0.5.236 同城原档"
       ],

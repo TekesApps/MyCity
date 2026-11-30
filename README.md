@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.247`。已开始Rust模型与headless CLI，当前不做UI。
+仓库发布版本：`v0.5.248`。已开始Rust模型与headless CLI，当前不做UI。
+
+v0.5.248 · [20 分钟市长试玩设计](docs/mayor-commute-playtest.md)和 [Issue 同步审计](docs/issue-execution-ledger.md)。游戏实现基线为 v0.5.247。
 
 v0.5.247 · #115 / #21。从第 95 日两城续办，第 94 日原票决定采购 0／63 单位；迟到城实产实销 63，设备当班占满、实际到岗 8 小时，次日实缴税款 230 分。待交割和班中迁移读档逐票一致。 [验收记录](docs/evidence/jprod-demand-day95-20261130/STATUS.md)。
 
