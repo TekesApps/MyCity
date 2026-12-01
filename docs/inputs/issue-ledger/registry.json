@@ -1,7 +1,7 @@
 {
   "schema": "mycity-issue-ledger-v1",
-  "date": "2026-11-30",
-  "release": "v0.5.250",
+  "date": "2026-12-01",
+  "release": "v0.5.251",
   "scope": "完整既定产品；v190有限业务132与缺陷148真实验收关闭，v191仅同步台账，UI单独延期",
   "coordination": "当前root唯一共享writer/串行验证；旧主会话停用",
   "states": [
@@ -1190,12 +1190,12 @@
       "acceptance": [
         "原Issue完整验收条件；开发前按有限合同固定真实场景、拒绝/边界、原票重试、恢复和必要资源证据"
       ],
-      "remaining": "局长简报、委托试排与暂缓已验收；正式 AI、持续授权、长期两案投运和陌生玩家试玩待办。",
-      "evidence": "docs/evidence/mayor-commute-delegation/STATUS.md",
-      "implementation_tags": "v0.5.249 街区原票；v0.5.250 局长接办",
+      "remaining": "同地首次开工、入住招工、真实模型工具接入、持续发展及陌生玩家测试待验。",
+      "evidence": "docs/evidence/founding-district-preview/STATUS.md",
+      "implementation_tags": "v0.5.249、v0.5.250 通勤教学；v0.5.251 空地选址预演",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "a0b1d8bdf5d090c2b9653555de86ec87aa870f45410cb5437d639ea80b344ab5",
-      "design_reference": "docs/mayor-commute-playtest.md"
+      "issue_body_sha256": "6d90148535eb5c6f3e80d8d8f2ae63a750fba73496959ad6732b344b408d15de",
+      "design_reference": "docs/first-release-game-design.md"
     },
     {
       "issue": 52,
@@ -3496,11 +3496,11 @@
         "不得把后台日志/候选或截图替代实际UI功能",
         "延期记录保持开放，不表示UI已实现"
       ],
-      "remaining": "独立浏览器开场与可选地图已验收；其余窗口、渲染和控件继续延期。",
-      "evidence": "docs/evidence/mayor-commute-delegation/STATUS.md",
-      "implementation_tags": "v0.5.249 同图取证；v0.5.250 交通局长简报",
+      "remaining": "其余原生交互及整局验收待实施。",
+      "evidence": "docs/evidence/founding-district-preview/STATUS.md",
+      "implementation_tags": "v0.5.249、v0.5.250 通勤地图；v0.5.251 空地选址预演",
       "pr": "本轮无PR；历史直接集成或未发布按各Issue原记录",
-      "issue_body_sha256": "5bcc724df24e1cd9347769ba36434118999f84bf1deb91bf1533503f21ba62b4",
+      "issue_body_sha256": "a2b7d22035189ca549f769a388f2dd4bbbf916ba9458d06f0891390f10c3e0fd",
       "design_reference": "docs/mayor-commute-playtest.md"
     },
     {
@@ -4099,6 +4099,27 @@
       "url": "https://github.com/TekesApps/MyCity/issues/165",
       "issue_body_sha256": "44f88c36ae3f42ec198d5579c6fabd08f4642ee56f9494415b92ff4d9d30c1ac",
       "title": "[试玩子任务] 市长早高峰前七分钟：同图调查、具名签到与迟到归因"
+    },
+    {
+      "issue": 166,
+      "parent": 51,
+      "stage": "完成",
+      "owner": "root 集成与验收",
+      "write_authority": [],
+      "scope": "首局有限的住宅与工场用地预演",
+      "acceptance": [
+        "自主选择四宗地、共享路网两类出行、CLI与离线交互结果一致"
+      ],
+      "required_capabilities": [
+        "v0.5.250 的 Rust 交通分配器和显式可用入口"
+      ],
+      "implementation_tags": "v0.5.251",
+      "evidence": "docs/evidence/founding-district-preview/STATUS.md",
+      "remaining": "真实开工与经营、多 Agent 和整局验证归父项及关联 Issue。",
+      "pr": "直接发布，无 PR",
+      "url": "https://github.com/TekesApps/MyCity/issues/166",
+      "issue_body_sha256": "0ae50eb2e294d8020d4210b309e629dbbd50d50b38d8653a2db334b9f61b5f87",
+      "title": "[市长试玩] 同一块空地自主布局住宅和工场并预演出行"
     }
   ],
   "capability_edges": [
@@ -4282,11 +4303,11 @@
     }
   ],
   "unpublished_execution_update": {
-    "source_baseline": "v0.5.247",
+    "source_baseline": "v0.5.251",
     "shared_core_in_progress": 0,
     "independent_preparations_active": 0,
-    "note": "从第 95 日两城续办，第 94 日原票决定采购 0／63 单位；迟到城实产实销 63，设备当班占满、实际到岗 8 小时，次日实缴税款 230 分。待交割和班中迁移读档逐票一致。",
-    "next": "依据 #115 跨系统反馈矩阵继续装配有实际输入的联合业务，完整 #21 按原条件验收。"
+    "note": "首局自主选址预演已验收。正式开工与经营后果待接入。",
+    "next": "由 #51 串起 #35、#45 和 #47。市长给一个目标，团队比较同一空地上的布局，获准的有限工程走实际拨款、开工和读档续办。"
   },
   "historical_execution_updates": [
     {
@@ -4298,6 +4319,13 @@
         2
       ],
       "note": "v205 partial134 verified, full contract open, no closures; concrete74 actual relief dependency"
+    },
+    {
+      "source_baseline": "v0.5.247",
+      "shared_core_in_progress": 0,
+      "independent_preparations_active": 0,
+      "note": "从第 95 日两城续办，第 94 日原票决定采购 0／63 单位；迟到城实产实销 63，设备当班占满、实际到岗 8 小时，次日实缴税款 230 分。待交割和班中迁移读档逐票一致。",
+      "next": "依据 #115 跨系统反馈矩阵继续装配有实际输入的联合业务，完整 #21 按原条件验收。"
     }
   ]
 }

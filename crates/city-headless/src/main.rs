@@ -5,6 +5,7 @@ mod continuity;
 mod economy_probe;
 mod exchange_probe;
 mod finite_city_scenario;
+mod founding_preview;
 mod opening_cli;
 mod opening_source_provider;
 mod query_observation;
@@ -33,6 +34,12 @@ fn run() -> Result<(), String> {
         .enumerate()
         .filter_map(|(i, a)| (!(i == 1 && a == "native-observed-root")).then_some(a))
         .collect();
+    if args.get(1).is_some_and(|a| a == "founding-preview") {
+        let report = founding_preview::run(&args[2..])
+            .map_err(|error| json!({ "error": error }).to_string())?;
+        println!("{report}");
+        return Ok(());
+    }
     if args.get(1).is_some_and(|a| a == "finite-city") {
         let report = finite_city_scenario::run(&args)
             .map_err(|error| json!({ "error": error }).to_string())?;

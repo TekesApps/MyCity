@@ -1,6 +1,8 @@
 # MyCity
 
-仓库发布版本：`v0.5.250`。Rust 模型与 headless CLI 继续沿原合同推进。
+仓库发布版本：`v0.5.251`。Rust 模型与 headless CLI 继续沿原合同推进。
+
+**[下载试玩：河岸新街区](https://github.com/TekesApps/MyCity/releases/download/v0.5.251/MyCity-founding.html)**。在同一块空地上选住宅和工场的位置，保留一版，再比较职工通勤、外援进场和河岸用地。[操作与验收](docs/evidence/founding-district-preview/STATUS.md)。
 
 **[下载试玩：检修厂的早班](https://github.com/TekesApps/MyCity/releases/download/v0.5.250/MyCity-commute.html)**。离线打开，让交通局长试调早班，或选择今天照旧。可从简报回查站台、住宅和个人签到。[开场操作与验收](docs/evidence/mayor-commute-delegation/STATUS.md)。
 

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>河岸新街区 · MyCity</title>
+<style>
+:root{color-scheme:light;--ink:#233d32;--paper:#faf8ef;--line:#c5c6b2;--work:#a94c24;--home:#246450}
+*{box-sizing:border-box}
+body{margin:0;background:#eeeee3;color:var(--ink);font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #104ac0;outline-offset:3px;z-index:3}
+button:disabled{cursor:default;opacity:.53}
+[hidden]{display:none!important}
+header{background:#223c32;color:#fff;padding:13px max(5vw,18px);display:flex;gap:20px;align-items:center;font-size:.84rem;letter-spacing:.08em}
+header strong{font:700 1.4rem Georgia,serif;letter-spacing:-.02em}
+main{width:min(1320px,92%);margin:24px auto 36px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(32px,4vw,58px)/1.25 "Songti SC","STSong",serif;letter-spacing:.04em}
+.intro{margin:7px 0 19px;color:#495c50}
+.desk{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:16px;align-items:start}
+.sheet,aside{background:var(--paper);border:1px solid #969e8a}
+.sheet{box-shadow:3px 4px 0 #d4d7c6}
+.bar,.legend{padding:10px 15px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+h2{font-size:1.08rem}
+.bar small{font-size:.78rem;color:#556557}
+#district-map{position:relative;isolation:isolate;aspect-ratio:1.65;background:#e9ead8;border-block:1px solid var(--line)}
+#district-map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin,.gate{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;place-content:center;min-width:48px;min-height:44px;border:0;background:none;padding:0;line-height:1;white-space:nowrap}
+.pin .symbol,.gate .symbol{display:grid;place-items:center;width:24px;height:24px;background:#fff9e4;border:2px solid #4d5c45;border-radius:5px;box-shadow:0 0 0 3px #fbf8e0;font:bold 16px/1 sans-serif}
+.pin .label,.gate .label{position:absolute;top:calc(50% + 15px);background:#faf8ecf2;border:1px solid #b9bda8;border-radius:2px;padding:3px 5px;font-size:clamp(11px,1vw,14px);font-weight:700}
+.pin:hover .symbol{outline:3px solid #65795c}
+.pin[data-use=home] .symbol,.pin[data-use=work] .symbol{color:white;background:var(--home);border-color:var(--home)}
+.pin[data-use=work] .symbol{background:var(--work);border-color:var(--work)}
+.gate .symbol{background:#344a39;border-color:#344a39;color:white;border-radius:50%}
+.legend{justify-content:flex-start;flex-wrap:wrap;gap:6px 18px;color:#465847;font-size:.8rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:6px;background:#fffcdf;border:1px solid #7f806c}
+.legend i.water{height:10px;background:repeating-linear-gradient(135deg,#bbdbca 0 3px,#6b9585 3px 4px);border-color:#789986}
+aside{padding:17px;display:grid;gap:12px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mode button,.actions button,#clear-saved{border:1px solid #9ea793;border-radius:4px;background:#faf9ef;padding:8px 10px;font-size:.9rem;font-weight:600}
+.mode button[aria-pressed=true],#save-plan{background:#284c3d;color:white;border-color:#284c3d}
+#status{font-size:.89rem;min-height:2.9em;color:#465847}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:.82rem;color:#516252}
+.results{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px}
+.result{border-top:3px solid var(--home);padding-top:8px}
+#saved-plan{border-color:#8e7354}
+.result h3{font-size:1rem}
+.result-head{min-height:32px;display:flex;align-items:center;justify-content:space-between}
+#clear-saved{padding:3px 8px;font-size:.8rem}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d9dccd;padding:5px 0;font-size:.9rem}
+dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.results:has(#saved-plan:not([hidden])) dl div{display:block}
+.results:has(#saved-plan:not([hidden])) dd{text-align:left}
+.note{margin:0}
+#load-note{padding:15px;background:#fff2cf;margin-bottom:12px;overflow-wrap:anywhere}
+@media(max-width:800px){.desk{grid-template-columns:1fr}aside{gap:8px}#status{min-height:0}.mode{max-width:380px}}
+@media(max-width:460px){
+  header{padding:8px 4%}
+  main{width:94%;margin-top:10px}
+  .intro{font-size:.9rem;margin:4px 0 10px}
+  .desk{gap:8px;grid-template-columns:minmax(0,1fr)}
+  .sheet,aside{min-width:0}
+  #district-map{width:100%;height:clamp(180px,55vw,232px);min-height:0;aspect-ratio:auto}
+  .bar,.legend{padding:6px 10px}
+  .bar small{font-size:.72rem}
+  .legend{gap:8px}
+  aside{padding:10px}
+  .results{order:-1}
+  .result{padding-top:4px}
+  .result-head{min-height:28px;flex-wrap:wrap}
+  .result h3{font-size:.9rem}
+  .results:has(#saved-plan:not([hidden])) dl div{padding:2px 0}
+}
+</style>
+</head>
+<body>
+<header><strong>MyCity</strong><span>市长办公室 ／ 街区规划</span></header>
+<main>
+<h1>河岸新街区</h1>
+<p class="intro">点选住宅和工场，预演投运后仍有施工的一次早班。各路段容量固定，先安排 12 名职工通勤，再安排 8 名施工外援利用余量进场。</p>
+<p id="load-note">此页需要街区预测报告。在仓库根目录运行 <code>python3 playtests/founding-district/package.py REPORT_JSON OUT_HTML</code>，再打开生成的 HTML。</p>
+<div id="planner" hidden>
+<div class="desk">
+<section class="sheet" aria-label="街区选址地图">
+<div class="bar"><h2>街区底图</h2><small>点选地块放置建筑</small></div>
+<div id="district-map">
+<svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#808e68" stroke-opacity=".24" stroke-width="1"/></pattern>
+<pattern id="meadow" width="18" height="16" patternUnits="userSpaceOnUse"><path d="m3 14 2-3 2 2" fill="none" stroke="#a8b788" stroke-width="1.5"/></pattern>
+<pattern id="shore" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><rect width="8" height="8" fill="#c4dccb"/><path d="M0 0V8" stroke="#8aaa98" stroke-width="2"/></pattern>
+</defs>
+<rect width="1000" height="600" fill="#e9ead7"/>
+<path d="M0 88Q125 160 204 100T370 84L390 0H0ZM0 355Q85 369 127 436T229 600H0ZM724 600Q742 519 861 475T1000 410V600Z" fill="#d6dfbd"/>
+<path d="M0 76Q156 154 228 83T391 77M0 65Q154 141 221 71T378 69M0 369Q84 382 121 448T209 600M0 383Q76 395 107 459T190 600M735 600Q758 531 863 490T1000 430M750 600Q777 534 880 507T1000 451" fill="none" stroke="#b5c39f" stroke-width="2"/>
+<path d="M0 350Q87 370 127 436T229 600H0ZM725 600Q749 516 861 476T1000 410V600Z" fill="url(#meadow)"/>
+<rect width="1000" height="600" fill="url(#grid)"/>
+<path d="M285 -30C453 -1 476 77 614 70S869 9 1030 112" fill="none" stroke="#b9ceb2" stroke-width="63"/>
+<path d="M285 -30C453 -1 476 77 614 70S869 9 1030 112" fill="none" stroke="#689a94" stroke-width="49"/>
+<path d="M285 -30C453 -1 476 77 614 70S869 9 1030 112" fill="none" stroke="#a3ccbf" stroke-width="45"/>
+<path d="M312 -25C460 3 483 81 618 75S867 17 1012 111" fill="none" stroke="#d1e5d6" stroke-width="2"/>
+<g id="plots"></g><g id="roads"></g>
+<g transform="translate(57 53)" fill="#42574b"><path d="M0 -14 -8 10 0 6 8 10Z"/><text x="0" y="27" text-anchor="middle" font-size="15">北</text></g>
+</svg></div>
+<div class="legend"><span><i></i>连通道路</span><span><i class="water"></i>待保留河岸</span><span>＋ 可选地块</span></div>
+</section>
+<aside aria-labelledby="tools-title"><h2 id="tools-title">布置建筑</h2>
+<div class="mode"><button id="place-home" aria-pressed="true">⌂ 住宅选址</button><button id="place-work" aria-pressed="false">⚒ 工场选址</button></div>
+<p id="status" role="status"></p>
+<div class="results" aria-label="按组预测"><article class="result" id="current-plan"><div class="result-head"><h3>当前布局预测</h3></div><dl></dl></article>
+<article class="result" id="saved-plan" hidden><div class="result-head"><h3>保留的布局</h3><button id="clear-saved">移除对照</button></div><dl></dl></article></div>
+<div class="actions"><button id="save-plan" disabled>保留作对照</button><button id="reset-plan" disabled>清空重做</button></div>
+<p class="note">按组预测，行程为获分配者人均耗时。选址仅用于预演，没有实际开工或调用 AI 模型。</p>
+</aside></div></div></main>
+<script type="application/json" id="report"><!--REPORT_DATA--></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const raw = $('report').textContent.trim();
+if (raw.startsWith('{')) start(JSON.parse(raw));
+
+function start(report) {
+  const {parcels, gate, roads, plans} = report;
+  const sites = new Map([gate, ...parcels].map(site => [site.id, site]));
+  const pins = new Map();
+  let home = null, work = null, mode = 'home', saved = null;
+
+  function shape(tag, attributes, parent) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    parent.append(element);
+    return element;
+  }
+  for (const site of parcels) {
+    shape('path', {d:'M-63 -27 -35 -43 48 -39 67 -7 47 37 -41 42 -68 15Z',
+      transform:'translate('+site.x*10+' '+site.y*6+')',
+      fill:site.river?'url(#shore)':'#f3e9c9', stroke:site.river?'#638977':'#afab88',
+      'stroke-width':2, 'stroke-dasharray':'5 3'}, $('plots'));
+  }
+  for (const road of roads) {
+    const a = sites.get(road.from), b = sites.get(road.to);
+    const edge = shape('g', {'data-road-from':a.id, 'data-road-to':b.id}, $('roads'));
+    const d = 'M'+a.x*10+' '+a.y*6+'L'+b.x*10+' '+b.y*6;
+    shape('path', {d, stroke:'#84917a', 'stroke-width':12}, edge);
+    shape('path', {d, stroke:'#fff8d9', 'stroke-width':8}, edge);
+  }
+  for (const site of [gate, ...parcels]) {
+    const isGate = site === gate;
+    const pin = document.createElement(isGate?'div':'button');
+    pin.className = isGate?'gate':'pin';
+    pin.style.left = site.x+'%';
+    pin.style.top = site.y+'%';
+    const symbol = document.createElement('span'), label = document.createElement('span');
+    symbol.className = 'symbol'; symbol.setAttribute('aria-hidden','true');
+    symbol.textContent = isGate?'➜':'＋';
+    label.className = 'label'; label.textContent = site.label;
+    pin.append(symbol,label);
+    if (isGate) pin.dataset.gate = site.id;
+    else {
+      pin.dataset.parcel = site.id; pin.dataset.river = String(site.river);
+      pins.set(site.id, pin);
+      pin.addEventListener('click', () => select(site));
+    }
+    $('district-map').append(pin);
+  }
+  const fields = {commute:'职工到岗', crew:'外援到场', river:'柳岸地块', home:'住宅地块', work:'工场地块'};
+  for (const card of [$('current-plan'), $('saved-plan')]) {
+    for (const [key,title] of Object.entries(fields)) {
+      const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = title; dd.dataset.field = key; row.append(dt,dd); card.querySelector('dl').append(row);
+    }
+  }
+  function selectedPlan() { return plans.find(p => p.home === home && p.work === work); }
+  function showCard(card,h,w,plan) {
+    function group(g) { return g.served+' / '+g.requested+' 人 · '+(g.served ? g.seconds+' 秒' : '无到场行程'); }
+    const values = {home:sites.get(h)?.label || '待选址', work:sites.get(w)?.label || '待选址',
+      commute:plan?group(plan.commute):'—', crew:plan?group(plan.crew):'—',
+      river:plan?(plan.river_preserved?'未占用 · 河岸保留':'已占用 · 住宅或工场用地'):'—'};
+    for (const dd of card.querySelectorAll('[data-field]')) dd.textContent = values[dd.dataset.field];
+  }
+  function render(message) {
+    for (const [id,pin] of pins) {
+      const use = id === home ? 'home' : id === work ? 'work' : 'empty';
+      const mark = {home:'住',work:'工',empty:'＋'}[use];
+      pin.dataset.use = use;
+      pin.querySelector('.symbol').textContent = mark;
+      const site = sites.get(id);
+      pin.setAttribute('aria-label',site.label+'，'+{home:'住宅',work:'工场',empty:'空地'}[use]+(site.river?'，待保留河岸':''));
+    }
+    $('place-home').setAttribute('aria-pressed',String(mode === 'home'));
+    $('place-work').setAttribute('aria-pressed',String(mode === 'work'));
+    $('save-plan').disabled = !selectedPlan();
+    $('save-plan').textContent = saved ? '更新对照布局' : '保留作对照';
+    $('reset-plan').disabled = home === null && work === null;
+    showCard($('current-plan'),home,work,selectedPlan());
+    $('saved-plan').hidden = !saved;
+    if (saved) showCard($('saved-plan'),saved.home,saved.work,saved);
+    $('status').textContent = message;
+  }
+  function select(site) {
+    if (site.id === (mode === 'home'?work:home)) {
+      render('这里已有'+(mode === 'home'?'工场':'住宅')+'。请点另一块空地，或先改已有建筑的位置。'); return;
+    }
+    if (mode === 'home') home = site.id; else work = site.id;
+    if (!home || !work) {
+      mode = home ? 'work':'home';
+      render('已选'+site.label+'。再点另一块地安排'+(mode === 'home'?'住宅':'工场')+'。');
+    } else render('布局已更新。可保留作对照，再改选任一建筑的位置。');
+  }
+  for (const key of ['home','work']) $('place-'+key).onclick = () => {
+    mode = key; render('请点选地图上的'+(mode === 'home'?'住宅':'工场')+'地块。');
+  };
+  $('save-plan').onclick = () => { saved = selectedPlan(); render('已保留当前布局。更换地块后，两版预测会并排显示。'); };
+  $('reset-plan').onclick = () => { home = null; work = null; mode = 'home'; render('当前布局已清空。请先点一块地安排住宅。'); };
+  $('clear-saved').onclick = () => { saved = null; render('已移除对照布局。'); $('place-home').focus(); };
+  render('先在地图上点一块空地安排住宅，再选工场。');
+  $('load-note').hidden = true; $('planner').hidden = false;
+}
+</script>
+</body></html>

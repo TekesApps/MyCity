@@ -1,0 +1,105 @@
+{
+  "release": "v0.5.251",
+  "cli": "mycity-headless founding-preview",
+  "binary_sha256": "3a30fe5696ae36f20b25dd21ab8e34a09150e246f2b4cc52b5c11bc5a36223e1",
+  "rust_report_sha256": "39a6f6dbabb341d504bf3448778e5e9e09904ff28d24a7981a2f0e5bf3a9a2fa",
+  "html_sha256": "d8512a8697f20769df93d5377a5a73abd94b8844832b255b6c1a5b4a9acfe9fe",
+  "all_layouts": 12,
+  "example_plans": [
+    {
+      "commute": {
+        "requested": 12,
+        "seconds": 421,
+        "served": 12
+      },
+      "crew": {
+        "requested": 8,
+        "seconds": 574,
+        "served": 5
+      },
+      "home": "west",
+      "river_preserved": true,
+      "work": "mill"
+    },
+    {
+      "commute": {
+        "requested": 12,
+        "seconds": 244,
+        "served": 12
+      },
+      "crew": {
+        "requested": 8,
+        "seconds": 75,
+        "served": 8
+      },
+      "home": "bank",
+      "river_preserved": false,
+      "work": "west"
+    },
+    {
+      "commute": {
+        "requested": 12,
+        "seconds": 312,
+        "served": 12
+      },
+      "crew": {
+        "requested": 8,
+        "seconds": 75,
+        "served": 8
+      },
+      "home": "orchard",
+      "river_preserved": true,
+      "work": "west"
+    }
+  ],
+  "browser": [
+    {
+      "mode": "desktop",
+      "width": 1360,
+      "height": 900,
+      "chrome": "Chrome/157.0.8103.52",
+      "layouts": [
+        "west/mill",
+        "bank/mill",
+        "bank/west",
+        "orchard/west"
+      ],
+      "mapPins": 4,
+      "roads": 5,
+      "keyboard": true,
+      "conflictRejected": true,
+      "keptComparison": true,
+      "cleared": true,
+      "externalRequests": 0,
+      "exceptions": 0
+    },
+    {
+      "mode": "mobile",
+      "width": 390,
+      "height": 844,
+      "chrome": "Chrome/157.0.8103.52",
+      "layouts": [
+        "west/mill",
+        "bank/mill",
+        "bank/west",
+        "orchard/west"
+      ],
+      "mapPins": 4,
+      "roads": 5,
+      "keyboard": true,
+      "conflictRejected": true,
+      "keptComparison": true,
+      "cleared": true,
+      "externalRequests": 0,
+      "exceptions": 0
+    }
+  ],
+  "legacy_day95_readback": {
+    "command": "finite-city WORLD demand-refill 95 status",
+    "baseline_version": "v0.5.247",
+    "variant": "late",
+    "bytes": 6200,
+    "identical": true,
+    "sha256": "9447df6d1f2e1ad37cff37b1f61de744556ca20be6d8bec41cfa416dd3daf0a0"
+  }
+}

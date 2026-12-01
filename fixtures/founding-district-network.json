@@ -1,0 +1,18 @@
+{
+  "gate": { "id": "gate", "label": "西关入口", "x": 8, "y": 46 },
+  "parcels": [
+    { "id": "west", "label": "西关场", "x": 26, "y": 46, "river": false },
+    { "id": "bank", "label": "柳岸", "x": 55, "y": 23, "river": true },
+    { "id": "mill", "label": "磨坊坪", "x": 72, "y": 58, "river": false },
+    { "id": "orchard", "label": "果园坡", "x": 52, "y": 76, "river": false }
+  ],
+  "roads": [
+    { "from": "gate", "to": "west", "free_flow_seconds": 75, "capacity_people": 24 },
+    { "from": "west", "to": "bank", "free_flow_seconds": 240, "capacity_people": 20 },
+    { "from": "bank", "to": "mill", "free_flow_seconds": 125, "capacity_people": 8 },
+    { "from": "west", "to": "orchard", "free_flow_seconds": 310, "capacity_people": 24 },
+    { "from": "orchard", "to": "mill", "free_flow_seconds": 165, "capacity_people": 9 }
+  ],
+  "commuters": 12,
+  "crew": 8
+}
